@@ -16,20 +16,22 @@
 #endif
 
 /** Main function */
-int main() {
+int
+main() {
     int num;
     std::cout << "Enter number = ";
     std::cin >> num;
 
-    std::string s1 = std::to_string(num);  // convert number to string
+    std::string s1 = std::to_string(num); // convert number to string
     std::string s2 = s1;
 
-    std::reverse(s1.begin(), s1.end());  // reverse the string
+    std::reverse(s1.begin(), s1.end());   // reverse the string
 
-    if (s1 == s2)  // check if reverse and original string are identical
+    if (s1 == s2) { // check if reverse and original string are identical
         std::cout << "true";
-    else
+    } else {
         std::cout << "false";
+    }
 
     return 0;
 }

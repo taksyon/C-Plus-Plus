@@ -4,9 +4,9 @@
  *
  * A generic implementation of non-recursive merge sort.
  */
-#include <cstddef>  // for size_t
+#include <cstddef> // for size_t
 #include <iostream>
-#include <utility>  // for std::move & std::remove_reference_t
+#include <utility> // for std::move & std::remove_reference_t
 
 namespace sorting {
 template <class Iterator>
@@ -22,8 +22,10 @@ void merge(Iterator, Iterator, const Iterator, char[]);
  * @param n the number of elements
  */
 template <class Iterator>
-void non_recursive_merge_sort(const Iterator first, const Iterator last,
-                              const size_t n) {
+void
+non_recursive_merge_sort(const Iterator first,
+                         const Iterator last,
+                         const size_t   n) {
     // create a buffer large enough to store all elements
     // dynamically allocated to comply with cpplint
     char* buffer = new char[n * sizeof(*first)];
@@ -40,8 +42,9 @@ void non_recursive_merge_sort(const Iterator first, const Iterator last,
         }
         // if the number of remaining elements (n * 2 % length) is longer
         // than a segment, merge the remaining elements
-        if ((n & ((length << 1) - 1)) > length)
+        if ((n & ((length << 1) - 1)) > length) {
             merge(left, left + length, last, buffer);
+        }
     }
     delete[] buffer;
 }
@@ -54,19 +57,20 @@ void non_recursive_merge_sort(const Iterator first, const Iterator last,
  * @param b points at the buffer
  */
 template <class Iterator>
-void merge(Iterator l, Iterator r, const Iterator e, char b[]) {
+void
+merge(Iterator l, Iterator r, const Iterator e, char b[]) {
     // create 2 pointers to point at the buffer
     auto p(reinterpret_cast<std::remove_reference_t<decltype(*l)>*>(b)), c(p);
     // move the left part of the segment
-    for (Iterator t(l); r != t; ++t) *p++ = std::move(*t);
+    for (Iterator t(l); r != t; ++t) { *p++ = std::move(*t); }
     // while neither the buffer nor the right part has been exhausted
     // move the smallest element of the two back to the container
-    while (e != r && c != p) *l++ = std::move(*r < *c ? *r++ : *c++);
+    while (e != r && c != p) { *l++ = std::move(*r < *c ? *r++ : *c++); }
     // notice only one of the two following loops will be executed
     // while the right part hasn't bee exhausted, move it back
-    while (e != r) *l++ = std::move(*r++);
+    while (e != r) { *l++ = std::move(*r++); }
     // while the buffer hasn't bee exhausted, move it back
-    while (c != p) *l++ = std::move(*c++);
+    while (c != p) { *l++ = std::move(*c++); }
 }
 /// bottom-up merge sort which sorts elements in a non-decreasing order
 /**
@@ -74,7 +78,8 @@ void merge(Iterator l, Iterator r, const Iterator e, char b[]) {
  * @param n the number of elements
  */
 template <class Iterator>
-void non_recursive_merge_sort(const Iterator first, const size_t n) {
+void
+non_recursive_merge_sort(const Iterator first, const size_t n) {
     non_recursive_merge_sort(first, first + n, n);
 }
 /// bottom-up merge sort which sorts elements in a non-decreasing order
@@ -83,15 +88,17 @@ void non_recursive_merge_sort(const Iterator first, const size_t n) {
  * @param last points to 1-step past the last element
  */
 template <class Iterator>
-void non_recursive_merge_sort(const Iterator first, const Iterator last) {
+void
+non_recursive_merge_sort(const Iterator first, const Iterator last) {
     non_recursive_merge_sort(first, last, last - first);
 }
 
-}  // namespace sorting
+} // namespace sorting
 
 using sorting::non_recursive_merge_sort;
 
-int main() {
+int
+main() {
     int size;
     std::cout << "Enter the number of elements : ";
     std::cin >> size;
@@ -102,8 +109,9 @@ int main() {
     }
     non_recursive_merge_sort(arr, size);
     std::cout << "Sorted array\n";
-    for (int i = 0; i < size; ++i)
+    for (int i = 0; i < size; ++i) {
         std::cout << "arr[" << i << "] = " << arr[i] << '\n';
+    }
     delete[] arr;
     return 0;
 }

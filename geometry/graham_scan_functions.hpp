@@ -38,12 +38,12 @@
  * @author [Lajat Manekar](https://github.com/Lazeeez)
  *
  *******************************************************************************/
-#include <algorithm>  /// for std::swap
+#include <algorithm> /// for std::swap
 #include <cstdint>
-#include <cstdlib>    /// for mathematics and datatype conversion
-#include <iostream>   /// for IO operations
-#include <stack>      /// for std::stack
-#include <vector>     /// for std::vector
+#include <cstdlib>   /// for mathematics and datatype conversion
+#include <iostream>  /// for IO operations
+#include <stack>     /// for std::stack
+#include <vector>    /// for std::vector
 
 /******************************************************************************
  * @namespace geometry
@@ -75,7 +75,8 @@ Point p0;
  * @param S Stack to be used for the process.
  * @returns Co-ordinates of the Point <int, int> below the top of the stack
  *******************************************************************************/
-Point nextToTop(std::stack<Point> *S) {
+Point
+nextToTop(std::stack<Point>* S) {
     Point p = S->top();
     S->pop();
     Point res = S->top();
@@ -89,7 +90,8 @@ Point nextToTop(std::stack<Point> *S) {
  * @param p2 Co-ordinates of Point 2 <int, int>.
  * @returns square of the distance between p1 and p2.
  *******************************************************************************/
-int distSq(Point p1, Point p2) {
+int
+distSq(Point p1, Point p2) {
     return (p1.x - p2.x) * (p1.x - p2.x) + (p1.y - p2.y) * (p1.y - p2.y);
 }
 
@@ -101,13 +103,14 @@ int distSq(Point p1, Point p2) {
  * @returns 0 --> p, q and r are collinear, 1 --> Clockwise,
  * 2 --> Counterclockwise
  *******************************************************************************/
-int orientation(Point p, Point q, Point r) {
+int
+orientation(Point p, Point q, Point r) {
     int val = (q.y - p.y) * (r.x - q.x) - (q.x - p.x) * (r.y - q.y);
 
     if (val == 0) {
-        return 0;  // collinear
+        return 0;             // collinear
     }
-    return (val > 0) ? 1 : 2;  // clock or counter-clock wise
+    return (val > 0) ? 1 : 2; // clock or counter-clock wise
 }
 
 /******************************************************************************
@@ -117,15 +120,14 @@ int orientation(Point p, Point q, Point r) {
  * @param vp2 Co-ordinates of Point 2 <int, int>.
  * @returns -1 if Point 1 sorts before Point 2, 1 otherwise.
  *******************************************************************************/
-int compare(const void *vp1, const void *vp2) {
-    auto *p1 = static_cast<const Point *>(vp1);
-    auto *p2 = static_cast<const Point *>(vp2);
+int
+compare(const void* vp1, const void* vp2) {
+    auto* p1 = static_cast<const Point*>(vp1);
+    auto* p2 = static_cast<const Point*>(vp2);
 
     // Find orientation
-    int o = orientation(p0, *p1, *p2);
-    if (o == 0) {
-        return (distSq(p0, *p2) >= distSq(p0, *p1)) ? -1 : 1;
-    }
+    int o    = orientation(p0, *p1, *p2);
+    if (o == 0) { return (distSq(p0, *p2) >= distSq(p0, *p1)) ? -1 : 1; }
 
     return (o == 2) ? -1 : 1;
 }
@@ -136,7 +138,8 @@ int compare(const void *vp1, const void *vp2) {
  * @param size Size of the vector.
  * @returns vector of the Points forming the convex hull.
  *******************************************************************************/
-std::vector<Point> convexHull(std::vector<Point> points, uint64_t size) {
+std::vector<Point>
+convexHull(std::vector<Point> points, uint64_t size) {
     // Find the bottom-most point
     int ymin = points[0].y, min = 0;
     for (int i = 1; i < size; i++) {
@@ -161,7 +164,7 @@ std::vector<Point> convexHull(std::vector<Point> points, uint64_t size) {
     // that is farthest from p0 Remember that, in above sorting, our criteria
     // was to keep the farthest point at the end when more than one points have
     // same angle.
-    int m = 1;  // Initialize size of modified array
+    int m = 1; // Initialize size of modified array
     for (int i = 1; i < size; i++) {
         // Keep removing i while angle of i and i+1 is same with respect to p0
         while (i < size - 1 && orientation(p0, points[i], points[i + 1]) == 0) {
@@ -169,14 +172,12 @@ std::vector<Point> convexHull(std::vector<Point> points, uint64_t size) {
         }
 
         points[m] = points[i];
-        m++;  // Update size of modified array
+        m++; // Update size of modified array
     }
 
     // If modified array of points has less than 3 points, convex hull is not
     // possible
-    if (m < 3) {
-        return {};
-    };
+    if (m < 3) { return {}; };
 
     // Create an empty stack and push first three points to it.
     std::stack<Point> St;
@@ -204,7 +205,7 @@ std::vector<Point> convexHull(std::vector<Point> points, uint64_t size) {
         St.pop();
     }
 
-    return result;  // return resultant vector with Convex Hull co-ordinates.
+    return result; // return resultant vector with Convex Hull co-ordinates.
 }
-}  // namespace grahamscan
-}  // namespace geometry
+} // namespace grahamscan
+} // namespace geometry

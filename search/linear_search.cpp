@@ -7,8 +7,8 @@
  * @author [Ritika Mukherjee](https://github.com/ritikaa17)
  */
 
-#include <cassert>   /// for assert
-#include <iostream>  /// for IO operations
+#include <cassert>  /// for assert
+#include <iostream> /// for IO operations
 
 /**
  * \brief [Algorithm implementation for linear search]
@@ -18,11 +18,10 @@
  * \returns index where the key-value occurs in the array
  * \returns -1 if key-value not found
  */
-int LinearSearch(int *array, int size, int key) {
+int
+LinearSearch(int* array, int size, int key) {
     for (int i = 0; i < size; ++i) {
-        if (array[i] == key) {
-            return i;
-        }
+        if (array[i] == key) { return i; }
     }
 
     /* We reach here only in case element is not present in array, return an
@@ -34,12 +33,12 @@ int LinearSearch(int *array, int size, int key) {
  * @brief Self-test implementations
  * @returns void
  */
-static void tests() {
-    int size = 4;
-    int *array = new int[size];
-    for (int i = 0; i < size; i++) {
-        array[i] = i;
-    }
+static
+void
+tests() {
+    int  size  = 4;
+    int* array = new int[size];
+    for (int i = 0; i < size; i++) { array[i] = i; }
 
     assert(LinearSearch(array, size, 0) == 0);
     assert(LinearSearch(array, size, 1) == 1);
@@ -47,25 +46,24 @@ static void tests() {
 
     delete[] array;
 
-    size = 6;
+    size  = 6;
     array = new int[size];
-    for (int i = 0; i < size; i++) {
-        array[i] = i;
-    }
+    for (int i = 0; i < size; i++) { array[i] = i; }
 
     assert(LinearSearch(array, size, 3) == 3);
     assert(LinearSearch(array, size, 1) == 1);
     assert(LinearSearch(array, size, 5) == 5);
 
     std::cout << "All tests have successfully passed!\n";
-    delete[] array;  // free memory up
+    delete[] array; // free memory up
 }
 
 /**
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
+int
+main() {
     int mode = 0;
 
     std::cout << "Choose mode\n";
@@ -83,14 +81,12 @@ int main() {
             std::cin >> size;
         }
 
-        int *array = new int[size];
-        int key = 0;
+        int* array = new int[size];
+        int  key   = 0;
 
         // Input for the array elements
         std::cout << "Enter the array of " << size << " numbers: ";
-        for (int i = 0; i < size; i++) {
-            std::cin >> array[i];
-        }
+        for (int i = 0; i < size; i++) { std::cin >> array[i]; }
 
         std::cout << "\nEnter the number to be searched: ";
         std::cin >> key;
@@ -103,7 +99,7 @@ int main() {
         }
         delete[] array;
     } else {
-        tests();  // run self-test implementations
+        tests(); // run self-test implementations
     }
     return 0;
 }

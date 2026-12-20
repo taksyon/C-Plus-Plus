@@ -19,9 +19,9 @@
  * Space complexity: O(1)
  * @author [Yash Raj Singh](https://github.com/yashrajyash)
  */
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for IO operations
+#include <iostream> /// for IO operations
 /**
  * @namespace bit_manipulation
  * @brief Bit manipulation algorithms
@@ -40,14 +40,14 @@ namespace count_bits_flip {
  * @param B is the given target number
  * @returns total number of bits needed to be flipped to convert A to B
  */
-std::uint64_t countBitsFlip(
-    std::int64_t A,
-    std::int64_t B) {  // int64_t is preferred over int so that
-                       // no Overflow can be there.
+std::uint64_t
+countBitsFlip(std::int64_t A,
+              std::int64_t B) { // int64_t is preferred over int so that
+                                // no Overflow can be there.
 
     int count =
-        0;  // "count" variable is used to count number of bits flip of the
-            // number A to form B in binary representation of number 'n'
+        0; // "count" variable is used to count number of bits flip of the
+           // number A to form B in binary representation of number 'n'
     A = A ^ B;
     while (A) {
         A = A & (A - 1);
@@ -55,14 +55,16 @@ std::uint64_t countBitsFlip(
     }
     return count;
 }
-}  // namespace count_bits_flip
-}  // namespace bit_manipulation
+} // namespace count_bits_flip
+} // namespace bit_manipulation
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // A = 10, B = 20 return 4
     assert(bit_manipulation::count_bits_flip::countBitsFlip(10, 20) == 4);
     // A = 20, B = 25 return 3
@@ -83,7 +85,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

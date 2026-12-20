@@ -4,23 +4,22 @@
  *  Last Modified Date: May 24, 2020
  *
  */
-#include <algorithm>  //  for min & max
-#include <iostream>   //  for cout
-#include <vector>     //  for std::vector
+#include <algorithm> //  for min & max
+#include <iostream>  //  for cout
+#include <vector>    //  for std::vector
 
 class Solution {
     std::vector<std::vector<int>> graph;
-    std::vector<int> in_time, out_time;
-    int timer = 0;
+    std::vector<int>              in_time, out_time;
+    int                           timer = 0;
     std::vector<std::vector<int>> bridge;
-    std::vector<bool> visited;
-    void dfs(int current_node, int parent) {
+    std::vector<bool>             visited;
+    void
+    dfs(int current_node, int parent) {
         visited.at(current_node) = true;
         in_time[current_node] = out_time[current_node] = timer++;
         for (auto& itr : graph[current_node]) {
-            if (itr == parent) {
-                continue;
-            }
+            if (itr == parent) { continue; }
             if (!visited[itr]) {
                 dfs(itr, current_node);
                 if (out_time[itr] > in_time[current_node]) {
@@ -32,9 +31,9 @@ class Solution {
         }
     }
 
- public:
-    std::vector<std::vector<int>> search_bridges(
-        int n, const std::vector<std::vector<int>>& connections) {
+  public:
+    std::vector<std::vector<int>>
+    search_bridges(int n, const std::vector<std::vector<int>>& connections) {
         timer = 0;
         graph.resize(n);
         in_time.assign(n, 0);
@@ -52,9 +51,10 @@ class Solution {
 /**
  * Main function
  */
-int main() {
-    Solution s1;
-    int number_of_node = 5;
+int
+main() {
+    Solution                      s1;
+    int                           number_of_node = 5;
     std::vector<std::vector<int>> node;
     node.push_back({0, 1});
     node.push_back({1, 3});

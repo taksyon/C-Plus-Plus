@@ -2,52 +2,55 @@
 using namespace std;
 
 struct node {
-    int val;
-    node *next;
+    int   val;
+    node* next;
 };
 
 node *front, *rear;
 
-void Enque(int x) {
+void
+Enque(int x) {
     if (rear == NULL) {
-        node *n = new node;
-        n->val = x;
+        node* n = new node;
+        n->val  = x;
         n->next = NULL;
-        rear = n;
-        front = n;
+        rear    = n;
+        front   = n;
     }
 
     else {
-        node *n = new node;
-        n->val = x;
-        n->next = NULL;
+        node* n    = new node;
+        n->val     = x;
+        n->next    = NULL;
         rear->next = n;
-        rear = n;
+        rear       = n;
     }
 }
 
-void Deque() {
+void
+Deque() {
     if (rear == NULL && front == NULL) {
         cout << "\nUnderflow";
     } else {
-        node *t = front;
+        node* t = front;
         cout << "\n" << t->val << " deleted";
         front = front->next;
         delete t;
-        if (front == NULL)
-            rear = NULL;
+        if (front == NULL) { rear = NULL; }
     }
 }
 
-void show() {
-    node *t = front;
+void
+show() {
+    node* t = front;
     while (t != NULL) {
         cout << t->val << "\t";
         t = t->next;
     }
 }
 
-int main() {
+int
+main() {
     int ch, x;
     do {
         cout << "\n1. Enque";

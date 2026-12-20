@@ -56,10 +56,11 @@ namespace sorting {
  * @param n Size of Array
  */
 template <typename T>
-void insertionSort(T *arr, int n) {
+void
+insertionSort(T* arr, int n) {
     for (int i = 1; i < n; i++) {
-        T temp = arr[i];
-        int j = i - 1;
+        T   temp = arr[i];
+        int j    = i - 1;
         while (j >= 0 && temp < arr[j]) {
             arr[j + 1] = arr[j];
             j--;
@@ -74,12 +75,13 @@ void insertionSort(T *arr, int n) {
  * @param [in,out] arr pointer to array to be sorted
  */
 template <typename T>
-void insertionSort(std::vector<T> *arr) {
+void
+insertionSort(std::vector<T>* arr) {
     size_t n = arr->size();
 
     for (size_t i = 1; i < n; i++) {
-        T temp = arr[0][i];
-        int32_t j = i - 1;
+        T       temp = arr[0][i];
+        int32_t j    = i - 1;
         while (j >= 0 && temp < arr[0][j]) {
             arr[0][j + 1] = arr[0][j];
             j--;
@@ -88,7 +90,7 @@ void insertionSort(std::vector<T> *arr) {
     }
 }
 
-}  // namespace sorting
+} // namespace sorting
 
 /**
  * @brief Create a random array objecthelper function to create a random array
@@ -98,15 +100,18 @@ void insertionSort(std::vector<T> *arr) {
  * @param N number of array elements
  */
 template <typename T>
-static void create_random_array(T *arr, int N) {
+static
+void
+create_random_array(T* arr, int N) {
     while (N--) {
         double r = (std::rand() % 10000 - 5000) / 100.f;
-        arr[N] = static_cast<T>(r);
+        arr[N]   = static_cast<T>(r);
     }
 }
 
 /** Test Cases to test algorithm */
-void tests() {
+void
+tests() {
     int arr1[10] = {78, 34, 35, 6, 34, 56, 3, 56, 2, 4};
     std::cout << "Test 1... ";
     sorting::insertionSort(arr1, 10);
@@ -147,7 +152,8 @@ void tests() {
 }
 
 /** Main Function */
-int main() {
+int
+main() {
     /// Running predefined tests to test algorithm
     tests();
 
@@ -155,23 +161,17 @@ int main() {
     size_t n;
     std::cout << "Enter the length of your array (0 to exit): ";
     std::cin >> n;
-    if (n == 0) {
-        return 0;
-    }
+    if (n == 0) { return 0; }
 
-    int *arr = new int[n];
+    int* arr = new int[n];
     std::cout << "Enter any " << n << " Numbers for Unsorted Array : ";
 
-    for (int i = 0; i < n; i++) {
-        std::cin >> arr[i];
-    }
+    for (int i = 0; i < n; i++) { std::cin >> arr[i]; }
 
     sorting::insertionSort(arr, n);
 
     std::cout << "\nSorted Array : ";
-    for (int i = 0; i < n; i++) {
-        std::cout << arr[i] << " ";
-    }
+    for (int i = 0; i < n; i++) { std::cout << arr[i] << " "; }
 
     std::cout << std::endl;
     delete[] arr;

@@ -13,13 +13,13 @@
 /** Definition of the node as a cll
  */
 struct node {
-    int data;
+    int   data;
     node* next;
 };
 
 class cll {
- public:
-    cll(); /* Construct without parameter */
+  public:
+    cll();          /* Construct without parameter */
     ~cll();
     void display(); /* Show the list */
 
@@ -28,7 +28,7 @@ class cll {
      *******************************************************/
     void insert_front(int new_data);  /* Insert a new value at head  */
     void insert_tail(int new_data);   /* Insert a new value at tail */
-    int get_size();                   /* Get total element in list */
+    int  get_size();                  /* Get total element in list */
     bool find_item(int item_to_find); /* Find an item in list */
 
     /******************************************************
@@ -39,8 +39,8 @@ class cll {
        The iterator is advanced to the next node. */
     void operator++();
 
- protected:
+  protected:
     node* head;
-    int total; /* Total element in a list */
+    int   total; /* Total element in a list */
 };
 #endif

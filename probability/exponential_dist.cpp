@@ -12,11 +12,11 @@
  * \f$\lambda\f$ : rate parameter
  */
 
-#include <cassert>    // For assert
-#include <cmath>      // For std::pow
-#include <iostream>   // For I/O operation
-#include <stdexcept>  // For std::invalid_argument
-#include <string>     // For std::string
+#include <cassert>   // For assert
+#include <cmath>     // For std::pow
+#include <iostream>  // For I/O operation
+#include <stdexcept> // For std::invalid_argument
+#include <string>    // For std::string
 
 /**
  * @namespace probability
@@ -34,7 +34,8 @@ namespace geometric_dist {
  * @brief the expected value of the exponential distribution
  * @returns \f[\mu = \frac{1}{\lambda}\f]
  */
-double exponential_expected(double lambda) {
+double
+exponential_expected(double lambda) {
     if (lambda <= 0) {
         throw std::invalid_argument("lambda must be greater than 0");
     }
@@ -45,7 +46,8 @@ double exponential_expected(double lambda) {
  * @brief the variance of the exponential distribution
  * @returns \f[\sigma^2 = \frac{1}{\lambda^2}\f]
  */
-double exponential_var(double lambda) {
+double
+exponential_var(double lambda) {
     if (lambda <= 0) {
         throw std::invalid_argument("lambda must be greater than 0");
     }
@@ -56,37 +58,40 @@ double exponential_var(double lambda) {
  * @brief the standard deviation of the exponential distribution
  * @returns \f[\sigma = \frac{1}{\lambda}\f]
  */
-double exponential_std(double lambda) {
+double
+exponential_std(double lambda) {
     if (lambda <= 0) {
         throw std::invalid_argument("lambda must be greater than 0");
     }
     return 1 / lambda;
 }
-}  // namespace geometric_dist
-}  // namespace probability
+} // namespace geometric_dist
+} // namespace probability
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
-    double lambda_1 = 1;
-    double expected_1 = 1;
-    double var_1 = 1;
-    double std_1 = 1;
+static
+void
+test() {
+    double lambda_1       = 1;
+    double expected_1     = 1;
+    double var_1          = 1;
+    double std_1          = 1;
 
-    double lambda_2 = 2;
-    double expected_2 = 0.5;
-    double var_2 = 0.25;
-    double std_2 = 0.5;
+    double lambda_2       = 2;
+    double expected_2     = 0.5;
+    double var_2          = 0.25;
+    double std_2          = 0.5;
 
-    double lambda_3 = 3;
-    double expected_3 = 0.333333;
-    double var_3 = 0.111111;
-    double std_3 = 0.333333;
+    double lambda_3       = 3;
+    double expected_3     = 0.333333;
+    double var_3          = 0.111111;
+    double std_3          = 0.333333;
 
-    double lambda_4 = 0;     // Test 0
-    double lambda_5 = -2.3;  // Test negative value
+    double lambda_4       = 0;    // Test 0
+    double lambda_5       = -2.3; // Test negative value
 
     const float threshold = 1e-3f;
 
@@ -145,7 +150,8 @@ static void test() {
  * @brief Main function
  * @return 0 on exit
  */
-int main() {
-    test();  // Self test implementation
+int
+main() {
+    test(); // Self test implementation
     return 0;
 }

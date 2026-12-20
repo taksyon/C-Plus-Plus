@@ -1,6 +1,7 @@
 /**
  * @file duval.cpp
- * @brief Implementation of [Duval's algorithm](https://en.wikipedia.org/wiki/Lyndon_word).
+ * @brief Implementation of [Duval's
+ * algorithm](https://en.wikipedia.org/wiki/Lyndon_word).
  *
  * @details
  * Duval's algorithm is an algorithm to find the lexicographically smallest
@@ -24,7 +25,7 @@
  * shift of any sequence of comparable elements.
  *
  * @author [Amine Ghoussaini](https://github.com/aminegh20)
-*/
+ */
 
 #include <array>    /// for std::array
 #include <cassert>  /// for assert
@@ -46,11 +47,12 @@ namespace string {
  * @returns the 0-indexed position of the least cyclic shift of the sequence
  */
 template <typename T>
-size_t duval(const T& s) {
+size_t
+duval(const T& s) {
     size_t n = s.size();
     size_t i = 0, ans = 0;
     while (i < n) {
-        ans = i;
+        ans      = i;
         size_t j = i + 1, k = i;
         while (j < (n + n) && s[j % n] >= s[k % n]) {
             if (s[k % n] < s[j % n]) {
@@ -60,21 +62,21 @@ size_t duval(const T& s) {
             }
             j++;
         }
-        while (i <= k) {
-            i += j - k;
-        }
+        while (i <= k) { i += j - k; }
     }
     return ans;
     // returns 0-indexed position of the least cyclic shift
 }
 
-}  // namespace string
+} // namespace string
 
 /**
  * @brief self test implementation
  * returns void
  */
-static void test() {
+static
+void
+test() {
     using namespace string;
 
     // Test 1
@@ -112,7 +114,8 @@ static void test() {
  * @brief main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self test implementations
+int
+main() {
+    test(); // run self test implementations
     return 0;
 }

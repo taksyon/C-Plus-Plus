@@ -12,8 +12,8 @@
 #include <cassert>  /// for assert
 #include <cmath>    /// for M_PI definition and pow()
 #include <cmath>
-#include <cstdint>   /// for uint16_t datatype
-#include <iostream>  /// for IO operations
+#include <cstdint>  /// for uint16_t datatype
+#include <iostream> /// for IO operations
 
 /**
  * @namespace math
@@ -26,7 +26,8 @@ namespace math {
  * @returns area of square
  */
 template <typename T>
-T square_area(T length) {
+T
+square_area(T length) {
     return length * length;
 }
 
@@ -37,7 +38,8 @@ T square_area(T length) {
  * @returns area of the rectangle
  */
 template <typename T>
-T rect_area(T length, T width) {
+T
+rect_area(T length, T width) {
     return length * width;
 }
 
@@ -49,7 +51,8 @@ T rect_area(T length, T width) {
  * @returns area of the triangle
  */
 template <typename T>
-T triangle_area(T base, T height) {
+T
+triangle_area(T base, T height) {
     return base * height / 2;
 }
 
@@ -60,7 +63,8 @@ T triangle_area(T base, T height) {
  * @returns area of the circle
  */
 template <typename T>
-T circle_area(T radius) {
+T
+circle_area(T radius) {
     return M_PI * pow(radius, 2);
 }
 
@@ -72,7 +76,8 @@ T circle_area(T radius) {
  * @returns area of the parallelogram
  */
 template <typename T>
-T parallelogram_area(T base, T height) {
+T
+parallelogram_area(T base, T height) {
     return base * height;
 }
 
@@ -83,7 +88,8 @@ T parallelogram_area(T base, T height) {
  * @returns surface area of the cube
  */
 template <typename T>
-T cube_surface_area(T length) {
+T
+cube_surface_area(T length) {
     return 6 * length * length;
 }
 
@@ -94,7 +100,8 @@ T cube_surface_area(T length) {
  * @returns surface area of the sphere
  */
 template <typename T>
-T sphere_surface_area(T radius) {
+T
+sphere_surface_area(T radius) {
     return 4 * M_PI * pow(radius, 2);
 }
 
@@ -106,51 +113,55 @@ T sphere_surface_area(T radius) {
  * @returns surface area of the cylinder
  */
 template <typename T>
-T cylinder_surface_area(T radius, T height) {
+T
+cylinder_surface_area(T radius, T height) {
     return 2 * M_PI * radius * height + 2 * M_PI * pow(radius, 2);
 }
 
 /**
- * @brief surface area of a [hemi-sphere](https://en.wikipedia.org/wiki/Surface_area) ( 3 *
- * pi * r^2)
+ * @brief surface area of a
+ * [hemi-sphere](https://en.wikipedia.org/wiki/Surface_area) ( 3 * pi * r^2)
  * @param radius is the radius of the hemi-sphere
  * @tparam T datatype of radius
  * @returns surface area of the hemi-sphere
  */
 template <typename T>
-T hemi_sphere_surface_area(T radius) {
+T
+hemi_sphere_surface_area(T radius) {
     return 3 * M_PI * pow(radius, 2);
 }
-}  // namespace math
+} // namespace math
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // I/O variables for testing
-    uint16_t int_length = 0;    // 16 bit integer length input
-    uint16_t int_width = 0;     // 16 bit integer width input
-    uint16_t int_base = 0;      // 16 bit integer base input
-    uint16_t int_height = 0;    // 16 bit integer height input
-    uint16_t int_expected = 0;  // 16 bit integer expected output
-    uint16_t int_area = 0;      // 16 bit integer output
+    uint16_t int_length    = 0;   // 16 bit integer length input
+    uint16_t int_width     = 0;   // 16 bit integer width input
+    uint16_t int_base      = 0;   // 16 bit integer base input
+    uint16_t int_height    = 0;   // 16 bit integer height input
+    uint16_t int_expected  = 0;   // 16 bit integer expected output
+    uint16_t int_area      = 0;   // 16 bit integer output
 
-    float float_length = NAN;    // float length input
-    float float_expected = NAN;  // float expected output
-    float float_area = NAN;      // float output
+    float float_length     = NAN; // float length input
+    float float_expected   = NAN; // float expected output
+    float float_area       = NAN; // float output
 
-    double double_length = NAN;    // double length input
-    double double_width = NAN;     // double width input
-    double double_radius = NAN;    // double radius input
-    double double_height = NAN;    // double height input
-    double double_expected = NAN;  // double expected output
-    double double_area = NAN;      // double output
+    double double_length   = NAN; // double length input
+    double double_width    = NAN; // double width input
+    double double_radius   = NAN; // double radius input
+    double double_height   = NAN; // double height input
+    double double_expected = NAN; // double expected output
+    double double_area     = NAN; // double output
 
     // 1st test
-    int_length = 5;
-    int_expected = 25;
-    int_area = math::square_area(int_length);
+    int_length             = 5;
+    int_expected           = 25;
+    int_area               = math::square_area(int_length);
 
     std::cout << "AREA OF A SQUARE (int)" << std::endl;
     std::cout << "Input Length: " << int_length << std::endl;
@@ -160,9 +171,9 @@ static void test() {
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 2nd test
-    float_length = 2.5;
+    float_length   = 2.5;
     float_expected = 6.25;
-    float_area = math::square_area(float_length);
+    float_area     = math::square_area(float_length);
 
     std::cout << "AREA OF A SQUARE (float)" << std::endl;
     std::cout << "Input Length: " << float_length << std::endl;
@@ -172,10 +183,10 @@ static void test() {
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 3rd test
-    int_length = 4;
-    int_width = 7;
+    int_length   = 4;
+    int_width    = 7;
     int_expected = 28;
-    int_area = math::rect_area(int_length, int_width);
+    int_area     = math::rect_area(int_length, int_width);
 
     std::cout << "AREA OF A RECTANGLE (int)" << std::endl;
     std::cout << "Input Length: " << int_length << std::endl;
@@ -186,10 +197,10 @@ static void test() {
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 4th test
-    double_length = 2.5;
-    double_width = 5.7;
+    double_length   = 2.5;
+    double_width    = 5.7;
     double_expected = 14.25;
-    double_area = math::rect_area(double_length, double_width);
+    double_area     = math::rect_area(double_length, double_width);
 
     std::cout << "AREA OF A RECTANGLE (double)" << std::endl;
     std::cout << "Input Length: " << double_length << std::endl;
@@ -200,10 +211,10 @@ static void test() {
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 5th test
-    int_base = 10;
-    int_height = 3;
+    int_base     = 10;
+    int_height   = 3;
     int_expected = 15;
-    int_area = math::triangle_area(int_base, int_height);
+    int_area     = math::triangle_area(int_base, int_height);
 
     std::cout << "AREA OF A TRIANGLE" << std::endl;
     std::cout << "Input Base: " << int_base << std::endl;
@@ -216,8 +227,8 @@ static void test() {
     // 6th test
     double_radius = 6;
     double_expected =
-        113.09733552923255;  // rounded down because the double datatype
-                             // truncates after 14 decimal places
+        113.09733552923255; // rounded down because the double datatype
+                            // truncates after 14 decimal places
     double_area = math::circle_area(double_radius);
 
     std::cout << "AREA OF A CIRCLE" << std::endl;
@@ -228,10 +239,10 @@ static void test() {
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 7th test
-    int_base = 6;
-    int_height = 7;
+    int_base     = 6;
+    int_height   = 7;
     int_expected = 42;
-    int_area = math::parallelogram_area(int_base, int_height);
+    int_area     = math::parallelogram_area(int_base, int_height);
 
     std::cout << "AREA OF A PARALLELOGRAM" << std::endl;
     std::cout << "Input Base: " << int_base << std::endl;
@@ -242,9 +253,9 @@ static void test() {
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 8th test
-    double_length = 5.5;
+    double_length   = 5.5;
     double_expected = 181.5;
-    double_area = math::cube_surface_area(double_length);
+    double_area     = math::cube_surface_area(double_length);
 
     std::cout << "SURFACE AREA OF A CUBE" << std::endl;
     std::cout << "Input Length: " << double_length << std::endl;
@@ -254,10 +265,10 @@ static void test() {
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 9th test
-    double_radius = 10.0;
-    double_expected = 1256.6370614359172;  // rounded down because the whole
-                                           // value gets truncated
-    double_area = math::sphere_surface_area(double_radius);
+    double_radius   = 10.0;
+    double_expected = 1256.6370614359172; // rounded down because the whole
+                                          // value gets truncated
+    double_area     = math::sphere_surface_area(double_radius);
 
     std::cout << "SURFACE AREA OF A SPHERE" << std::endl;
     std::cout << "Input Radius: " << double_radius << std::endl;
@@ -267,10 +278,10 @@ static void test() {
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 10th test
-    double_radius = 4.0;
-    double_height = 7.0;
+    double_radius   = 4.0;
+    double_height   = 7.0;
     double_expected = 276.46015351590177;
-    double_area = math::cylinder_surface_area(double_radius, double_height);
+    double_area     = math::cylinder_surface_area(double_radius, double_height);
 
     std::cout << "SURFACE AREA OF A CYLINDER" << std::endl;
     std::cout << "Input Radius: " << double_radius << std::endl;
@@ -281,9 +292,9 @@ static void test() {
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 11th test
-    double_radius = 10.0;
+    double_radius   = 10.0;
     double_expected = 942.4777960769379;
-    double_area = math::hemi_sphere_surface_area(double_radius);
+    double_area     = math::hemi_sphere_surface_area(double_radius);
 
     std::cout << "SURFACE AREA OF A HEMI-SPHERE" << std::endl;
     std::cout << "Input Radius: " << double_radius << std::endl;
@@ -297,7 +308,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

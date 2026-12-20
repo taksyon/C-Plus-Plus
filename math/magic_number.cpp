@@ -16,9 +16,9 @@
  * sum will be 1, thus verifying that it is a magic number.
  * @author [Neha Hasija](https://github.com/neha-hasija17)
  */
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for io operations
+#include <iostream> /// for io operations
 
 /**
  * @namespace math
@@ -30,10 +30,9 @@ namespace math {
  * @param n number to be checked.
  * @return if number is a magic number, returns true, else false.
  */
-bool magic_number(const uint64_t &n) {
-    if (n <= 0) {
-        return false;
-    }
+bool
+magic_number(const uint64_t& n) {
+    if (n <= 0) { return false; }
     // result stores the modulus of @param n with 9
     uint64_t result = n % 9;
     // if result is 1 then the number is a magic number else not
@@ -43,13 +42,15 @@ bool magic_number(const uint64_t &n) {
         return false;
     }
 }
-}  // namespace math
+} // namespace math
 
 /**
  * @brief Test function
  * @returns void
  */
-static void tests() {
+static
+void
+tests() {
     std::cout << "Test 1:\t n=60\n";
     assert(math::magic_number(60) == false);
     std::cout << "passed\n";
@@ -75,7 +76,8 @@ static void tests() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    tests();  // execute the tests
+int
+main() {
+    tests(); // execute the tests
     return 0;
 }

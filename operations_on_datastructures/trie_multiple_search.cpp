@@ -10,13 +10,13 @@
  * @author [Ghanashyam](https://github.com/g-s-k-zoro)
  */
 
-#include <algorithm>  /// for std::count
-#include <cassert>    /// for assert
-#include <cctype>     /// for tolower
-#include <cstdint>    /// for std::uint32_t
-#include <cstring>    /// for string operations
-#include <iostream>   /// for IO Operations
-#include <queue>      /// for std::priority_queue
+#include <algorithm> /// for std::count
+#include <cassert>   /// for assert
+#include <cctype>    /// for tolower
+#include <cstdint>   /// for std::uint32_t
+#include <cstring>   /// for string operations
+#include <iostream>  /// for IO Operations
+#include <queue>     /// for std::priority_queue
 
 /**
  * @namespace operations_on_datastructures
@@ -35,10 +35,10 @@ namespace trie_operations {
  * to perform operations on them.
  */
 class Tnode {
- private:
+  private:
     static constexpr uint8_t ENGLISH_ALPHABET_SIZE = 26;
     // pointers to alphabets
-    std::vector<Tnode *> english;
+    std::vector<Tnode*> english;
 
     // To mark the end of word
     bool endOfWord;
@@ -46,56 +46,57 @@ class Tnode {
     // To store the frequency of searches for the word
     uint32_t frequency;
 
- public:
+  public:
     Tnode() {
         english.resize(ENGLISH_ALPHABET_SIZE, nullptr);
         endOfWord = false;
         frequency = 0;
     }
     // Copy Constructor
-    Tnode(const Tnode &node) {
-        english = node.english;
+    Tnode(const Tnode& node) {
+        english   = node.english;
         endOfWord = node.endOfWord;
         frequency = node.frequency;
     }
 
-    Tnode &operator=(const Tnode &node) = default;
+    Tnode& operator=(const Tnode& node) = default;
 
-    Tnode(Tnode &&) = default;
+    Tnode(Tnode&&)                      = default;
 
-    Tnode &operator=(Tnode &&) = default;
+    Tnode& operator=(Tnode&&)           = default;
     /**
      * @brief Function to count the number of children a node in the trie has
      * @param node a trie node whose children need to be counted
      * @return count of the number of children of the given node (max 26)
      */
-    inline uint8_t numberOfChildren(Tnode *node) {
+    inline
+    uint8_t
+    numberOfChildren(Tnode* node) {
         return ENGLISH_ALPHABET_SIZE -
                std::count(node->english.begin(), node->english.end(), nullptr);
     }
 
     // Functions to perform operations on trie
-    void Insert(const std::string &entry);
+    void Insert(const std::string& entry);
     void Delete(std::string entry);
-    void DeleteFrom(Tnode *delete_from, std::string delete_string,
-                    int remove_index);
-    bool SearchPresence(const std::string &key);
-    void SuggestAutocomplete(Tnode *new_root, const std::string &prefix);
-    void SearchSuggestions(const std::string &key);
+    void
+    DeleteFrom(Tnode* delete_from, std::string delete_string, int remove_index);
+    bool SearchPresence(const std::string& key);
+    void SuggestAutocomplete(Tnode* new_root, const std::string& prefix);
+    void SearchSuggestions(const std::string& key);
     void SuggestFreqAutocomplete(
-        Tnode *new_root, const std::string &prefix,
-        std::priority_queue<std::pair<int, std::string> > *suggestions);
-    void SearchFreqSuggestions(const std::string &key);
+        Tnode*                                            new_root,
+        const std::string&                                prefix,
+        std::priority_queue<std::pair<int, std::string>>* suggestions);
+    void SearchFreqSuggestions(const std::string& key);
     void SelectionTop_3(
-        std::priority_queue<std::pair<int, std::string> > *suggestions);
+        std::priority_queue<std::pair<int, std::string>>* suggestions);
 
     // To free up the dynamically allocated objects
     ~Tnode() {
         int i = 0;
         for (i = 0; i < ENGLISH_ALPHABET_SIZE; i++) {
-            if (english[i]) {
-                delete english[i];
-            }
+            if (english[i]) { delete english[i]; }
         }
     }
 };
@@ -104,11 +105,12 @@ class Tnode {
  * @brief Function to insert a word in the trie
  * @param entry string entry to be inserted in the trie
  */
-void Tnode::Insert(const std::string &entry) {
-    Tnode *cur_pos = this;
-    int letter_index = 0;
+void
+Tnode::Insert(const std::string& entry) {
+    Tnode* cur_pos      = this;
+    int    letter_index = 0;
 
-    for (auto &i : entry) {
+    for (auto& i : entry) {
         // To ignore case
         letter_index = tolower(i) - 97;
 
@@ -134,8 +136,10 @@ void Tnode::Insert(const std::string &entry) {
  * @param remove_index index denoting the beginning of the substring to be
  * deleted
  */
-void Tnode::DeleteFrom(Tnode *delete_from, std::string delete_string,
-                       int remove_index) {
+void
+Tnode::DeleteFrom(Tnode*      delete_from,
+                  std::string delete_string,
+                  int         remove_index) {
     if (delete_string.size() == remove_index) {
         int letter_index = tolower(delete_string[remove_index]) - 97;
 
@@ -150,9 +154,10 @@ void Tnode::DeleteFrom(Tnode *delete_from, std::string delete_string,
  * @brief Function to verify presence and hence delete an entry from the trie
  * @param entry string entry to be deleted from the trie
  */
-void Tnode::Delete(std::string entry) {
-    Tnode *cur_pos = this,
-          *delete_from = this;  // Current pointer pointing to root
+void
+Tnode::Delete(std::string entry) {
+    Tnode *cur_pos     = this,
+          *delete_from = this; // Current pointer pointing to root
     int letter_index = 0, delete_from_index = 0, i = 0, n = entry.size();
 
     for (i = 0; i < n; i++) {
@@ -168,10 +173,10 @@ void Tnode::Delete(std::string entry) {
         // has 2 or more branches It cannot be deleted while deleting the
         // required entry.
         if (numberOfChildren(cur_pos) > 1 || cur_pos->endOfWord) {
-            delete_from = cur_pos;      // denotes the beginning of the shortest
-                                        // suffix that is allowed to be deleted
-            delete_from_index = i - 1;  // Beginning index of the suffix
-                                        // corresponding to the 'entry'
+            delete_from = cur_pos;     // denotes the beginning of the shortest
+                                       // suffix that is allowed to be deleted
+            delete_from_index = i - 1; // Beginning index of the suffix
+                                       // corresponding to the 'entry'
         }
 
         // Traversing through the entry
@@ -196,7 +201,7 @@ void Tnode::Delete(std::string entry) {
     // The first character of the suffix to be deleted
     letter_index = tolower(entry[delete_from_index + 1]) - 97;
     // Point cur_pos to the next node
-    cur_pos = delete_from->english[letter_index];
+    cur_pos      = delete_from->english[letter_index];
     // Sever the connection from the main trie
     delete_from->english[letter_index] = nullptr;
 
@@ -217,16 +222,15 @@ void Tnode::Delete(std::string entry) {
  * @return true if the key is found
  * @return false if the key is not found
  */
-bool Tnode::SearchPresence(const std::string &key) {
-    Tnode *cur_pos = this;
-    int letter_index = 0;
+bool
+Tnode::SearchPresence(const std::string& key) {
+    Tnode* cur_pos      = this;
+    int    letter_index = 0;
 
-    for (auto &i : key) {
+    for (auto& i : key) {
         letter_index = tolower(i) - 97;
         // If any character in the order of the key is absent, word not found!
-        if (cur_pos->english[letter_index] == nullptr) {
-            return false;
-        }
+        if (cur_pos->english[letter_index] == nullptr) { return false; }
         cur_pos = cur_pos->english[letter_index];
     }
     // Word is only present in the trie if the key is a valid complete entry and
@@ -246,7 +250,8 @@ bool Tnode::SearchPresence(const std::string &key) {
  * of prefix
  * @param prefix the common prefix that all the suggestions must have
  */
-void Tnode::SuggestAutocomplete(Tnode *new_root, const std::string &prefix) {
+void
+Tnode::SuggestAutocomplete(Tnode* new_root, const std::string& prefix) {
     // Iterate through all 26 nodes as we have to print all strings with the
     // given prefix
     int i = 0;
@@ -271,17 +276,18 @@ void Tnode::SuggestAutocomplete(Tnode *new_root, const std::string &prefix) {
  * "abcde", "abcdefg".
  * @param key the string key to be searched for suggestions
  */
-void Tnode::SearchSuggestions(const std::string &key) {
+void
+Tnode::SearchSuggestions(const std::string& key) {
     Tnode *cur_pos = nullptr, *prev_pos = nullptr;
-    cur_pos = prev_pos = this;  // maintaining 2 pointers, initialized to root
-    int letter_index = 0;
+    cur_pos = prev_pos = this; // maintaining 2 pointers, initialized to root
+    int         letter_index = 0;
     std::string prefix =
-        "";  // variable storing the updated value of longest common prefix
+        ""; // variable storing the updated value of longest common prefix
 
-    for (auto &i : key) {
+    for (auto& i : key) {
         letter_index = tolower(i) - 97;
-        prev_pos = cur_pos;  // Previous pointer updated to point to the last
-                             // char of the longest common prefix
+        prev_pos     = cur_pos; // Previous pointer updated to point to the last
+                                // char of the longest common prefix
 
         // When the node for the character does not exist, longest prefix has
         // been determined and SuggestAutocomplete is called
@@ -301,7 +307,7 @@ void Tnode::SearchSuggestions(const std::string &key) {
         (cur_pos->frequency)++;
     }
 
-    (void)prev_pos;  // Idiom to ignore previous pointer
+    (void)prev_pos; // Idiom to ignore previous pointer
 
     // Call for suggestions when the search key is present as an entry/a prefix
     // in the trie
@@ -317,8 +323,9 @@ void Tnode::SearchSuggestions(const std::string &key) {
  * @param suggestions a max heap that contains pairs of (frequency, word)
  * heapified based on frequency
  */
-void Tnode::SelectionTop_3(
-    std::priority_queue<std::pair<int, std::string> > *suggestions) {
+void
+Tnode::SelectionTop_3(
+    std::priority_queue<std::pair<int, std::string>>* suggestions) {
     // Display Either top 3 or total number of suggestions, whichever is smaller
     int n = suggestions->size(), Top = 0;
     Top = n < 3 ? n : 3;
@@ -337,9 +344,11 @@ void Tnode::SelectionTop_3(
  * @param suggestions a max heap that contains pairs of (frequency, word)
  * heapified based on frequency
  */
-void Tnode::SuggestFreqAutocomplete(
-    Tnode *new_root, const std::string &prefix,
-    std::priority_queue<std::pair<int, std::string> > *suggestions) {
+void
+Tnode::SuggestFreqAutocomplete(
+    Tnode*                                            new_root,
+    const std::string&                                prefix,
+    std::priority_queue<std::pair<int, std::string>>* suggestions) {
     int i = 0;
     for (i = 0; i < ENGLISH_ALPHABET_SIZE; i++) {
         if (new_root->english[i] != nullptr) {
@@ -365,23 +374,24 @@ void Tnode::SuggestFreqAutocomplete(
  * among the matches would be displayed viz. "abcddef", "abc", "abcdefg".
  * @param key the string key to be searched for suggestions
  */
-void Tnode::SearchFreqSuggestions(const std::string &key) {
+void
+Tnode::SearchFreqSuggestions(const std::string& key) {
     Tnode *cur_pos = nullptr, *prev_pos = nullptr;
-    cur_pos = prev_pos = this;  // maintaining 2 pointers, initialized to root
-    int letter_index = 0;
+    cur_pos = prev_pos = this; // maintaining 2 pointers, initialized to root
+    int         letter_index = 0;
     std::string prefix =
-        "";  // variable storing the updated value of longest common prefix
-    std::priority_queue<std::pair<int, std::string> >
-        suggestions;  // max heap to store (frequency, word) in descending order
-                      // of freq
+        ""; // variable storing the updated value of longest common prefix
+    std::priority_queue<std::pair<int, std::string>>
+        suggestions; // max heap to store (frequency, word) in descending order
+                     // of freq
 
-    std::priority_queue<std::pair<int, std::string> > *Suggestions =
+    std::priority_queue<std::pair<int, std::string>>* Suggestions =
         &suggestions;
 
-    for (auto &i : key) {
+    for (auto& i : key) {
         letter_index = tolower(i) - 97;
-        prev_pos = cur_pos;  // Previous pointer updated to point to the last
-                             // char of the longest common prefix
+        prev_pos     = cur_pos; // Previous pointer updated to point to the last
+                                // char of the longest common prefix
 
         // When the node for the character does not exist, longest prefix has
         // been determined and SuggestFreqAutocomplete is called
@@ -403,7 +413,7 @@ void Tnode::SearchFreqSuggestions(const std::string &key) {
         std::cout << key << std::endl;
     }
 
-    (void)prev_pos;  // Idiom to ignore previous pointer
+    (void)prev_pos; // Idiom to ignore previous pointer
 
     // Call for Suggestions when the search key is present as an entry/a prefix
     // in the trie
@@ -415,23 +425,23 @@ void Tnode::SearchFreqSuggestions(const std::string &key) {
               << std::endl;
     return;
 }
-}  // namespace trie_operations
-}  // namespace operations_on_datastructures
+} // namespace trie_operations
+} // namespace operations_on_datastructures
 
 /**
  * @brief Function to test a simple search before and after deleting
  * an entry. And to test out the multiple variants of search.
  */
-static void test() {
+static
+void
+test() {
     auto root = new operations_on_datastructures::trie_operations::Tnode();
     std::vector<std::string> inputs = {
         "abcde", "sss",    "ssss",  "ssst", "sssu", "sssv",
         "sst",   "ssts",   "sstt",  "sstu", "tutu", "tutuv",
         "tutuu", "tutuvs", "tutus", "tvst", "tvsu", "vvvv"};
 
-    for (auto &i : inputs) {
-        root->Insert(i);
-    }
+    for (auto& i : inputs) { root->Insert(i); }
     // Search an existing entry
     assert(root->SearchPresence("vvvv"));
     std::cout << root->SearchPresence("vvvv") << std::endl;
@@ -451,17 +461,18 @@ static void test() {
     root->SearchSuggestions("tutuvs");
 
     root->SearchFreqSuggestions(
-        "tu");  // The top 3 frequent entries with prefix tu are tutu, tutuv &
-                // tutuvs respectively
+        "tu"); // The top 3 frequent entries with prefix tu are tutu, tutuv &
+               // tutuvs respectively
     root->SearchSuggestions(
-        "");  // Empty search to list all the entries in the trie
+        "");   // Empty search to list all the entries in the trie
 }
 
 /**
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

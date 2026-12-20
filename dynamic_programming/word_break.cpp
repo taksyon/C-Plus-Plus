@@ -57,8 +57,8 @@ namespace word_break {
  * @returns `true` if str is present in strSet
  * @returns `false` if str is not present in strSet
  */
-bool exists(const std::string &str,
-            const std::unordered_set<std::string> &strSet) {
+bool
+exists(const std::string& str, const std::unordered_set<std::string>& strSet) {
     return strSet.find(str) != strSet.end();
 }
 
@@ -77,8 +77,11 @@ bool exists(const std::string &str,
  * index pos
  * @returns `false` otherwise
  */
-bool check(const std::string &s, const std::unordered_set<std::string> &strSet,
-           int pos, std::vector<int> *dp) {
+bool
+check(const std::string&                     s,
+      const std::unordered_set<std::string>& strSet,
+      int                                    pos,
+      std::vector<int>*                      dp) {
     if (pos == s.length()) {
         // if we have reached till the end of the string, means we have
         // segmented throughout correctly hence we have a solution, thus
@@ -94,13 +97,13 @@ bool check(const std::string &s, const std::unordered_set<std::string> &strSet,
     }
 
     std::string wordTillNow =
-        "";  // string to save the prefixes of word till different positons
+        ""; // string to save the prefixes of word till different positons
 
     for (int i = pos; i < s.length(); i++) {
         // Loop starting from pos to end, to check valid set of
         // segmentations if any
         wordTillNow +=
-            std::string(1, s[i]);  // storing the prefix till the position i
+            std::string(1, s[i]); // storing the prefix till the position i
 
         // if the prefix till current position is present in the dictionary
         // and the remaining substring can also be segmented legally, then
@@ -112,8 +115,8 @@ bool check(const std::string &s, const std::unordered_set<std::string> &strSet,
     }
     // if function has still not returned, then there must be no legal
     // segmentation possible after segmenting at pos
-    dp->at(pos) = 0;  // so set solution at pos as false
-    return false;     // and return no solution at position pos
+    dp->at(pos) = 0; // so set solution at pos as false
+    return false;    // and return no solution at position pos
 }
 
 /**
@@ -128,13 +131,12 @@ bool check(const std::string &s, const std::unordered_set<std::string> &strSet,
  * wordDict
  * @return `false` otherwise
  */
-bool wordBreak(const std::string &s, const std::vector<std::string> &wordDict) {
+bool
+wordBreak(const std::string& s, const std::vector<std::string>& wordDict) {
     // unordered set to store words in the dictionary for constant time
     // search
     std::unordered_set<std::string> strSet;
-    for (const auto &s : wordDict) {
-        strSet.insert(s);
-    }
+    for (const auto& s : wordDict) { strSet.insert(s); }
     // a vector to be used for memoization, whose value at index i will
     // tell if the string s can be segmented (correctly) at position i.
     // initializing it with INT_MAX (which will denote no solution)
@@ -146,16 +148,18 @@ bool wordBreak(const std::string &s, const std::vector<std::string> &wordDict) {
     return check(s, strSet, 0, &dp);
 }
 
-}  // namespace word_break
-}  // namespace dynamic_programming
+} // namespace word_break
+} // namespace dynamic_programming
 
 /**
  * @brief Test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // the complete string
-    const std::string s = "applepenapple";
+    const std::string s                     = "applepenapple";
     // the dictionary to be used
     const std::vector<std::string> wordDict = {"apple", "pen"};
 
@@ -171,11 +175,12 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // call the test function :)
+int
+main() {
+    test(); // call the test function :)
 
     // the complete string
-    const std::string s = "applepenapple";
+    const std::string s                     = "applepenapple";
     // the dictionary to be used
     const std::vector<std::string> wordDict = {"apple", "pen"};
 

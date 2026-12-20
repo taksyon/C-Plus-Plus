@@ -9,10 +9,10 @@
  * @author [OGscorpion](https://github.com/OGscorpion)
  */
 #define _USE_MATH_DEFINES
-#include <cassert>   /// for assert
-#include <cmath>     /// for M_PI definition and pow()
-#include <cstdint>   /// for uint16_t datatype
-#include <iostream>  /// for IO operations
+#include <cassert>  /// for assert
+#include <cmath>    /// for M_PI definition and pow()
+#include <cstdint>  /// for uint16_t datatype
+#include <iostream> /// for IO operations
 
 /**
  * @namespace math
@@ -25,7 +25,8 @@ namespace math {
  * @returns perimeter of square
  */
 template <typename T>
-T square_perimeter(T length) {
+T
+square_perimeter(T length) {
     return 4 * length;
 }
 
@@ -37,7 +38,8 @@ T square_perimeter(T length) {
  * @returns perimeter of the rectangle
  */
 template <typename T>
-T rect_perimeter(T length, T width) {
+T
+rect_perimeter(T length, T width) {
     return 2 * (length + width);
 }
 
@@ -49,7 +51,8 @@ T rect_perimeter(T length, T width) {
  * @returns perimeter of the triangle
  */
 template <typename T>
-T triangle_perimeter(T base, T height, T hypotenuse) {
+T
+triangle_perimeter(T base, T height, T hypotenuse) {
     return base + height + hypotenuse;
 }
 
@@ -60,7 +63,8 @@ T triangle_perimeter(T base, T height, T hypotenuse) {
  * @returns perimeter of the circle
  */
 template <typename T>
-T circle_perimeter(T radius) {
+T
+circle_perimeter(T radius) {
     return 2 * M_PI * radius;
 }
 
@@ -72,7 +76,8 @@ T circle_perimeter(T radius) {
  * @returns perimeter of the parallelogram
  */
 template <typename T>
-T parallelogram_perimeter(T base, T height) {
+T
+parallelogram_perimeter(T base, T height) {
     return 2 * (base + height);
 }
 
@@ -83,7 +88,8 @@ T parallelogram_perimeter(T base, T height) {
  * @returns surface perimeter of the cube
  */
 template <typename T>
-T cube_surface_perimeter(T length) {
+T
+cube_surface_perimeter(T length) {
     return 12 * length;
 }
 
@@ -96,7 +102,8 @@ T cube_surface_perimeter(T length) {
  * @returns surface perimeter of the polygon
  */
 template <typename T>
-T n_polygon_surface_perimeter(T sides, T length) {
+T
+n_polygon_surface_perimeter(T sides, T length) {
     return sides * length;
 }
 
@@ -108,41 +115,44 @@ T n_polygon_surface_perimeter(T sides, T length) {
  * @returns surface perimeter of the cylinder
  */
 template <typename T>
-T cylinder_surface_perimeter(T radius, T height) {
+T
+cylinder_surface_perimeter(T radius, T height) {
     return (2 * radius) + (2 * height);
 }
-}  // namespace math
+} // namespace math
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // I/O variables for testing
-    uint16_t int_length = 0;      // 16 bit integer length input
-    uint16_t int_width = 0;       // 16 bit integer width input
-    uint16_t int_base = 0;        // 16 bit integer base input
-    uint16_t int_height = 0;      // 16 bit integer height input
-    uint16_t int_hypotenuse = 0;  // 16 bit integer hypotenuse input
-    uint16_t int_sides = 0;       // 16 bit integer sides input
-    uint16_t int_expected = 0;    // 16 bit integer expected output
-    uint16_t int_perimeter = 0;   // 16 bit integer output
+    uint16_t int_length     = 0;   // 16 bit integer length input
+    uint16_t int_width      = 0;   // 16 bit integer width input
+    uint16_t int_base       = 0;   // 16 bit integer base input
+    uint16_t int_height     = 0;   // 16 bit integer height input
+    uint16_t int_hypotenuse = 0;   // 16 bit integer hypotenuse input
+    uint16_t int_sides      = 0;   // 16 bit integer sides input
+    uint16_t int_expected   = 0;   // 16 bit integer expected output
+    uint16_t int_perimeter  = 0;   // 16 bit integer output
 
-    float float_length = NAN;     // float length input
-    float float_expected = NAN;   // float expected output
-    float float_perimeter = NAN;  // float output
+    float float_length      = NAN; // float length input
+    float float_expected    = NAN; // float expected output
+    float float_perimeter   = NAN; // float output
 
-    double double_length = NAN;     // double length input
-    double double_width = NAN;      // double width input
-    double double_radius = NAN;     // double radius input
-    double double_height = NAN;     // double height input
-    double double_expected = NAN;   // double expected output
-    double double_perimeter = NAN;  // double output
+    double double_length    = NAN; // double length input
+    double double_width     = NAN; // double width input
+    double double_radius    = NAN; // double radius input
+    double double_height    = NAN; // double height input
+    double double_expected  = NAN; // double expected output
+    double double_perimeter = NAN; // double output
 
     // 1st test
-    int_length = 5;
-    int_expected = 20;
-    int_perimeter = math::square_perimeter(int_length);
+    int_length              = 5;
+    int_expected            = 20;
+    int_perimeter           = math::square_perimeter(int_length);
 
     std::cout << "perimeter OF A SQUARE (int)" << std::endl;
     std::cout << "Input Length: " << int_length << std::endl;
@@ -152,8 +162,8 @@ static void test() {
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 2nd test
-    float_length = 2.5;
-    float_expected = 10;
+    float_length    = 2.5;
+    float_expected  = 10;
     float_perimeter = math::square_perimeter(float_length);
 
     std::cout << "perimeter OF A SQUARE (float)" << std::endl;
@@ -164,9 +174,9 @@ static void test() {
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 3rd test
-    int_length = 4;
-    int_width = 7;
-    int_expected = 22;
+    int_length    = 4;
+    int_width     = 7;
+    int_expected  = 22;
     int_perimeter = math::rect_perimeter(int_length, int_width);
 
     std::cout << "perimeter OF A RECTANGLE (int)" << std::endl;
@@ -178,9 +188,9 @@ static void test() {
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 4th test
-    double_length = 2.5;
-    double_width = 5.7;
-    double_expected = 16.4;
+    double_length    = 2.5;
+    double_width     = 5.7;
+    double_expected  = 16.4;
     double_perimeter = math::rect_perimeter(double_length, double_width);
 
     std::cout << "perimeter OF A RECTANGLE (double)" << std::endl;
@@ -192,10 +202,10 @@ static void test() {
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 5th test
-    int_base = 10;
-    int_height = 3;
+    int_base       = 10;
+    int_height     = 3;
     int_hypotenuse = 5;
-    int_expected = 18;
+    int_expected   = 18;
     int_perimeter =
         math::triangle_perimeter(int_base, int_height, int_hypotenuse);
 
@@ -210,8 +220,8 @@ static void test() {
     // 6th test
     double_radius = 6;
     double_expected =
-        37.69911184307752;  // rounded down because the double datatype
-                            // truncates after 14 decimal places
+        37.69911184307752; // rounded down because the double datatype
+                           // truncates after 14 decimal places
     double_perimeter = math::circle_perimeter(double_radius);
 
     std::cout << "perimeter OF A CIRCLE" << std::endl;
@@ -222,9 +232,9 @@ static void test() {
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 7th test
-    int_base = 6;
-    int_height = 7;
-    int_expected = 26;
+    int_base      = 6;
+    int_height    = 7;
+    int_expected  = 26;
     int_perimeter = math::parallelogram_perimeter(int_base, int_height);
 
     std::cout << "perimeter OF A PARALLELOGRAM" << std::endl;
@@ -236,8 +246,8 @@ static void test() {
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 8th test
-    double_length = 5.5;
-    double_expected = 66.0;
+    double_length    = 5.5;
+    double_expected  = 66.0;
     double_perimeter = math::cube_surface_perimeter(double_length);
 
     std::cout << "SURFACE perimeter OF A CUBE" << std::endl;
@@ -248,9 +258,9 @@ static void test() {
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 9th test
-    int_sides = 7;
-    int_length = 10;
-    int_expected = 70;
+    int_sides     = 7;
+    int_length    = 10;
+    int_expected  = 70;
     int_perimeter = math::n_polygon_surface_perimeter(int_sides, int_length);
 
     std::cout << "SURFACE perimeter OF A N-POLYGON" << std::endl;
@@ -262,8 +272,8 @@ static void test() {
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 10th test
-    double_radius = 4.0;
-    double_height = 7.0;
+    double_radius   = 4.0;
+    double_height   = 7.0;
     double_expected = 22.0;
     double_perimeter =
         math::cylinder_surface_perimeter(double_radius, double_height);
@@ -281,7 +291,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

@@ -15,12 +15,11 @@ namespace {
  * (first-in-first-out) manner.
  * @tparam T datatype to store in the queue
  */
-template <typename T>
-class MyQueue {
- private:
+template <typename T> class MyQueue {
+  private:
     std::stack<T> s1, s2;
 
- public:
+  public:
     /**
      * Constructor for queue.
      */
@@ -51,7 +50,8 @@ class MyQueue {
  * Appends element to the end of the queue
  */
 template <typename T>
-void MyQueue<T>::push(T x) {
+void
+MyQueue<T>::push(T x) {
     while (!s2.empty()) {
         s1.push(s2.top());
         s2.pop();
@@ -67,7 +67,8 @@ void MyQueue<T>::push(T x) {
  * Removes element from the front of the queue
  */
 template <typename T>
-const T& MyQueue<T>::pop() {
+const T&
+MyQueue<T>::pop() {
     const T& temp = MyQueue::peek();
     s2.pop();
     return temp;
@@ -78,10 +79,9 @@ const T& MyQueue<T>::pop() {
  * Does not remove it.
  */
 template <typename T>
-const T& MyQueue<T>::peek() const {
-    if (!empty()) {
-        return s2.top();
-    }
+const T&
+MyQueue<T>::peek() const {
+    if (!empty()) { return s2.top(); }
     std::cerr << "Queue is empty" << std::endl;
     exit(0);
 }
@@ -90,15 +90,17 @@ const T& MyQueue<T>::peek() const {
  * Checks whether a queue is empty
  */
 template <typename T>
-bool MyQueue<T>::empty() const {
+bool
+MyQueue<T>::empty() const {
     return s2.empty() && s1.empty();
 }
-}  // namespace
+} // namespace
 
 /**
  * Testing function
  */
-void queue_test() {
+void
+queue_test() {
     MyQueue<int> que;
     std::cout << "Test #1\n";
     que.push(2);
@@ -138,7 +140,8 @@ void queue_test() {
 /**
  * Main function, calls testing function
  */
-int main() {
+int
+main() {
     queue_test();
     return 0;
 }

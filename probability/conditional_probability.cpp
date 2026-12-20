@@ -22,11 +22,11 @@
  * @author [SomrajBanik](https://github.com/SomrajBanik)
  */
 
-#include <cassert>    /// for assert
-#include <cmath>      /// for std::fabs
-#include <iostream>   /// for IO operations
-#include <stdexcept>  /// for std::invalid_argument
-#include <string>     /// for std::string
+#include <cassert>   /// for assert
+#include <cmath>     /// for std::fabs
+#include <iostream>  /// for IO operations
+#include <stdexcept> /// for std::invalid_argument
+#include <string>    /// for std::string
 
 /**
  * @namespace probability
@@ -48,7 +48,8 @@ namespace conditional_probability {
  * @throws std::invalid_argument if p_given is not in (0, 1], or if
  * p_intersect is not in [0, p_given]
  */
-double conditional_compute(double p_intersect, double p_given) {
+double
+conditional_compute(double p_intersect, double p_given) {
     if (p_given <= 0.0 || p_given > 1.0) {
         throw std::invalid_argument("The given probability must be in (0, 1].");
     }
@@ -60,17 +61,19 @@ double conditional_compute(double p_intersect, double p_given) {
     return p_intersect / p_given;
 }
 
-}  // namespace conditional_probability
-}  // namespace probability
+} // namespace conditional_probability
+} // namespace probability
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     using probability::conditional_probability::conditional_compute;
 
-    const double epsilon = 1e-9;  /// tolerance for double comparison
+    const double epsilon = 1e-9; /// tolerance for double comparison
 
     std::cout << "\n\n";
     std::cout << "Testing conditional probability...\n\n";
@@ -112,7 +115,7 @@ static void test() {
     bool thrown = false;
     try {
         conditional_compute(0.2, 0.0);
-    } catch (const std::invalid_argument &e) {
+    } catch (const std::invalid_argument& e) {
         std::cout << "Error caught: " << e.what() << "\n";
         assert(std::string(e.what()) ==
                "The given probability must be in (0, 1].");
@@ -126,7 +129,7 @@ static void test() {
     thrown = false;
     try {
         conditional_compute(-0.1, 0.5);
-    } catch (const std::invalid_argument &e) {
+    } catch (const std::invalid_argument& e) {
         std::cout << "Error caught: " << e.what() << "\n";
         assert(std::string(e.what()) ==
                "P(intersection) must be between 0 and the given probability.");
@@ -140,7 +143,7 @@ static void test() {
     thrown = false;
     try {
         conditional_compute(0.2, 1.5);
-    } catch (const std::invalid_argument &e) {
+    } catch (const std::invalid_argument& e) {
         std::cout << "Error caught: " << e.what() << "\n";
         assert(std::string(e.what()) ==
                "The given probability must be in (0, 1].");
@@ -156,7 +159,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
+int
+main() {
     test(); // run self test implementations
     return 0;
 }

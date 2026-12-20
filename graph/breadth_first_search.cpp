@@ -59,18 +59,18 @@
  */
 namespace graph {
 /* Class Graph definition */
-template <typename T>
-class Graph {
+template <typename T> class Graph {
     /**
      *  adjacency_list maps every vertex to the list of its neighbours in the
      * order in which they are added.
      */
-    std::map<T, std::list<T> > adjacency_list;
+    std::map<T, std::list<T>> adjacency_list;
 
- public:
+  public:
     Graph() = default;
     ;
-    void add_edge(T u, T v, bool bidir = true) {
+    void
+    add_edge(T u, T v, bool bidir = true) {
         /**
          *  add_edge(u,v,bidir) is used to add an edge between node u and
          * node v by default , bidir is made true , i.e graph is
@@ -80,10 +80,10 @@ class Graph {
          *  to make the graph unidirectional pass the third parameter of
          * add_edge as false which will
          */
-        adjacency_list[u].push_back(v);  // u-->v edge added
+        adjacency_list[u].push_back(v);     // u-->v edge added
         if (bidir == true) {
             // if graph is bidirectional
-            adjacency_list[v].push_back(u);  // v-->u edge added
+            adjacency_list[v].push_back(u); // v-->u edge added
         }
     }
 
@@ -92,14 +92,15 @@ class Graph {
      *  mapping which maps the nodes to a boolean value representing whether the
      *  node was traversed or not.
      */
-    std::map<T, bool> breadth_first_search(T src) {
+    std::map<T, bool>
+    breadth_first_search(T src) {
         /// mapping to keep track of all visited nodes
         std::map<T, bool> visited;
         /// initialise every possible vertex to map to false
         /// initially none of the vertices are unvisited
-        for (auto const &adjlist : adjacency_list) {
+        for (auto const& adjlist : adjacency_list) {
             visited[adjlist.first] = false;
-            for (auto const &node : adjacency_list[adjlist.first]) {
+            for (auto const& node : adjacency_list[adjlist.first]) {
                 visited[node] = false;
             }
         }
@@ -117,7 +118,7 @@ class Graph {
             T node = tracker.front();
             /// remove the node from the queue
             tracker.pop();
-            for (T const &neighbour : adjacency_list[node]) {
+            for (T const& neighbour : adjacency_list[node]) {
                 /// check every vertex connected to the node which are still
                 /// unvisited
                 if (!visited[neighbour]) {
@@ -132,20 +133,22 @@ class Graph {
     }
 };
 /* Class definition ends */
-}  // namespace graph
+} // namespace graph
 
 /** Test function */
-static void tests() {
+static
+void
+tests() {
     /// Test 1 Begin
-    graph::Graph<int> g;
+    graph::Graph<int>   g;
     std::map<int, bool> correct_result;
     g.add_edge(0, 1);
     g.add_edge(1, 2);
     g.add_edge(2, 3);
-    correct_result[0] = true;
-    correct_result[1] = true;
-    correct_result[2] = true;
-    correct_result[3] = true;
+    correct_result[0]                   = true;
+    correct_result[1]                   = true;
+    correct_result[2]                   = true;
+    correct_result[3]                   = true;
 
     std::map<int, bool> returned_result = g.breadth_first_search(2);
 
@@ -172,17 +175,18 @@ static void tests() {
     std::map<std::string, bool> returned_res =
         g2.breadth_first_search("Kanpur");
     correct_res["Gorakhpur"] = false;
-    correct_res["Lucknow"] = false;
-    correct_res["Kanpur"] = true;
-    correct_res["Agra"] = true;
+    correct_res["Lucknow"]   = false;
+    correct_res["Kanpur"]    = true;
+    correct_res["Agra"]      = true;
     correct_res["Prayagraj"] = false;
-    correct_res["Noida"] = true;
+    correct_res["Noida"]     = true;
     assert(correct_res == returned_res);
     std::cout << "Test 3 Passed..." << std::endl;
 }
 
 /** Main function */
-int main() {
+int
+main() {
     tests();
     size_t edges = 0;
     std::cout << "Enter the number of edges: ";

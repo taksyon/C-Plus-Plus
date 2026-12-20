@@ -34,10 +34,10 @@
  * @author [Nirjas Jakilim](github.com/nirzak)
  */
 
-#include <cassert>   /// for assert
-#include <cstdint>   /// for std::uint64_t
-#include <iostream>  /// for IO operations
-#include <vector>    /// for std::vector
+#include <cassert>  /// for assert
+#include <cstdint>  /// for std::uint64_t
+#include <iostream> /// for IO operations
+#include <vector>   /// for std::vector
 
 /**
  * @namespace dynamic_programming
@@ -65,14 +65,15 @@ namespace minimum_edit_distance {
  * @returns y if `y` is the minimum value
  * @returns z if `z` is the minimum value
  */
-uint64_t min(uint64_t x, uint64_t y, uint64_t z) {
+uint64_t
+min(uint64_t x, uint64_t y, uint64_t z) {
     if (x <= y && x <= z) {
-        return x;  /// returns x, if x is the minimum value
+        return x; /// returns x, if x is the minimum value
     }
     if (y <= x && y <= z) {
-        return y;  /// returns y, if y is the minimum value
+        return y; /// returns y, if y is the minimum value
     } else {
-        return z;  /// returns z if z is the minimum value
+        return z; /// returns z if z is the minimum value
     }
 }
 
@@ -89,14 +90,14 @@ uint64_t min(uint64_t x, uint64_t y, uint64_t z) {
  * @returns dp[m][n] the minimum cost of operations
  * needed to convert str1 to str2
  */
-uint64_t editDistDP(std::string str1, std::string str2, uint64_t m,
-                    uint64_t n) {
+uint64_t
+editDistDP(std::string str1, std::string str2, uint64_t m, uint64_t n) {
     /// Create a table to store results of subproblems
     std::vector<std::vector<uint64_t>> dp(
         m + 1,
         std::vector<uint64_t>(
             n +
-            1));  /// creasting 2D vector dp to store the results of subproblems
+            1)); /// creasting 2D vector dp to store the results of subproblems
 
     /// Fill d[][] in bottom up manner
     for (uint64_t i = 0; i <= m; i++) {
@@ -104,13 +105,13 @@ uint64_t editDistDP(std::string str1, std::string str2, uint64_t m,
             /// If first string is empty, only option is to
             /// insert all characters of second string
             if (i == 0) {
-                dp[i][j] = j;  /// Minimum operations = j
+                dp[i][j] = j; /// Minimum operations = j
             }
 
             /// If second string is empty, only option is to
             /// remove all characters of second string
             else if (j == 0) {
-                dp[i][j] = i;  /// Minimum operations = i
+                dp[i][j] = i; /// Minimum operations = i
             }
 
             /// If last characters are same, ignore last char
@@ -122,41 +123,43 @@ uint64_t editDistDP(std::string str1, std::string str2, uint64_t m,
             /// If the last character is different, consider all
             /// possibilities and find the minimum
             else {
-                dp[i][j] = 1 + min(dp[i][j - 1],       // Insert
-                                   dp[i - 1][j],       // Remove
-                                   dp[i - 1][j - 1]);  // Replace
+                dp[i][j] = 1 + min(dp[i][j - 1],      // Insert
+                                   dp[i - 1][j],      // Remove
+                                   dp[i - 1][j - 1]); // Replace
             }
         }
     }
 
-    return dp[m][n];  /// returning the minimum cost of operations needed to
-                      /// convert str1 to str2
+    return dp[m][n]; /// returning the minimum cost of operations needed to
+                     /// convert str1 to str2
 }
-}  // namespace minimum_edit_distance
-}  // namespace dynamic_programming
+} // namespace minimum_edit_distance
+} // namespace dynamic_programming
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // 1st test
-    std::string str1 = "INTENTION";  // Sample input of 1st string
-    std::string str2 = "EXECUTION";  // Sample input of 2nd string
-    uint64_t expected_output1 = 5;   // Expected minimum cost
+    std::string str1             = "INTENTION"; // Sample input of 1st string
+    std::string str2             = "EXECUTION"; // Sample input of 2nd string
+    uint64_t    expected_output1 = 5;           // Expected minimum cost
     uint64_t output1 = dynamic_programming::minimum_edit_distance::editDistDP(
         str1, str2, str1.length(),
-        str2.length());  // calling the editDistDP function and storing the
-                         // result on output1
+        str2.length());       // calling the editDistDP function and storing the
+                              // result on output1
     assert(output1 ==
-           expected_output1);  // comparing the output with the expected output
+           expected_output1); // comparing the output with the expected output
     std::cout << "Minimum Number of Operations Required: " << output1
               << std::endl;
 
     // 2nd test
-    std::string str3 = "SATURDAY";
-    std::string str4 = "SUNDAY";
-    uint64_t expected_output2 = 3;
+    std::string str3             = "SATURDAY";
+    std::string str4             = "SUNDAY";
+    uint64_t    expected_output2 = 3;
     uint64_t output2 = dynamic_programming::minimum_edit_distance::editDistDP(
         str3, str4, str3.length(), str4.length());
     assert(output2 == expected_output2);
@@ -168,7 +171,8 @@ static void test() {
  * @brief main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

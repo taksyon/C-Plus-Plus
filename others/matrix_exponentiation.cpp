@@ -54,8 +54,8 @@ vector<ll> fib_b, fib_c;
  * \param [in] B \p matrix 2 of size (p\f$\times\f$q)\n\note \f$p=n\f$
  * \result matrix of dimension (m\f$\times\f$q)
  */
-vector<vector<ll>> multiply(const vector<vector<ll>> &A,
-                            const vector<vector<ll>> &B) {
+vector<vector<ll>>
+multiply(const vector<vector<ll>>& A, const vector<vector<ll>>& B) {
     vector<vector<ll>> C(mat_size + 1, vector<ll>(mat_size + 1));
     for (ll i = 1; i <= mat_size; i++) {
         for (ll j = 1; j <= mat_size; j++) {
@@ -73,9 +73,9 @@ vector<vector<ll>> multiply(const vector<vector<ll>> &A,
  * \param [in] p exponent
  * \return matrix of same dimension as A
  */
-vector<vector<ll>> power(const vector<vector<ll>> &A, ll p) {
-    if (p == 1)
-        return A;
+vector<vector<ll>>
+power(const vector<vector<ll>>& A, ll p) {
+    if (p == 1) { return A; }
     if (p % 2 == 1) {
         return multiply(A, power(A, p - 1));
     } else {
@@ -88,31 +88,31 @@ vector<vector<ll>> power(const vector<vector<ll>> &A, ll p) {
  * \param[in] n \f$n^\text{th}\f$ Fibonacci number
  * \return \f$n^\text{th}\f$ Fibonacci number
  */
-ll ans(ll n) {
-    if (n == 0)
-        return 0;
-    if (n <= mat_size)
-        return fib_b[n - 1];
+ll
+ans(ll n) {
+    if (n == 0) { return 0; }
+    if (n <= mat_size) { return fib_b[n - 1]; }
     // F1
     vector<ll> F1(mat_size + 1);
-    for (ll i = 1; i <= mat_size; i++) F1[i] = fib_b[i - 1];
+    for (ll i = 1; i <= mat_size; i++) { F1[i] = fib_b[i - 1]; }
 
     // Transpose matrix
     vector<vector<ll>> T(mat_size + 1, vector<ll>(mat_size + 1));
     for (ll i = 1; i <= mat_size; i++) {
         for (ll j = 1; j <= mat_size; j++) {
             if (i < mat_size) {
-                if (j == i + 1)
+                if (j == i + 1) {
                     T[i][j] = 1;
-                else
+                } else {
                     T[i][j] = 0;
+                }
                 continue;
             }
             T[i][j] = fib_c[mat_size - j];
         }
     }
     // T^n-1
-    T = power(T, n - 1);
+    T      = power(T, n - 1);
 
     // T*F1
     ll res = 0;
@@ -123,7 +123,8 @@ ll ans(ll n) {
 }
 
 /** Main function */
-int main() {
+int
+main() {
     cin.tie(0);
     cout.tie(0);
     ll t;

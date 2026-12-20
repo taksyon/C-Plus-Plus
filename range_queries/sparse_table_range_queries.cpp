@@ -35,14 +35,14 @@ namespace sparse_table {
  * @return corresponding vector of the log table
  */
 template <typename T>
-std::vector<T> computeLogs(const std::vector<T>& A) {
-    int n = A.size();
-    std::vector<T> logs(n + 1); // Changing the size of the vector to avoid heap buffer overflow
+std::vector<T>
+computeLogs(const std::vector<T>& A) {
+    int            n = A.size();
+    std::vector<T> logs(
+        n + 1); // Changing the size of the vector to avoid heap buffer overflow
     if (n >= 1) { logs[1] = 0; }
     // Also including the index n
-    for (int i = 2; i <= n; i++) {
-        logs[i] = logs[i / 2] + 1;
-    }
+    for (int i = 2; i <= n; i++) { logs[i] = logs[i / 2] + 1; }
     return logs;
 }
 
@@ -54,11 +54,11 @@ std::vector<T> computeLogs(const std::vector<T>& A) {
  * @return created sparse table data structure
  */
 template <typename T>
-std::vector<std::vector<T> > buildTable(const std::vector<T>& A,
-                                        const std::vector<T>& logs) {
-    int n = A.size();
-    std::vector<std::vector<T> > table(20, std::vector<T>(n + 5, 0));
-    int curLen = 0;
+std::vector<std::vector<T>>
+buildTable(const std::vector<T>& A, const std::vector<T>& logs) {
+    int                         n = A.size();
+    std::vector<std::vector<T>> table(20, std::vector<T>(n + 5, 0));
+    int                         curLen = 0;
     for (int i = 0; i <= logs[n]; i++) {
         curLen = 1 << i;
         // a window of length curLen starting at j is valid when j + curLen <= n
@@ -83,22 +83,26 @@ std::vector<std::vector<T> > buildTable(const std::vector<T>& A,
  * @return minimum value for the [beg, end] range for the input array
  */
 template <typename T>
-int getMinimum(int beg, int end, const std::vector<T>& logs,
-               const std::vector<std::vector<T> >& table) {
-    int p = logs[end - beg + 1];
+int
+getMinimum(int                                beg,
+           int                                end,
+           const std::vector<T>&              logs,
+           const std::vector<std::vector<T>>& table) {
+    int p    = logs[end - beg + 1];
     int pLen = 1 << p;
     return std::min(table[p][beg], table[p][end - pLen + 1]);
 }
-}  // namespace sparse_table
-}  // namespace range_queries
+} // namespace sparse_table
+} // namespace range_queries
 
 /**
  * Main function
  */
-int main() {
+int
+main() {
     std::vector<int> A{1, 2, 0, 3, 9};
     std::vector<int> logs = range_queries::sparse_table::computeLogs(A);
-    std::vector<std::vector<int> > table =
+    std::vector<std::vector<int>> table =
         range_queries::sparse_table::buildTable(A, logs);
     assert(range_queries::sparse_table::getMinimum(0, 0, logs, table) == 1);
     assert(range_queries::sparse_table::getMinimum(0, 4, logs, table) == 0);

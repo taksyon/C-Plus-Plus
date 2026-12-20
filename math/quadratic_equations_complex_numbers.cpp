@@ -28,13 +28,13 @@
  * (-0.5,0.866025) (-0.5,0.866025)
  */
 
-#include <array>      /// std::array
-#include <cassert>    /// assert
-#include <cmath>      /// std::sqrt, std::trunc, std::pow
-#include <complex>    /// std::complex
-#include <exception>  /// std::invalid_argument
-#include <iomanip>    /// std::setprecision
-#include <iostream>   /// std::cout
+#include <array>     /// std::array
+#include <cassert>   /// assert
+#include <cmath>     /// std::sqrt, std::trunc, std::pow
+#include <complex>   /// std::complex
+#include <exception> /// std::invalid_argument
+#include <iomanip>   /// std::setprecision
+#include <iostream>  /// std::cout
 
 /**
  * @namespace
@@ -50,14 +50,13 @@ namespace math {
  * @return Array containing the roots of quadratic equation, incl. complex
  * root.
  */
-std::array<std::complex<long double>, 2> quadraticEquation(long double a,
-                                                           long double b,
-                                                           long double c) {
+std::array<std::complex<long double>, 2>
+quadraticEquation(long double a, long double b, long double c) {
     if (a == 0) {
         throw std::invalid_argument("quadratic coefficient cannot be 0");
     }
 
-    long double discriminant = b * b - 4 * a * c;
+    long double                              discriminant = b * b - 4 * a * c;
     std::array<std::complex<long double>, 2> solutions{0, 0};
 
     if (discriminant == 0) {
@@ -65,7 +64,7 @@ std::array<std::complex<long double>, 2> quadraticEquation(long double a,
         solutions[1] = -b * 0.5 / a;
         return solutions;
     }
-    
+
     // Complex root (discriminant < 0)
     // Note that the left term (-b / 2a) is always real. The imaginary part
     // appears when b^2 - 4ac < 0, so sqrt(b^2 - 4ac) has no real roots. So,
@@ -89,7 +88,7 @@ std::array<std::complex<long double>, 2> quadraticEquation(long double a,
     return solutions;
 }
 
-}  // namespace math
+} // namespace math
 
 /**
  * @brief Asserts an array of complex numbers.
@@ -97,9 +96,10 @@ std::array<std::complex<long double>, 2> quadraticEquation(long double a,
  * @param expected Expected array of complex numbers.
  * @param precision Precision to be asserted. Default=10
  */
-void assertArray(std::array<std::complex<long double>, 2> input,
-                 std::array<std::complex<long double>, 2> expected,
-                 size_t precision = 10) {
+void
+assertArray(std::array<std::complex<long double>, 2> input,
+            std::array<std::complex<long double>, 2> expected,
+            size_t                                   precision = 10) {
     long double exponent = std::pow(10, precision);
     input[0].real(std::round(input[0].real() * exponent));
     input[1].real(std::round(input[1].real() * exponent));
@@ -119,7 +119,9 @@ void assertArray(std::array<std::complex<long double>, 2> input,
  * @note There are 4 different types of solutions: Real and equal, real,
  * complex, complex and equal.
  */
-static void test() {
+static
+void
+test() {
     // Values are equal and real.
     std::cout << "Input: \n"
                  "a=1 \n"
@@ -128,7 +130,9 @@ static void test() {
                  "Expected output: \n"
                  "(1, 0), (1, 0)\n\n";
     std::array<std::complex<long double>, 2> equalCase{
-        std::complex<long double>{1, 0}, std::complex<long double>{1, 0}};
+        std::complex<long double>{1, 0},
+         std::complex<long double>{1, 0}
+    };
     assert(math::quadraticEquation(1, -2, 1) == equalCase);
 
     // Values are equal and complex.
@@ -139,7 +143,9 @@ static void test() {
                  "Expected output: \n"
                  "(-2, -1), (-2, 1)\n\n";
     std::array<std::complex<long double>, 2> complexCase{
-        std::complex<long double>{-2, -1}, std::complex<long double>{-2, 1}};
+        std::complex<long double>{-2, -1},
+         std::complex<long double>{-2,  1}
+    };
     assert(math::quadraticEquation(1, 4, 5) == complexCase);
 
     // Values are real.
@@ -151,7 +157,8 @@ static void test() {
                  "(-4.7912878475, 0), (-0.2087121525, 0)\n\n";
     std::array<std::complex<long double>, 2> floatCase{
         std::complex<long double>{-4.7912878475, 0},
-        std::complex<long double>{-0.2087121525, 0}};
+        std::complex<long double>{-0.2087121525, 0}
+    };
     assertArray(math::quadraticEquation(1, 5, 1), floatCase);
 
     // Values are complex.
@@ -163,7 +170,8 @@ static void test() {
                  "(-0.5, -0.8660254038), (-0.5, 0.8660254038)\n\n";
     std::array<std::complex<long double>, 2> ifloatCase{
         std::complex<long double>{-0.5, -0.8660254038},
-        std::complex<long double>{-0.5, 0.8660254038}};
+        std::complex<long double>{-0.5,  0.8660254038}
+    };
     assertArray(math::quadraticEquation(1, 1, 1), ifloatCase);
 
     std::cout << "Exception test: \n"
@@ -183,7 +191,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // Run self-test implementation.
+int
+main() {
+    test(); // Run self-test implementation.
     return 0;
 }

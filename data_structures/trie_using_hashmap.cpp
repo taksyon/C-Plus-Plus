@@ -10,12 +10,12 @@
  * in trie.
  * @see trie_modern.cpp for difference
  */
-#include <cassert>        /// for assert
-#include <iostream>       /// for IO operations
-#include <memory>         /// for std::shared_ptr
-#include <stack>          /// for std::stack
-#include <unordered_map>  /// for std::unordered_map
-#include <vector>         /// for std::vector
+#include <cassert>       /// for assert
+#include <iostream>      /// for IO operations
+#include <memory>        /// for std::shared_ptr
+#include <stack>         /// for std::stack
+#include <unordered_map> /// for std::unordered_map
+#include <vector>        /// for std::vector
 
 /**
  * @namespace data_structures
@@ -37,21 +37,21 @@ namespace trie_using_hashmap {
  * prefix.
  */
 class Trie {
- private:
+  private:
     /**
      * @brief struct representing a trie node.
      */
     struct Node {
         std::unordered_map<char16_t, std::shared_ptr<Node>>
-            children;  ///< unordered map with key type char16_t and value is a
+             children; ///< unordered map with key type char16_t and value is a
                        ///< shared pointer type of Node
-        bool word_end = false;  ///< boolean variable to represent the node end
+        bool word_end = false; ///< boolean variable to represent the node end
     };
 
     std::shared_ptr<Node> root_node =
-        std::make_shared<Node>();  ///< declaring root node of trie
+        std::make_shared<Node>(); ///< declaring root node of trie
 
- public:
+  public:
     ///< Constructor
     Trie() = default;
 
@@ -59,7 +59,8 @@ class Trie {
      * @brief insert the string into the trie
      * @param word string to insert in the trie
      */
-    void insert(const std::string& word) {
+    void
+    insert(const std::string& word) {
         std::shared_ptr<Node> curr = root_node;
         for (char ch : word) {
             if (curr->children.find(ch) == curr->children.end()) {
@@ -68,9 +69,7 @@ class Trie {
             curr = curr->children[ch];
         }
 
-        if (!curr->word_end && curr != root_node) {
-            curr->word_end = true;
-        }
+        if (!curr->word_end && curr != root_node) { curr->word_end = true; }
     }
 
     /**
@@ -79,16 +78,15 @@ class Trie {
      * @returns `true` if found
      * @returns `false` if not found
      */
-    bool search(const std::string& word) {
+    bool
+    search(const std::string& word) {
         std::shared_ptr<Node> curr = root_node;
         for (char ch : word) {
             if (curr->children.find(ch) == curr->children.end()) {
                 return false;
             }
             curr = curr->children[ch];
-            if (!curr) {
-                return false;
-            }
+            if (!curr) { return false; }
         }
 
         if (curr->word_end) {
@@ -104,7 +102,8 @@ class Trie {
      * @returns `true` if found
      * @returns `false` if not found
      */
-    bool startwith(const std::string& prefix) {
+    bool
+    startwith(const std::string& prefix) {
         std::shared_ptr<Node> curr = root_node;
         for (char ch : prefix) {
             if (curr->children.find(ch) == curr->children.end()) {
@@ -119,26 +118,21 @@ class Trie {
      * @brief delete a word/string from a trie
      * @param word string to delete from trie
      */
-    void delete_word(std::string word) {
-        std::shared_ptr<Node> curr = root_node;
+    void
+    delete_word(std::string word) {
+        std::shared_ptr<Node>             curr = root_node;
         std::stack<std::shared_ptr<Node>> nodes;
-        int cnt = 0;
+        int                               cnt = 0;
         for (char ch : word) {
-            if (curr->children.find(ch) == curr->children.end()) {
-                return;
-            }
-            if (curr->word_end) {
-                cnt++;
-            }
+            if (curr->children.find(ch) == curr->children.end()) { return; }
+            if (curr->word_end) { cnt++; }
 
             nodes.push(curr->children[ch]);
             curr = curr->children[ch];
         }
         // Delete only when it's a word, and it has children after
         // or prefix in the line
-        if (nodes.top()->word_end) {
-            nodes.top()->word_end = false;
-        }
+        if (nodes.top()->word_end) { nodes.top()->word_end = false; }
         // Delete only when it has no children after
         // and also no prefix in the line
         while (!(nodes.top()->word_end) && nodes.top()->children.empty()) {
@@ -157,18 +151,15 @@ class Trie {
      * @param results list to store the all possible words
      * @returns list of recommended words
      */
-    std::vector<std::string> get_all_words(std::vector<std::string> results,
-                                           const std::shared_ptr<Node>& element,
-                                           std::string prefix) {
-        if (element->word_end) {
-            results.push_back(prefix);
-        }
-        if (element->children.empty()) {
-            return results;
-        }
+    std::vector<std::string>
+    get_all_words(std::vector<std::string>     results,
+                  const std::shared_ptr<Node>& element,
+                  std::string                  prefix) {
+        if (element->word_end) { results.push_back(prefix); }
+        if (element->children.empty()) { return results; }
         for (auto const& x : element->children) {
             std::string key = "";
-            key = x.first;
+            key             = x.first;
             prefix += key;
 
             results =
@@ -185,9 +176,10 @@ class Trie {
      * @param prefix string to search for
      * @returns list of recommended words
      */
-    std::vector<std::string> predict_words(const std::string& prefix) {
+    std::vector<std::string>
+    predict_words(const std::string& prefix) {
         std::vector<std::string> result;
-        std::shared_ptr<Node> curr = root_node;
+        std::shared_ptr<Node>    curr = root_node;
         // traversing until the end of the given prefix in trie
 
         for (char ch : prefix) {
@@ -206,19 +198,21 @@ class Trie {
 
         result = get_all_words(
             result, curr,
-            prefix);  ///< iteratively and recursively get the recommended words
+            prefix); ///< iteratively and recursively get the recommended words
 
         return result;
     }
 };
-}  // namespace trie_using_hashmap
-}  // namespace data_structures
+} // namespace trie_using_hashmap
+} // namespace data_structures
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     data_structures::trie_using_hashmap::Trie obj;
     // Inserting data into trie using the insert
     // method and testing it with search method
@@ -287,25 +281,19 @@ static void test() {
     std::cout << "Returned all words that start with prefix a " << std::endl;
     pred_words = obj.predict_words("app");
 
-    for (const std::string& str : pred_words) {
-        std::cout << str << std::endl;
-    }
+    for (const std::string& str : pred_words) { std::cout << str << std::endl; }
 
     assert(pred_words.size() == 5);
     std::cout << "Returned all words that start with prefix app " << std::endl;
     pred_words = obj.predict_words("A");
 
-    for (const std::string& str : pred_words) {
-        std::cout << str << std::endl;
-    }
+    for (const std::string& str : pred_words) { std::cout << str << std::endl; }
 
     assert(pred_words.size() == 1);
     std::cout << "Returned all words that start with prefix A " << std::endl;
     pred_words = obj.predict_words("bu");
 
-    for (const std::string& str : pred_words) {
-        std::cout << str << std::endl;
-    }
+    for (const std::string& str : pred_words) { std::cout << str << std::endl; }
 
     assert(pred_words.size() == 2);
     std::cout << "Returned all words that start with prefix bu " << std::endl;
@@ -317,9 +305,7 @@ static void test() {
     std::cout << "word app is deleted sucessful" << std::endl;
 
     pred_words = obj.predict_words("app");
-    for (const std::string& str : pred_words) {
-        std::cout << str << std::endl;
-    }
+    for (const std::string& str : pred_words) { std::cout << str << std::endl; }
     assert(pred_words.size() == 4);
     std::cout << "app is deleted sucessful" << std::endl;
 
@@ -339,7 +325,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementaions
+int
+main() {
+    test(); // run self-test implementaions
     return 0;
 }

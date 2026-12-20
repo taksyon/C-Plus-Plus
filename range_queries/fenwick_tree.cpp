@@ -17,9 +17,9 @@
  * @author [David Leal](https://github.com/Panquesito7)
  */
 
-#include <cassert>   /// for assert
-#include <iostream>  /// for IO operations
-#include <vector>    /// for std::vector
+#include <cassert>  /// for assert
+#include <iostream> /// for IO operations
+#include <vector>   /// for std::vector
 
 /**
  * @namespace
@@ -30,16 +30,21 @@ namespace range_queries {
  * @brief The class that initializes the Fenwick Tree.
  */
 class fenwick_tree {
-    size_t n = 0;            ///< No. of elements present in input array
-    std::vector<int> bit{};  ///< Array that represents Binary Indexed Tree.
+    size_t           n = 0; ///< No. of elements present in input array
+    std::vector<int> bit{}; ///< Array that represents Binary Indexed Tree.
 
     /**
      * @brief Returns the highest power of two which is not more than `x`.
      * @param x Index of element in original array.
      * @return Offset of index.
      */
-    inline int offset(int x) { return (x & (-x)); }
- public:
+    inline
+    int
+    offset(int x) {
+        return (x & (-x));
+    }
+
+  public:
     /**
      * @brief Class Constructor
      * @tparam T the type of the array
@@ -47,11 +52,10 @@ class fenwick_tree {
      * @return void
      */
     template <typename T>
-    explicit fenwick_tree(const std::vector<T>& arr) : n(arr.size()) {
+    explicit fenwick_tree(const std::vector<T>& arr)
+        : n(arr.size()) {
         bit.assign(n + 1, 0);
-        for (int i = 0; i < n; ++i) {
-            update(i, arr[i]);
-        }
+        for (int i = 0; i < n; ++i) { update(i, arr[i]); }
     }
 
     /**
@@ -61,7 +65,10 @@ class fenwick_tree {
      * @return void
      */
     template <typename T>
-    explicit fenwick_tree(T x) : n(x) { bit.assign(n + 1, 0); }
+    explicit fenwick_tree(T x)
+        : n(x) {
+        bit.assign(n + 1, 0);
+    }
 
     /**
      * @brief Updates the value of an element in original array and
@@ -72,7 +79,8 @@ class fenwick_tree {
      * @return void
      */
     template <typename T>
-    void update(T id, T val) {
+    void
+    update(T id, T val) {
         id++;
         while (id <= n) {
             bit[id] += val;
@@ -87,7 +95,8 @@ class fenwick_tree {
      * @return Sum of elements in range from 0 to id.
      */
     template <typename T>
-    int sum(T id) {
+    int
+    sum(T id) {
         id++;
         T res = 0;
         while (id > 0) {
@@ -103,16 +112,21 @@ class fenwick_tree {
      * @param r Right index of range.
      * @return Sum of elements in range from L to R.
      */
-    int sum_range(int l, int r) { return sum(r) - sum(l - 1); }
+    int
+    sum_range(int l, int r) {
+        return sum(r) - sum(l - 1);
+    }
 };
-}  // namespace range_queries
+} // namespace range_queries
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void tests() {
-    std::vector<int> arr = {1, 2, 3, 4, 5};
+static
+void
+tests() {
+    std::vector<int>            arr = {1, 2, 3, 4, 5};
     range_queries::fenwick_tree fenwick_tree(arr);
 
     assert(fenwick_tree.sum_range(0, 0) == 1);
@@ -129,7 +143,8 @@ static void tests() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    tests();  // run self-test implementations
+int
+main() {
+    tests(); // run self-test implementations
     return 0;
 }

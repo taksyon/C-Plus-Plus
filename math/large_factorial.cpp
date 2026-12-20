@@ -5,23 +5,25 @@
  * \author [Krishna Vedala](https://github.com/kvedala)
  * @see factorial.cpp
  */
+#include "./large_number.h"
+
 #include <cstring>
 #include <ctime>
 #include <iostream>
 
-#include "./large_number.h"
-
 /** Test implementation for 10! Result must be 3628800.
  * @returns True if test pass else False
  */
-bool test1() {
+bool
+test1() {
     std::cout << "---- Check 1\t";
     unsigned int i, number = 10;
     large_number result;
-    for (i = 2; i <= number; i++) /* Multiply every number from 2 thru N */
+    for (i = 2; i <= number; i++) { /* Multiply every number from 2 thru N */
         result *= i;
+    }
 
-    const char *known_reslt = "3628800";
+    const char* known_reslt = "3628800";
 
     /* check 1 */
     if (strlen(known_reslt) != result.num_digits()) {
@@ -51,14 +53,16 @@ bool test1() {
  * ```
  * @returns True if test pass else False
  */
-bool test2() {
+bool
+test2() {
     std::cout << "---- Check 2\t";
     unsigned int i, number = 100;
     large_number result;
-    for (i = 2; i <= number; i++) /* Multiply every number from 2 thru N */
+    for (i = 2; i <= number; i++) { /* Multiply every number from 2 thru N */
         result *= i;
+    }
 
-    const char *known_reslt =
+    const char* known_reslt =
         "9332621544394415268169923885626670049071596826438162146859296389521759"
         "9993229915608941463976156518286253697920827223758251185210916864000000"
         "000000000000000000";
@@ -86,7 +90,8 @@ bool test2() {
 /**
  * Main program
  **/
-int main(int argc, char *argv[]) {
+int
+main(int argc, char* argv[]) {
     int number, i;
 
     if (argc == 2) {
@@ -99,10 +104,11 @@ int main(int argc, char *argv[]) {
     large_number result;
 
     std::clock_t start_time = std::clock();
-    for (i = 2; i <= number; i++) /* Multiply every number from 2 thru N */
+    for (i = 2; i <= number; i++) { /* Multiply every number from 2 thru N */
         result *= i;
+    }
     std::clock_t end_time = std::clock();
-    double time_taken =
+    double       time_taken =
         static_cast<double>(end_time - start_time) / CLOCKS_PER_SEC;
 
     std::cout << number << "! = " << result << std::endl

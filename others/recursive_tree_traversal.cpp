@@ -51,10 +51,10 @@
  *
  */
 
-#include <cassert>   /// for assert
-#include <cstdint>   /// for std::uint64_t
-#include <iostream>  /// for I/O operations
-#include <vector>    /// for vector
+#include <cassert>  /// for assert
+#include <cstdint>  /// for std::uint64_t
+#include <iostream> /// for I/O operations
+#include <vector>   /// for vector
 
 /**
  * @namespace others
@@ -77,36 +77,35 @@ namespace recursive_tree_traversals {
  * @param right follow up right subtree.
  */
 struct Node {
-    std::uint64_t data = 0;  ///< The value/key of the node.
-    struct Node *left{};     ///< struct pointer to left subtree.
-    struct Node *right{};    ///< struct pointer to right subtree.
+    std::uint64_t data = 0; ///< The value/key of the node.
+    struct Node*  left{};   ///< struct pointer to left subtree.
+    struct Node*  right{};  ///< struct pointer to right subtree.
 };
 /**
  * @brief BT used to make the entire structure of the binary tree and the
  * functions associated with the binary tree
  */
 class BT {
- public:
+  public:
     std::vector<std::uint64_t>
         inorder_result;  // vector to store the inorder traversal of the tree.
     std::vector<std::uint64_t>
-        preorder_result;  // vector to store the preorder traversal of the tree.
+        preorder_result; // vector to store the preorder traversal of the tree.
+    std::vector<std::uint64_t> postorder_result; // vector to store the preorder
+                                                 // traversal of the tree.
+
+    Node* createNewNode(
+        std::uint64_t); // function that will create new node for insertion.
+
     std::vector<std::uint64_t>
-        postorder_result;  // vector to store the preorder
-                           // traversal of the tree.
-
-    Node *createNewNode(
-        std::uint64_t);  // function that will create new node for insertion.
-
-    std::vector<std::uint64_t> inorder(
-        Node *);  // function that takes root of the tree as an argument and
-                  // returns its inorder traversal.
-    std::vector<std::uint64_t> preorder(
-        Node *);  // function that takes root of the tree as an argument and
-                  // returns its preorder traversal.
-    std::vector<std::uint64_t> postorder(
-        Node *);  // function that takes root of the tree as an argument and
-                  // returns its postorder traversal.
+    inorder(Node*);   // function that takes root of the tree as an argument and
+                      // returns its inorder traversal.
+    std::vector<std::uint64_t>
+    preorder(Node*);  // function that takes root of the tree as an argument and
+                      // returns its preorder traversal.
+    std::vector<std::uint64_t>
+    postorder(Node*); // function that takes root of the tree as an argument and
+                      // returns its postorder traversal.
 };
 
 /**
@@ -115,8 +114,9 @@ class BT {
  * @param data value that a particular node will contain.
  * @return pointer to the newly created node with assigned data.
  */
-Node *BT::createNewNode(std::uint64_t data) {
-    Node *node = new Node();
+Node*
+BT::createNewNode(std::uint64_t data) {
+    Node* node = new Node();
     node->data = data;
     node->left = node->right = nullptr;
     return node;
@@ -129,15 +129,16 @@ Node *BT::createNewNode(std::uint64_t data) {
  * @param root head/root node of a tree
  * @return result that is containing the inorder traversal of a tree
  **/
-std::vector<std::uint64_t> BT::inorder(Node *root) {
-    if (root == nullptr) {  // return if the current node is empty
+std::vector<std::uint64_t>
+BT::inorder(Node* root) {
+    if (root == nullptr) { // return if the current node is empty
         return {};
     }
 
     inorder(root->left);  // Traverse the left subtree
     BT::inorder_result.push_back(
-        root->data);  // Display the data part of the root (or current node)
-    inorder(root->right);  // Traverse the right subtree
+        root->data);      // Display the data part of the root (or current node)
+    inorder(root->right); // Traverse the right subtree
 
     return inorder_result;
 }
@@ -149,15 +150,16 @@ std::vector<std::uint64_t> BT::inorder(Node *root) {
  * @param root head/root node of a tree
  * @return result that is containing the preorder traversal of a tree
  */
-std::vector<std::uint64_t> BT::preorder(Node *root) {
-    if (root == nullptr) {  // if the current node is empty
+std::vector<std::uint64_t>
+BT::preorder(Node* root) {
+    if (root == nullptr) { // if the current node is empty
         return {};
     }
 
     BT::preorder_result.push_back(
-        root->data);  // Display the data part of the root (or current node)
-    preorder(root->left);   // Traverse the left subtree
-    preorder(root->right);  // Traverse the right subtree
+        root->data);      // Display the data part of the root (or current node)
+    preorder(root->left); // Traverse the left subtree
+    preorder(root->right); // Traverse the right subtree
 
     return preorder_result;
 }
@@ -169,20 +171,22 @@ std::vector<std::uint64_t> BT::preorder(Node *root) {
  * @param root head/root node of a tree
  * @return result that is containing the postorder traversal of a tree
  */
-std::vector<std::uint64_t> BT::postorder(Node *root) {
-    if (root == nullptr) {  // if the current node is empty
+std::vector<std::uint64_t>
+BT::postorder(Node* root) {
+    if (root == nullptr) { // if the current node is empty
         return {};
     }
 
-    postorder(root->left);   // Traverse the left subtree
-    postorder(root->right);  // Traverse the right subtree
+    postorder(root->left);  // Traverse the left subtree
+    postorder(root->right); // Traverse the right subtree
     BT::postorder_result.push_back(
-        root->data);  // Display the data part of the root (or current node)
+        root->data); // Display the data part of the root (or current node)
 
     return postorder_result;
 }
 
-void deleteAll(const Node *const root) {
+void
+deleteAll(const Node* const root) {
     if (root) {
         deleteAll(root->left);
         deleteAll(root->right);
@@ -190,25 +194,26 @@ void deleteAll(const Node *const root) {
     }
 }
 
-}  // namespace recursive_tree_traversals
+} // namespace recursive_tree_traversals
 
-}  // namespace others
+} // namespace others
 
 /**
  * @brief 1st test-case
  * @returns void
  */
-void test1() {
-    others::recursive_tree_traversals::BT obj1;
-    others::recursive_tree_traversals::Node *root = obj1.createNewNode(2);
-    root->left = obj1.createNewNode(7);
-    root->right = obj1.createNewNode(5);
-    root->left->left = obj1.createNewNode(2);
-    root->left->right = obj1.createNewNode(6);
-    root->right->right = obj1.createNewNode(9);
-    root->left->right->left = obj1.createNewNode(5);
-    root->left->right->right = obj1.createNewNode(11);
-    root->right->right->left = obj1.createNewNode(4);
+void
+test1() {
+    others::recursive_tree_traversals::BT    obj1;
+    others::recursive_tree_traversals::Node* root = obj1.createNewNode(2);
+    root->left                                    = obj1.createNewNode(7);
+    root->right                                   = obj1.createNewNode(5);
+    root->left->left                              = obj1.createNewNode(2);
+    root->left->right                             = obj1.createNewNode(6);
+    root->right->right                            = obj1.createNewNode(9);
+    root->left->right->left                       = obj1.createNewNode(5);
+    root->left->right->right                      = obj1.createNewNode(11);
+    root->right->right->left                      = obj1.createNewNode(4);
 
     std::vector<std::uint64_t> actual_result_inorder{2, 7, 5, 6, 11,
                                                      2, 5, 4, 9};
@@ -216,21 +221,20 @@ void test1() {
                                                       11, 5, 9, 4};
     std::vector<std::uint64_t> actual_result_postorder{2, 5, 11, 6, 7,
                                                        4, 9, 5,  2};
+    std::vector<std::uint64_t> result_inorder; ///< result stores the inorder
+                                               ///< traversal of the binary tree
     std::vector<std::uint64_t>
-        result_inorder;  ///< result stores the inorder
-                         ///< traversal of the binary tree
+        result_preorder;                       ///< result stores the preorder
+                                               ///< traversal of the binary tree
     std::vector<std::uint64_t>
-        result_preorder;  ///< result stores the preorder
-                          ///< traversal of the binary tree
-    std::vector<std::uint64_t>
-        result_postorder;  ///< result stores the postorder
-                           ///< traversal of the binary tree
+        result_postorder;                      ///< result stores the postorder
+                                               ///< traversal of the binary tree
 
     std::uint64_t size = actual_result_inorder.size();
 
     // Calling inorder() function by passing a root node,
     // and storing the inorder traversal in result_inorder.
-    result_inorder = obj1.inorder(root);
+    result_inorder     = obj1.inorder(root);
     std::cout << "Testcase #1: Inorder Traversal...";
     for (auto i = 0; i < size; ++i) {
         assert(actual_result_inorder[i] == result_inorder[i]);
@@ -263,35 +267,35 @@ void test1() {
  * @brief 2nd test-case
  * @returns void
  */
-void test2() {
-    others::recursive_tree_traversals::BT obj2;
-    others::recursive_tree_traversals::Node *root = obj2.createNewNode(1);
-    root->left = obj2.createNewNode(2);
-    root->right = obj2.createNewNode(3);
-    root->left->left = obj2.createNewNode(4);
-    root->right->left = obj2.createNewNode(5);
-    root->right->right = obj2.createNewNode(6);
-    root->right->left->left = obj2.createNewNode(7);
-    root->right->left->right = obj2.createNewNode(8);
+void
+test2() {
+    others::recursive_tree_traversals::BT    obj2;
+    others::recursive_tree_traversals::Node* root = obj2.createNewNode(1);
+    root->left                                    = obj2.createNewNode(2);
+    root->right                                   = obj2.createNewNode(3);
+    root->left->left                              = obj2.createNewNode(4);
+    root->right->left                             = obj2.createNewNode(5);
+    root->right->right                            = obj2.createNewNode(6);
+    root->right->left->left                       = obj2.createNewNode(7);
+    root->right->left->right                      = obj2.createNewNode(8);
 
     std::vector<std::uint64_t> actual_result_inorder{4, 2, 1, 7, 5, 8, 3, 6};
     std::vector<std::uint64_t> actual_result_preorder{1, 2, 4, 3, 5, 7, 8, 6};
     std::vector<std::uint64_t> actual_result_postorder{4, 2, 7, 8, 5, 6, 3, 1};
+    std::vector<std::uint64_t> result_inorder; ///< result stores the inorder
+                                               ///< traversal of the binary tree
     std::vector<std::uint64_t>
-        result_inorder;  ///< result stores the inorder
-                         ///< traversal of the binary tree
+        result_preorder;                       ///< result stores the preorder
+                                               ///< traversal of the binary tree
     std::vector<std::uint64_t>
-        result_preorder;  ///< result stores the preorder
-                          ///< traversal of the binary tree
-    std::vector<std::uint64_t>
-        result_postorder;  ///< result stores the postorder
-                           ///< traversal of the binary tree
+        result_postorder;                      ///< result stores the postorder
+                                               ///< traversal of the binary tree
 
     std::uint64_t size = actual_result_inorder.size();
 
     // Calling inorder() function by passing a root node,
     // and storing the inorder traversal in result_inorder.
-    result_inorder = obj2.inorder(root);
+    result_inorder     = obj2.inorder(root);
     std::cout << "Testcase #2: Inorder Traversal...";
     for (auto i = 0; i < size; ++i) {
         assert(actual_result_inorder[i] == result_inorder[i]);
@@ -324,33 +328,33 @@ void test2() {
  * @brief 3rd test-case
  * @returns void
  */
-void test3() {
-    others::recursive_tree_traversals::BT obj3;
-    others::recursive_tree_traversals::Node *root = obj3.createNewNode(1);
-    root->left = obj3.createNewNode(2);
-    root->right = obj3.createNewNode(3);
-    root->left->left = obj3.createNewNode(4);
-    root->left->right = obj3.createNewNode(5);
+void
+test3() {
+    others::recursive_tree_traversals::BT    obj3;
+    others::recursive_tree_traversals::Node* root = obj3.createNewNode(1);
+    root->left                                    = obj3.createNewNode(2);
+    root->right                                   = obj3.createNewNode(3);
+    root->left->left                              = obj3.createNewNode(4);
+    root->left->right                             = obj3.createNewNode(5);
 
     std::vector<std::uint64_t> actual_result_inorder{4, 2, 5, 1, 3};
     std::vector<std::uint64_t> actual_result_preorder{1, 2, 4, 5, 3};
     std::vector<std::uint64_t> actual_result_postorder{4, 5, 2, 3, 1};
+    std::vector<std::uint64_t> result_inorder; ///< result stores the inorder
+                                               ///< traversal of the binary tree
     std::vector<std::uint64_t>
-        result_inorder;  ///< result stores the inorder
-                         ///< traversal of the binary tree
+        result_preorder;                       ///< result stores the preorder
+                                               ///< traversal of the binary tree
     std::vector<std::uint64_t>
-        result_preorder;  ///< result stores the preorder
-                          ///< traversal of the binary tree
-    std::vector<std::uint64_t>
-        result_postorder;  ///< result stores the postorder
-                           ///< traversal of the binary tree
+        result_postorder;                      ///< result stores the postorder
+                                               ///< traversal of the binary tree
 
     std::uint64_t size = actual_result_inorder.size();
 
     // Calling inorder() function by passing a root node,
     // and storing the inorder traversal in result_inorder.
 
-    result_inorder = obj3.inorder(root);
+    result_inorder     = obj3.inorder(root);
     std::cout << "Testcase #3: Inorder Traversal...";
     for (auto i = 0; i < size; ++i) {
         assert(actual_result_inorder[i] == result_inorder[i]);
@@ -383,19 +387,22 @@ void test3() {
  * @brief Self-test implementations
  * @returns void
  */
-static void tests() {
+static
+void
+tests() {
     std::cout << "1st test-case" << std::endl;
-    test1();  // run 1st test-case
+    test1(); // run 1st test-case
     std::cout << "2nd test-case" << std::endl;
-    test2();  // run 2nd test-case
+    test2(); // run 2nd test-case
     std::cout << "3rd test-case" << std::endl;
-    test3();  // run 3rd test-case
+    test3(); // run 3rd test-case
 }
 /**
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    tests();  // run self-test implementations
+int
+main() {
+    tests(); // run self-test implementations
     return 0;
 }

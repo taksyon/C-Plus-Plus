@@ -20,11 +20,11 @@
  * [Benjamin Walton](https://github.com/bwalton24) \author [Shiqi
  * Sheng](https://github.com/shiqisheng00)
  */
-#include <cassert>     /// for assert
-#include <cmath>       /// for mathematical functions
+#include <cassert>    /// for assert
+#include <cmath>      /// for mathematical functions
 #include <cstdint>
-#include <functional>  /// for passing in functions
-#include <iostream>    /// for IO operations
+#include <functional> /// for passing in functions
+#include <iostream>   /// for IO operations
 
 /**
  * @namespace math
@@ -39,14 +39,16 @@ namespace math {
  * @param delta
  * @returns integral approximation of function from [lb, ub]
  */
-double integral_approx(double lb, double ub,
-                       const std::function<double(double)>& func,
-                       double delta = .0001) {
-    double result = 0;
+double
+integral_approx(double                               lb,
+                double                               ub,
+                const std::function<double(double)>& func,
+                double                               delta = .0001) {
+    double   result    = 0;
     uint64_t numDeltas = static_cast<uint64_t>((ub - lb) / delta);
     for (int i = 0; i < numDeltas; i++) {
         double begin = lb + i * delta;
-        double end = lb + (i + 1) * delta;
+        double end   = lb + (i + 1) * delta;
         result += delta * (func(begin) + func(end)) / 2;
     }
     return result;
@@ -59,7 +61,8 @@ double integral_approx(double lb, double ub,
  * @param exact expected value
  * @param threshold values from [0, 1)
  */
-void test_eval(double approx, double expected, double threshold) {
+void
+test_eval(double approx, double expected, double threshold) {
     assert(approx >= expected * (1 - threshold));
     assert(approx <= expected * (1 + threshold));
 }
@@ -70,9 +73,11 @@ void test_eval(double approx, double expected, double threshold) {
  *
  * @returns `void`
  */
-}  // namespace math
+} // namespace math
 
-static void test() {
+static
+void
+test() {
     double test_1 = math::integral_approx(
         3.24, 7.56, [](const double x) { return log(x) + exp(x) + x; });
     std::cout << "Test Case 1" << std::endl;
@@ -130,7 +135,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

@@ -45,8 +45,11 @@ namespace graph {
  * @param u any node or vertex of graph
  * @param v any node or vertex of graph
  */
-void addEdge(std::vector<std::vector<std::pair<int, int>>> *adj, int u, int v,
-             int w) {
+void
+addEdge(std::vector<std::vector<std::pair<int, int>>>* adj,
+        int                                            u,
+        int                                            v,
+        int                                            w) {
     (*adj)[u - 1].push_back(std::make_pair(v - 1, w));
     // (*adj)[v - 1].push_back(std::make_pair(u - 1, w));
 }
@@ -63,7 +66,8 @@ void addEdge(std::vector<std::vector<std::pair<int, int>>> *adj, int u, int v,
  * @return shortest distance if target is reachable from source else -1 in
  * case if target is not reachable from source.
  */
-int dijkstra(std::vector<std::vector<std::pair<int, int>>> *adj, int s, int t) {
+int
+dijkstra(std::vector<std::vector<std::pair<int, int>>>* adj, int s, int t) {
     /// n denotes the number of vertices in graph
     int n = adj->size();
 
@@ -102,15 +106,14 @@ int dijkstra(std::vector<std::vector<std::pair<int, int>>> *adj, int s, int t) {
             }
         }
     }
-    if (dist[t] != INF) {
-        return dist[t];
-    }
+    if (dist[t] != INF) { return dist[t]; }
     return -1;
 }
-}  // namespace graph
+} // namespace graph
 
 /** Function to test the Algorithm */
-void tests() {
+void
+tests() {
     std::cout << "Initiatinig Predefined Tests..." << std::endl;
     std::cout << "Initiating Test 1..." << std::endl;
     std::vector<std::vector<std::pair<int, int>>> adj1(
@@ -149,7 +152,8 @@ void tests() {
 }
 
 /** Main function */
-int main() {
+int
+main() {
     // running predefined tests
     tests();
 

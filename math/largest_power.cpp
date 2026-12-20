@@ -11,9 +11,9 @@
  * @author [uday6670](https://github.com/uday6670)
  */
 
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for std::cin and std::cout
+#include <iostream> /// for std::cin and std::cout
 /**
  * @namespace math
  * @brief Mathematical algorithms
@@ -26,7 +26,8 @@ namespace math {
  * @param p prime number
  * @returns largest power
  */
-uint64_t largestPower(uint32_t n, const uint16_t& p) {
+uint64_t
+largestPower(uint32_t n, const uint16_t& p) {
     // Initialize result
     int x = 0;
 
@@ -38,14 +39,16 @@ uint64_t largestPower(uint32_t n, const uint16_t& p) {
     return x;
 }
 
-}  // namespace math
+} // namespace math
 
 /**
  * @brief Function for testing largestPower function.
  * test cases and assert statement.
  * @returns `void`
  */
-static void test() {
+static
+void
+test() {
     uint8_t test_case_1 = math::largestPower(5, 2);
     assert(test_case_1 == 3);
     std::cout << "Test 1 Passed!" << std::endl;
@@ -71,7 +74,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // execute the tests
+int
+main() {
+    test(); // execute the tests
     return 0;
 }

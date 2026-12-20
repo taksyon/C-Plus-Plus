@@ -11,11 +11,11 @@
  * @author [TsungHan Ho](https://github.com/dalaoqi)
  */
 
-#include <algorithm>  /// for std::is_sorted, std::swap
-#include <cassert>    /// for assert
+#include <algorithm> /// for std::is_sorted, std::swap
+#include <cassert>   /// for assert
 #include <cstdint>
-#include <iostream>   /// for io operations
-#include <vector>     /// for std::vector
+#include <iostream>  /// for io operations
+#include <vector>    /// for std::vector
 
 /**
  * @namespace sorting
@@ -35,28 +35,25 @@ namespace cycle_sort {
  * @returns void
  */
 template <typename T>
-std::vector<T> cycleSort(const std::vector<T> &in_arr) {
+std::vector<T>
+cycleSort(const std::vector<T>& in_arr) {
     std::vector<T> arr(in_arr);
     for (int cycle_start = 0; cycle_start <= arr.size() - 1; cycle_start++) {
         // initialize item
-        T item = arr[cycle_start];
+        T item  = arr[cycle_start];
 
         // Count the number of elements smaller than item, this  number is the
         // correct index of item.
         int pos = cycle_start;
         for (int i = cycle_start + 1; i < arr.size(); i++) {
-            if (arr[i] < item) {
-                pos++;
-            }
+            if (arr[i] < item) { pos++; }
         }
 
         // item is already in correct position
-        if (pos == cycle_start) {
-            continue;
-        }
+        if (pos == cycle_start) { continue; }
 
         // duplicate  elements
-        while (item == arr[pos]) pos += 1;
+        while (item == arr[pos]) { pos += 1; }
         if (pos == cycle_start) {
             continue;
         } else {
@@ -67,12 +64,10 @@ std::vector<T> cycleSort(const std::vector<T> &in_arr) {
             pos = cycle_start;
             // Find position where we put the element
             for (size_t i = cycle_start + 1; i < arr.size(); i++) {
-                if (arr[i] < item) {
-                    pos += 1;
-                }
+                if (arr[i] < item) { pos += 1; }
             }
             // duplicate  elements
-            while (item == arr[pos]) pos += 1;
+            while (item == arr[pos]) { pos += 1; }
             if (item == arr[pos]) {
                 continue;
             } else {
@@ -82,14 +77,16 @@ std::vector<T> cycleSort(const std::vector<T> &in_arr) {
     }
     return arr;
 }
-}  // namespace cycle_sort
-}  // namespace sorting
+} // namespace cycle_sort
+} // namespace sorting
 
 /**
  * @brief Test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // Test 1
     // [4, 3, 2, 1] return [1, 2, 3, 4]
     std::vector<uint32_t> array1 = {4, 3, 2, 1};
@@ -125,7 +122,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // execute the test
+int
+main() {
+    test(); // execute the test
     return 0;
 }

@@ -11,14 +11,14 @@
  * <a href="https://github.com/LakshmiSrikumar">Author : Lakshmi Srikumar </a>
  */
 
-#include <algorithm>      /// for sorting
-#include <cassert>        /// for assert
-#include <iomanip>        /// for formatting the output
-#include <iostream>       /// for IO operations
-#include <queue>          /// for std::priority_queue
-#include <random>         /// random number generation
-#include <unordered_set>  /// for std::unordered_set
-#include <vector>         /// for std::vector
+#include <algorithm>     /// for sorting
+#include <cassert>       /// for assert
+#include <iomanip>       /// for formatting the output
+#include <iostream>      /// for IO operations
+#include <queue>         /// for std::priority_queue
+#include <random>        /// random number generation
+#include <unordered_set> /// for std::unordered_set
+#include <vector>        /// for std::vector
 
 using std::cin;
 using std::cout;
@@ -42,7 +42,8 @@ using std::vector;
  * @returns false if t1 and t2 are in the INCORRECT order
  */
 template <typename S, typename T, typename E>
-bool sortcol(tuple<S, T, E>& t1, tuple<S, T, E>& t2) {
+bool
+sortcol(tuple<S, T, E>& t1, tuple<S, T, E>& t2) {
     if (get<1>(t1) < get<1>(t2) ||
         (get<1>(t1) == get<1>(t2) && get<0>(t1) < get<0>(t2))) {
         return true;
@@ -57,9 +58,8 @@ bool sortcol(tuple<S, T, E>& t1, tuple<S, T, E>& t2) {
  * @tparam T Data type of Arrival time
  * @tparam E Data type of Burst time
  */
-template <typename S, typename T, typename E>
-class Compare {
- public:
+template <typename S, typename T, typename E> class Compare {
+  public:
     /**
      * @param t1 First tuple
      * @param t2 Second tuple
@@ -71,8 +71,9 @@ class Compare {
      * @returns true if the tuples SHOULD be swapped
      * @returns false if the tuples SHOULDN'T be swapped
      */
-    bool operator()(tuple<S, T, E, double, double, double>& t1,
-                    tuple<S, T, E, double, double, double>& t2) {
+    bool
+    operator()(tuple<S, T, E, double, double, double>& t1,
+               tuple<S, T, E, double, double, double>& t2) {
         // Compare burst times for SJF
         if (get<2>(t2) < get<2>(t1)) {
             return true;
@@ -92,8 +93,7 @@ class Compare {
  * @tparam T Data type of Arrival time
  * @tparam E Data type of Burst time
  */
-template <typename S, typename T, typename E>
-class SJF {
+template <typename S, typename T, typename E> class SJF {
     /**
      * Priority queue of schedules(stored as tuples) of processes.
      * In each tuple
@@ -115,7 +115,7 @@ class SJF {
     // Stores process IDs. Used for confirming absence of a process while  it.
     unordered_set<S> idList;
 
- public:
+  public:
     /**
      * @brief Adds the process to the ready queue if it isn't already there
      * @param id Process ID
@@ -124,7 +124,8 @@ class SJF {
      * @returns void
      *
      */
-    void addProcess(S id, T arrival, E burst) {
+    void
+    addProcess(S id, T arrival, E burst) {
         // Add if a process with process ID as id is not found in idList.
         if (idList.find(id) == idList.end()) {
             tuple<S, T, E, double, double, double> t =
@@ -151,7 +152,8 @@ class SJF {
      * @returns void
      */
 
-    vector<tuple<S, T, E, double, double, double>> scheduleForSJF() {
+    vector<tuple<S, T, E, double, double, double>>
+    scheduleForSJF() {
         // Variable to keep track of time elapsed so far
         double timeElapsed = 0;
 
@@ -194,7 +196,8 @@ class SJF {
      * @returns void
      */
 
-    void printResult(
+    void
+    printResult(
         const vector<tuple<S, T, E, double, double, double>>& processes) {
         cout << std::setw(17) << left << "Process ID" << std::setw(17) << left
              << "Arrival Time" << std::setw(17) << left << "Burst Time"
@@ -225,24 +228,22 @@ class SJF {
  *         Completion time, Turnaround time, and Waiting time
  */
 template <typename S, typename T, typename E>
-vector<tuple<S, T, E, double, double, double>> get_final_status(
-    vector<tuple<S, T, E>> input) {
+vector<tuple<S, T, E, double, double, double>>
+get_final_status(vector<tuple<S, T, E>> input) {
     // Sort the processes based on Arrival time and then Burst time
     sort(input.begin(), input.end(), sortcol<S, T, E>);
 
     // Result vector to hold the final status of each process
     vector<tuple<S, T, E, double, double, double>> result(input.size());
-    double timeElapsed = 0;
+    double                                         timeElapsed = 0;
 
     for (size_t i = 0; i < input.size(); i++) {
         // Extract Arrival time and Burst time
         T arrival = get<1>(input[i]);
-        E burst = get<2>(input[i]);
+        E burst   = get<2>(input[i]);
 
         // If the CPU is idle, move time to the arrival of the next process
-        if (arrival > timeElapsed) {
-            timeElapsed = arrival;
-        }
+        if (arrival > timeElapsed) { timeElapsed = arrival; }
 
         // Update timeElapsed by adding the burst time
         timeElapsed += burst;
@@ -250,7 +251,7 @@ vector<tuple<S, T, E, double, double, double>> get_final_status(
         // Calculate Completion time, Turnaround time, and Waiting time
         double completion = timeElapsed;
         double turnaround = completion - arrival;
-        double waiting = turnaround - burst;
+        double waiting    = turnaround - burst;
 
         // Store the results in the result vector
         result[i] = make_tuple(get<0>(input[i]), arrival, burst, completion,
@@ -264,17 +265,19 @@ vector<tuple<S, T, E, double, double, double>> get_final_status(
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // A vector to store the results of all processes across all test cases.
     vector<tuple<uint32_t, uint32_t, uint32_t, double, double, double>>
         finalResult;
 
     for (int i{}; i < 10; i++) {
-        std::random_device rd;  // Seeding
-        std::mt19937 eng(rd());
+        std::random_device              rd; // Seeding
+        std::mt19937                    eng(rd());
         std::uniform_int_distribution<> distr(1, 10);
 
-        uint32_t n = distr(eng);
+        uint32_t                          n = distr(eng);
         SJF<uint32_t, uint32_t, uint32_t> readyQueue;
         vector<tuple<uint32_t, uint32_t, uint32_t, double, double, double>>
             input(n);
@@ -282,8 +285,8 @@ static void test() {
         // Generate random arrival and burst times
         for (uint32_t i{}; i < n; i++) {
             get<0>(input[i]) = i;
-            get<1>(input[i]) = distr(eng);  // Random arrival time
-            get<2>(input[i]) = distr(eng);  // Random burst time
+            get<1>(input[i]) = distr(eng); // Random arrival time
+            get<2>(input[i]) = distr(eng); // Random burst time
         }
 
         // Print processes before scheduling
@@ -310,7 +313,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on successful exit
  */
-int main() {
+int
+main() {
     test();
     return 0;
 }

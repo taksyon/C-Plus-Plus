@@ -38,21 +38,35 @@
  * @author [Lajat Manekar](https://github.com/Lazeeez)
  *
  *******************************************************************************/
-#include <cassert>   /// for std::assert
-#include <iostream>  /// for IO Operations
-#include <vector>    /// for std::vector
+#include "./graham_scan_functions.hpp" /// for all the functions used
 
-#include "./graham_scan_functions.hpp"  /// for all the functions used
+#include <cassert>                     /// for std::assert
+#include <iostream>                    /// for IO Operations
+#include <vector>                      /// for std::vector
 
 /*******************************************************************************
  * @brief Self-test implementations
  * @returns void
  *******************************************************************************/
-static void test() {
+static
+void
+test() {
     std::vector<geometry::grahamscan::Point> points = {
-        {0, 3}, {1, 1}, {2, 2}, {4, 4}, {0, 0}, {1, 2}, {3, 1}, {3, 3}};
+        {0, 3},
+        {1, 1},
+        {2, 2},
+        {4, 4},
+        {0, 0},
+        {1, 2},
+        {3, 1},
+        {3, 3}
+    };
     std::vector<geometry::grahamscan::Point> expected_result = {
-        {0, 3}, {4, 4}, {3, 1}, {0, 0}};
+        {0, 3},
+        {4, 4},
+        {3, 1},
+        {0, 0}
+    };
     std::vector<geometry::grahamscan::Point> derived_result;
     std::vector<geometry::grahamscan::Point> res;
 
@@ -70,7 +84,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  *******************************************************************************/
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

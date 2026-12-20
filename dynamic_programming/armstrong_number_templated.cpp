@@ -19,9 +19,9 @@
  * @author [David Leal](https://github.com/Panquesito7)
  */
 
-#include <cassert>   /// for assert
-#include <cmath>     /// for std::pow
-#include <iostream>  /// for IO operations
+#include <cassert>  /// for assert
+#include <cmath>    /// for std::pow
+#include <iostream> /// for IO operations
 
 /**
  * @namespace
@@ -36,7 +36,8 @@ namespace dynamic_programming {
  * @returns true if the given number IS armstrong
  */
 template <typename T>
-bool is_armstrong(const T &number) {
+bool
+is_armstrong(const T& number) {
     int count = 0, temp = number, result = 0, rem = 0;
 
     // Count the number of digits of the given number.
@@ -62,13 +63,15 @@ bool is_armstrong(const T &number) {
         return false;
     }
 }
-}  // namespace dynamic_programming
+} // namespace dynamic_programming
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void tests() {
+static
+void
+tests() {
     assert(dynamic_programming::is_armstrong(153) == true);
     assert(dynamic_programming::is_armstrong(1) == true);
     assert(dynamic_programming::is_armstrong(0) == true);
@@ -87,7 +90,8 @@ static void tests() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    tests();  // run self-test implementations
+int
+main() {
+    tests(); // run self-test implementations
     return 0;
 }

@@ -7,7 +7,7 @@
  */
 #include <iostream>
 #ifdef _MSC_VER
-#include <string>  // Visual Studio C requires this include
+#include <string> // Visual Studio C requires this include
 #else
 #include <cstring>
 #endif
@@ -23,33 +23,37 @@ char stack[MAX];
 int stack_idx = -1;
 
 //! push byte to stack variable
-void push(char ch) { stack[++stack_idx] = ch; }
+void
+push(char ch) {
+    stack[++stack_idx] = ch;
+}
 
 //! pop a byte out of stack variable
-char pop() { return stack[stack_idx--]; }
+char
+pop() {
+    return stack[stack_idx--];
+}
 
 //! @}-------------- end stack -----------
 
 /** return opening paranthesis corresponding to the close paranthesis
  * @param[in] ch closed paranthesis character
  */
-char opening(char ch) {
+char
+opening(char ch) {
     switch (ch) {
-    case '}':
-        return '{';
-    case ']':
-        return '[';
-    case ')':
-        return '(';
-    case '>':
-        return '<';
+    case '}': return '{';
+    case ']': return '[';
+    case ')': return '(';
+    case '>': return '<';
     }
     return '\0';
 }
 
-int main() {
+int
+main() {
     std::string exp;
-    int valid = 1, i = 0;
+    int         valid = 1, i = 0;
     std::cout << "Enter The Expression : ";
     std::cin >> exp;
 

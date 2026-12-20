@@ -18,7 +18,7 @@
  * than with GCC on windows
  * \see kohonen_som_topology.cpp
  */
-#define _USE_MATH_DEFINES  // required for MS Visual C++
+#define _USE_MATH_DEFINES // required for MS Visual C++
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -28,7 +28,7 @@
 #include <iostream>
 #include <valarray>
 #include <vector>
-#ifdef _OPENMP  // check if OpenMP based parallellization is available
+#ifdef _OPENMP // check if OpenMP based parallellization is available
 #include <omp.h>
 #endif
 
@@ -43,7 +43,8 @@
  * \param[in] b upper limit
  * \returns random number in the range \f$[a,b]\f$
  */
-double _random(double a, double b) {
+double
+_random(double a, double b) {
     return ((b - a) * (std::rand() % 100) / 100.f) + a;
 }
 
@@ -55,10 +56,10 @@ double _random(double a, double b) {
  * \returns 0 if all ok
  * \returns -1 if file creation failed
  */
-int save_nd_data(const char *fname,
-                 const std::vector<std::valarray<double>> &X) {
-    size_t num_points = X.size();       // number of rows
-    size_t num_features = X[0].size();  // number of columns
+int
+save_nd_data(const char* fname, const std::vector<std::valarray<double>>& X) {
+    size_t num_points   = X.size();    // number of rows
+    size_t num_features = X[0].size(); // number of columns
 
     std::ofstream fp;
     fp.open(fname);
@@ -72,13 +73,13 @@ int save_nd_data(const char *fname,
     for (int i = 0; i < num_points; i++) {
         // for each feature in the array
         for (int j = 0; j < num_features; j++) {
-            fp << X[i][j];               // print the feature value
-            if (j < num_features - 1) {  // if not the last feature
-                fp << ",";               // suffix comma
+            fp << X[i][j];              // print the feature value
+            if (j < num_features - 1) { // if not the last feature
+                fp << ",";              // suffix comma
             }
         }
-        if (i < num_points - 1) {  // if not the last row
-            fp << "\n";            // start a new line
+        if (i < num_points - 1) {       // if not the last row
+            fp << "\n";                 // start a new line
         }
     }
 
@@ -100,11 +101,14 @@ namespace machine_learning {
  * \param[in] alpha learning rate \f$0<\alpha\le1\f$
  * \param[in] R neighborhood range
  */
-void update_weights(const std::valarray<double> &x,
-                    std::vector<std::valarray<double>> *W,
-                    std::valarray<double> *D, double alpha, int R) {
-    int j = 0;
-    int num_out = W->size();  // number of SOM output nodes
+void
+update_weights(const std::valarray<double>&        x,
+               std::vector<std::valarray<double>>* W,
+               std::valarray<double>*              D,
+               double                              alpha,
+               int                                 R) {
+    int j       = 0;
+    int num_out = W->size(); // number of SOM output nodes
     // int num_features = x.size();  // number of data features
 
 #ifdef _OPENMP
@@ -119,13 +123,13 @@ void update_weights(const std::valarray<double> &x,
 
     // step 2:  get closest node i.e., node with snallest Euclidian distance to
     // the current pattern
-    auto result = std::min_element(std::begin(*D), std::end(*D));
+    auto result   = std::min_element(std::begin(*D), std::end(*D));
     // double d_min = *result;
     int d_min_idx = std::distance(std::begin(*D), result);
 
     // step 3a: get the neighborhood range
     int from_node = std::max(0, d_min_idx - R);
-    int to_node = std::min(num_out, d_min_idx + R + 1);
+    int to_node   = std::min(num_out, d_min_idx + R + 1);
 
     // step 3b: update the weights of nodes in the
     // neighborhood
@@ -146,13 +150,14 @@ void update_weights(const std::valarray<double> &x,
  * \param[in,out] W weights matrix
  * \param[in] alpha_min terminal value of alpha
  */
-void kohonen_som_tracer(const std::vector<std::valarray<double>> &X,
-                        std::vector<std::valarray<double>> *W,
-                        double alpha_min) {
-    int num_samples = X.size();  // number of rows
+void
+kohonen_som_tracer(const std::vector<std::valarray<double>>& X,
+                   std::vector<std::valarray<double>>*       W,
+                   double                                    alpha_min) {
+    int num_samples = X.size(); // number of rows
     // int num_features = X[0].size();  // number of columns
-    int num_out = W->size();  // number of rows
-    int R = num_out >> 2, iter = 0;
+    int    num_out  = W->size(); // number of rows
+    int    R = num_out >> 2, iter = 0;
     double alpha = 1.f;
 
     std::valarray<double> D(num_out);
@@ -166,16 +171,14 @@ void kohonen_som_tracer(const std::vector<std::valarray<double>> &X,
         }
 
         // every 10th iteration, reduce the neighborhood range
-        if (iter % 10 == 0 && R > 1) {
-            R--;
-        }
+        if (iter % 10 == 0 && R > 1) { R--; }
 
         alpha -= 0.01;
         iter++;
     } while (alpha > alpha_min);
 }
 
-}  // namespace machine_learning
+} // namespace machine_learning
 
 /** @} */
 
@@ -193,19 +196,20 @@ using machine_learning::kohonen_som_tracer;
  *
  * \param[out] data matrix to store data in
  */
-void test_circle(std::vector<std::valarray<double>> *data) {
-    const int N = data->size();
+void
+test_circle(std::vector<std::valarray<double>>* data) {
+    const int    N = data->size();
     const double R = 0.75, dr = 0.3;
-    double a_t = 0., b_t = 2.f * M_PI;  // theta random between 0 and 2*pi
-    double a_r = R - dr, b_r = R + dr;  // radius random between R-dr and R+dr
-    int i = 0;
+    double       a_t = 0., b_t = 2.f * M_PI; // theta random between 0 and 2*pi
+    double a_r = R - dr, b_r = R + dr; // radius random between R-dr and R+dr
+    int    i = 0;
 
 #ifdef _OPENMP
 #pragma omp for
 #endif
     for (i = 0; i < N; i++) {
-        double r = _random(a_r, b_r);      // random radius
-        double theta = _random(a_t, b_t);  // random theta
+        double r      = _random(a_r, b_r); // random radius
+        double theta  = _random(a_t, b_t); // random theta
         data[0][i][0] = r * cos(theta);    // convert from polar to cartesian
         data[0][i][1] = r * sin(theta);
     }
@@ -230,18 +234,19 @@ void test_circle(std::vector<std::valarray<double>> *data) {
  * ![Sample execution
  * output](https://raw.githubusercontent.com/TheAlgorithms/C-Plus-Plus/docs/images/machine_learning/kohonen/test1.svg)
  */
-void test1() {
-    int j = 0, N = 500;
-    int features = 2;
-    int num_out = 50;
+void
+test1() {
+    int                                j = 0, N = 500;
+    int                                features = 2;
+    int                                num_out  = 50;
     std::vector<std::valarray<double>> X(N);
     std::vector<std::valarray<double>> W(num_out);
     for (int i = 0; i < std::max(num_out, N); i++) {
         // loop till max(N, num_out)
-        if (i < N) {  // only add new arrays if i < N
+        if (i < N) {       // only add new arrays if i < N
             X[i] = std::valarray<double>(features);
         }
-        if (i < num_out) {  // only add new arrays if i < num_out
+        if (i < num_out) { // only add new arrays if i < num_out
             W[i] = std::valarray<double>(features);
 
 #ifdef _OPENMP
@@ -254,11 +259,11 @@ void test1() {
         }
     }
 
-    test_circle(&X);  // create test data around circumference of a circle
-    save_nd_data("test1.csv", X);    // save test data points
-    save_nd_data("w11.csv", W);      // save initial random weights
-    kohonen_som_tracer(X, &W, 0.1);  // train the SOM
-    save_nd_data("w12.csv", W);      // save the resultant weights
+    test_circle(&X); // create test data around circumference of a circle
+    save_nd_data("test1.csv", X);   // save test data points
+    save_nd_data("w11.csv", W);     // save initial random weights
+    kohonen_som_tracer(X, &W, 0.1); // train the SOM
+    save_nd_data("w12.csv", W);     // save the resultant weights
 }
 
 /** Creates a random set of points distributed *near* the locus
@@ -274,18 +279,19 @@ void test1() {
  * \f}
  * \param[out] data matrix to store data in
  */
-void test_lamniscate(std::vector<std::valarray<double>> *data) {
-    const int N = data->size();
+void
+test_lamniscate(std::vector<std::valarray<double>>* data) {
+    const int    N  = data->size();
     const double dr = 0.2;
-    int i = 0;
+    int          i  = 0;
 
 #ifdef _OPENMP
 #pragma omp for
 #endif
     for (i = 0; i < N; i++) {
-        double dx = _random(-dr, dr);     // random change in x
-        double dy = _random(-dr, dr);     // random change in y
-        double theta = _random(0, M_PI);  // random theta
+        double dx     = _random(-dr, dr); // random change in x
+        double dy     = _random(-dr, dr); // random change in y
+        double theta  = _random(0, M_PI); // random theta
         data[0][i][0] = dx + cos(theta);  // convert from polar to cartesian
         data[0][i][1] = dy + sin(2. * theta) / 2.f;
     }
@@ -312,18 +318,19 @@ void test_lamniscate(std::vector<std::valarray<double>> *data) {
  * ![Sample execution
  * output](https://raw.githubusercontent.com/TheAlgorithms/C-Plus-Plus/docs/images/machine_learning/kohonen/test2.svg)
  */
-void test2() {
-    int j = 0, N = 500;
-    int features = 2;
-    int num_out = 20;
+void
+test2() {
+    int                                j = 0, N = 500;
+    int                                features = 2;
+    int                                num_out  = 20;
     std::vector<std::valarray<double>> X(N);
     std::vector<std::valarray<double>> W(num_out);
     for (int i = 0; i < std::max(num_out, N); i++) {
         // loop till max(N, num_out)
-        if (i < N) {  // only add new arrays if i < N
+        if (i < N) {       // only add new arrays if i < N
             X[i] = std::valarray<double>(features);
         }
-        if (i < num_out) {  // only add new arrays if i < num_out
+        if (i < num_out) { // only add new arrays if i < num_out
             W[i] = std::valarray<double>(features);
 
 #ifdef _OPENMP
@@ -336,11 +343,11 @@ void test2() {
         }
     }
 
-    test_lamniscate(&X);              // create test data around the lamniscate
-    save_nd_data("test2.csv", X);     // save test data points
-    save_nd_data("w21.csv", W);       // save initial random weights
-    kohonen_som_tracer(X, &W, 0.01);  // train the SOM
-    save_nd_data("w22.csv", W);       // save the resultant weights
+    test_lamniscate(&X);             // create test data around the lamniscate
+    save_nd_data("test2.csv", X);    // save test data points
+    save_nd_data("w21.csv", W);      // save initial random weights
+    kohonen_som_tracer(X, &W, 0.01); // train the SOM
+    save_nd_data("w22.csv", W);      // save the resultant weights
 }
 
 /** Creates a random set of points distributed in six clusters in
@@ -356,21 +363,22 @@ void test2() {
  *
  * \param[out] data matrix to store data in
  */
-void test_3d_classes(std::vector<std::valarray<double>> *data) {
-    const int N = data->size();
-    const double R = 0.1;  // radius of cluster
-    int i = 0;
-    const int num_classes = 8;
+void
+test_3d_classes(std::vector<std::valarray<double>>* data) {
+    const int    N           = data->size();
+    const double R           = 0.1; // radius of cluster
+    int          i           = 0;
+    const int    num_classes = 8;
     const std::array<const std::array<double, 3>, num_classes> centres = {
         // centres of each class cluster
-        std::array<double, 3>({.5, .5, .5}),    // centre of class 0
-        std::array<double, 3>({.5, .5, -.5}),   // centre of class 1
-        std::array<double, 3>({.5, -.5, .5}),   // centre of class 2
-        std::array<double, 3>({.5, -.5, -.5}),  // centre of class 3
-        std::array<double, 3>({-.5, .5, .5}),   // centre of class 4
-        std::array<double, 3>({-.5, .5, -.5}),  // centre of class 5
-        std::array<double, 3>({-.5, -.5, .5}),  // centre of class 6
-        std::array<double, 3>({-.5, -.5, -.5})  // centre of class 7
+        std::array<double, 3>({.5, .5, .5}),   // centre of class 0
+        std::array<double, 3>({.5, .5, -.5}),  // centre of class 1
+        std::array<double, 3>({.5, -.5, .5}),  // centre of class 2
+        std::array<double, 3>({.5, -.5, -.5}), // centre of class 3
+        std::array<double, 3>({-.5, .5, .5}),  // centre of class 4
+        std::array<double, 3>({-.5, .5, -.5}), // centre of class 5
+        std::array<double, 3>({-.5, -.5, .5}), // centre of class 6
+        std::array<double, 3>({-.5, -.5, -.5}) // centre of class 7
     };
 
 #ifdef _OPENMP
@@ -378,7 +386,7 @@ void test_3d_classes(std::vector<std::valarray<double>> *data) {
 #endif
     for (i = 0; i < N; i++) {
         int cls =
-            std::rand() % num_classes;  // select a random class for the point
+            std::rand() % num_classes; // select a random class for the point
 
         // create random coordinates (x,y,z) around the centre of the class
         data[0][i][0] = _random(centres[cls][0] - R, centres[cls][0] + R);
@@ -411,18 +419,19 @@ void test_3d_classes(std::vector<std::valarray<double>> *data) {
  * ![Sample execution
  * output](https://raw.githubusercontent.com/TheAlgorithms/C-Plus-Plus/docs/images/machine_learning/kohonen/test3.svg)
  */
-void test3() {
-    int j = 0, N = 200;
-    int features = 3;
-    int num_out = 20;
+void
+test3() {
+    int                                j = 0, N = 200;
+    int                                features = 3;
+    int                                num_out  = 20;
     std::vector<std::valarray<double>> X(N);
     std::vector<std::valarray<double>> W(num_out);
     for (int i = 0; i < std::max(num_out, N); i++) {
         // loop till max(N, num_out)
-        if (i < N) {  // only add new arrays if i < N
+        if (i < N) {       // only add new arrays if i < N
             X[i] = std::valarray<double>(features);
         }
-        if (i < num_out) {  // only add new arrays if i < num_out
+        if (i < num_out) { // only add new arrays if i < num_out
             W[i] = std::valarray<double>(features);
 
 #ifdef _OPENMP
@@ -435,11 +444,11 @@ void test3() {
         }
     }
 
-    test_3d_classes(&X);              // create test data around the lamniscate
-    save_nd_data("test3.csv", X);     // save test data points
-    save_nd_data("w31.csv", W);       // save initial random weights
-    kohonen_som_tracer(X, &W, 0.01);  // train the SOM
-    save_nd_data("w32.csv", W);       // save the resultant weights
+    test_3d_classes(&X);             // create test data around the lamniscate
+    save_nd_data("test3.csv", X);    // save test data points
+    save_nd_data("w31.csv", W);      // save initial random weights
+    kohonen_som_tracer(X, &W, 0.01); // train the SOM
+    save_nd_data("w32.csv", W);      // save the resultant weights
 }
 
 /**
@@ -449,12 +458,14 @@ void test3() {
  * \param[in] end_t end clock
  * \returns time difference in seconds
  */
-double get_clock_diff(clock_t start_t, clock_t end_t) {
+double
+get_clock_diff(clock_t start_t, clock_t end_t) {
     return static_cast<double>(end_t - start_t) / CLOCKS_PER_SEC;
 }
 
 /** Main function */
-int main() {
+int
+main() {
 #ifdef _OPENMP
     std::cout << "Using OpenMP based parallelization\n";
 #else

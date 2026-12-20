@@ -9,10 +9,10 @@ int dp[MAX][MAX];
 
 // Function to find the most efficient way to multiply the given sequence of
 // matrices
-int MatrixChainMultiplication(int dim[], int i, int j) {
+int
+MatrixChainMultiplication(int dim[], int i, int j) {
     // base case: one matrix
-    if (j <= i + 1)
-        return 0;
+    if (j <= i + 1) { return 0; }
 
     // stores minimum number of scalar multiplications (i.e., cost)
     // needed to compute the matrix M[i+1]...M[j] = M[i..j]
@@ -34,8 +34,9 @@ int MatrixChainMultiplication(int dim[], int i, int j) {
             // cost to multiply two (i x k) and (k x j) matrix
             cost += dim[i] * dim[k] * dim[j];
 
-            if (cost < min)
-                min = cost;  // store the minimum cost
+            if (cost < min) {
+                min = cost; // store the minimum cost
+            }
         }
         dp[i][j] = min;
     }
@@ -45,11 +46,12 @@ int MatrixChainMultiplication(int dim[], int i, int j) {
 }
 
 // main function
-int main() {
+int
+main() {
     // Matrix i has Dimensions dim[i-1] & dim[i] for i=1..n
     // input is 10 x 30 matrix, 30 x 5 matrix, 5 x 60 matrix
     int dim[] = {10, 30, 5, 60};
-    int n = sizeof(dim) / sizeof(dim[0]);
+    int n     = sizeof(dim) / sizeof(dim[0]);
 
     // Function Calling: MatrixChainMultiplications(dimensions_array, starting,
     // ending);

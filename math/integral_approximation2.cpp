@@ -21,14 +21,14 @@
  * @author [Domenic Zingsheim](https://github.com/DerAndereDomenic)
  */
 
-#define _USE_MATH_DEFINES  /// for M_PI on windows
-#include <cmath>           /// for math functions
-#include <cstdint>         /// for fixed size data types
-#include <ctime>           /// for time to initialize rng
-#include <functional>      /// for function pointers
-#include <iostream>        /// for std::cout
-#include <random>          /// for random number generation
-#include <vector>          /// for std::vector
+#define _USE_MATH_DEFINES /// for M_PI on windows
+#include <cmath>          /// for math functions
+#include <cstdint>        /// for fixed size data types
+#include <ctime>          /// for time to initialize rng
+#include <functional>     /// for function pointers
+#include <iostream>       /// for std::cout
+#include <random>         /// for random number generation
+#include <vector>         /// for std::vector
 
 /**
  * @namespace math
@@ -44,7 +44,7 @@ namespace math {
 namespace monte_carlo {
 
 using Function = std::function<double(
-    double&)>;  /// short-hand for std::functions used in this implementation
+    double&)>; /// short-hand for std::functions used in this implementation
 
 /**
  * @brief Generate samples according to some pdf
@@ -61,35 +61,32 @@ using Function = std::function<double(
  * @returns A vector of size num_samples with samples distributed according to
  * the pdf
  */
-std::vector<double> generate_samples(const double& start_point,
-                                     const Function& pdf,
-                                     const uint32_t& num_samples,
-                                     const uint32_t& discard = 100000) {
+std::vector<double>
+generate_samples(const double&   start_point,
+                 const Function& pdf,
+                 const uint32_t& num_samples,
+                 const uint32_t& discard = 100000) {
     std::vector<double> samples;
     samples.reserve(num_samples);
 
     double x_t = start_point;
 
-    std::default_random_engine generator;
+    std::default_random_engine             generator;
     std::uniform_real_distribution<double> uniform(0.0, 1.0);
-    std::normal_distribution<double> normal(0.0, 1.0);
+    std::normal_distribution<double>       normal(0.0, 1.0);
     generator.seed(time(nullptr));
 
     for (uint32_t t = 0; t < num_samples + discard; ++t) {
         // Generate a new proposal according to some mutation strategy.
         // This is arbitrary and can be swapped.
-        double x_dash = normal(generator) + x_t;
+        double x_dash                 = normal(generator) + x_t;
         double acceptance_probability = std::min(pdf(x_dash) / pdf(x_t), 1.0);
-        double u = uniform(generator);
+        double u                      = uniform(generator);
 
         // Accept "new state" according to the acceptance_probability
-        if (u <= acceptance_probability) {
-            x_t = x_dash;
-        }
+        if (u <= acceptance_probability) { x_t = x_dash; }
 
-        if (t >= discard) {
-            samples.push_back(x_t);
-        }
+        if (t >= discard) { samples.push_back(x_t); }
     }
 
     return samples;
@@ -109,10 +106,12 @@ std::vector<double> generate_samples(const double& start_point,
  * @returns The approximation of the integral according to 1/N \sum_{i}^N f(x_i)
  * / p(x_i)
  */
-double integral_monte_carlo(const double& start_point, const Function& function,
-                            const Function& pdf,
-                            const uint32_t& num_samples = 1000000) {
-    double integral = 0.0;
+double
+integral_monte_carlo(const double&   start_point,
+                     const Function& function,
+                     const Function& pdf,
+                     const uint32_t& num_samples = 1000000) {
+    double              integral = 0.0;
     std::vector<double> samples =
         generate_samples(start_point, pdf, num_samples);
 
@@ -123,14 +122,16 @@ double integral_monte_carlo(const double& start_point, const Function& function,
     return integral / static_cast<double>(samples.size());
 }
 
-}  // namespace monte_carlo
-}  // namespace math
+} // namespace monte_carlo
+} // namespace math
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     std::cout << "Disclaimer: Because this is a randomized algorithm,"
               << std::endl;
     std::cout
@@ -141,24 +142,18 @@ static void test() {
 
     math::monte_carlo::Function f;
     math::monte_carlo::Function pdf;
-    double integral = 0;
-    double lower_bound = 0, upper_bound = 0;
+    double                      integral    = 0;
+    double                      lower_bound = 0, upper_bound = 0;
 
     /* \int_{-2}^{2} -x^2 + 4 dx */
-    f = [&](double& x) { return -x * x + 4.0; };
+    f           = [&](double& x) { return -x * x + 4.0; };
 
     lower_bound = -2.0;
     upper_bound = 2.0;
-    pdf = [&](double& x) {
-        if (x >= lower_bound && x <= -1.0) {
-            return 0.1;
-        }
-        if (x <= upper_bound && x >= 1.0) {
-            return 0.1;
-        }
-        if (x > -1.0 && x < 1.0) {
-            return 0.4;
-        }
+    pdf         = [&](double& x) {
+        if (x >= lower_bound && x <= -1.0) { return 0.1; }
+        if (x <= upper_bound && x >= 1.0) { return 0.1; }
+        if (x > -1.0 && x < 1.0) { return 0.4; }
         return 0.0;
     };
 
@@ -169,20 +164,14 @@ static void test() {
               << std::endl;
 
     /* \int_{0}^{1} e^x dx */
-    f = [&](double& x) { return std::exp(x); };
+    f           = [&](double& x) { return std::exp(x); };
 
     lower_bound = 0.0;
     upper_bound = 1.0;
-    pdf = [&](double& x) {
-        if (x >= lower_bound && x <= 0.2) {
-            return 0.1;
-        }
-        if (x > 0.2 && x <= 0.4) {
-            return 0.4;
-        }
-        if (x > 0.4 && x < upper_bound) {
-            return 1.5;
-        }
+    pdf         = [&](double& x) {
+        if (x >= lower_bound && x <= 0.2) { return 0.1; }
+        if (x > 0.2 && x <= 0.4) { return 0.4; }
+        if (x > 0.4 && x < upper_bound) { return 1.5; }
         return 0.0;
     };
 
@@ -196,7 +185,7 @@ static void test() {
        This is a difficult integral because of its infinite domain.
        Therefore, it may deviate largely from the expected result.
     */
-    f = [&](double& x) { return std::sin(M_PI * x) / (M_PI * x); };
+    f   = [&](double& x) { return std::sin(M_PI * x) / (M_PI * x); };
 
     pdf = [&](double& x) {
         return 1.0 / std::sqrt(2.0 * M_PI) * std::exp(-x * x / 2.0);
@@ -212,7 +201,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

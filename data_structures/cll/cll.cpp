@@ -6,20 +6,20 @@ using namespace std;
 
 /* Constructor */
 cll::cll() {
-    head = NULL;
+    head  = NULL;
     total = 0;
 }
 
-cll::~cll() { /* Desstructure, no need to fill */
-}
+cll::~cll() { /* Desstructure, no need to fill */ }
 
 /* Display a list. and total element */
-void cll::display() {
-    if (head == NULL)
+void
+cll::display() {
+    if (head == NULL) {
         cout << "List is empty !" << endl;
-    else {
+    } else {
         cout << "CLL list: ";
-        node *current = head;
+        node* current = head;
         for (int i = 0; i < total; i++) {
             cout << current->data << " -> ";
             current = current->next;
@@ -30,40 +30,38 @@ void cll::display() {
 }
 
 /* List insert a new value at head in list */
-void cll::insert_front(int new_data) {
-    node *newNode;
-    newNode = new node;
+void
+cll::insert_front(int new_data) {
+    node* newNode;
+    newNode       = new node;
     newNode->data = new_data;
     newNode->next = NULL;
     if (head == NULL) {
-        head = newNode;
+        head       = newNode;
         head->next = head;
     } else {
-        node *current = head;
-        while (current->next != head) {
-            current = current->next;
-        }
+        node* current = head;
+        while (current->next != head) { current = current->next; }
         newNode->next = head;
         current->next = newNode;
-        head = newNode;
+        head          = newNode;
     }
     total++;
 }
 
 /* List insert a new value at head in list */
-void cll::insert_tail(int new_data) {
-    node *newNode;
-    newNode = new node;
+void
+cll::insert_tail(int new_data) {
+    node* newNode;
+    newNode       = new node;
     newNode->data = new_data;
     newNode->next = NULL;
     if (head == NULL) {
-        head = newNode;
+        head       = newNode;
         head->next = head;
     } else {
-        node *current = head;
-        while (current->next != head) {
-            current = current->next;
-        }
+        node* current = head;
+        while (current->next != head) { current = current->next; }
         current->next = newNode;
         newNode->next = head;
     }
@@ -71,19 +69,22 @@ void cll::insert_tail(int new_data) {
 }
 
 /* Get total element in list */
-int cll::get_size() { return total; }
+int
+cll::get_size() {
+    return total;
+}
 
 /* Return true if the requested item (sent in as an argument)
 is in the list, otherwise return false */
-bool cll::find_item(int item_to_find) {
+bool
+cll::find_item(int item_to_find) {
     if (head == NULL) {
         cout << "List is empty !" << endl;
         return false;
     } else {
-        node *current = head;
+        node* current = head;
         while (current->next != head) {
-            if (current->data == item_to_find)
-                return true;
+            if (current->data == item_to_find) { return true; }
             current = current->next;
         }
         return false;
@@ -91,20 +92,22 @@ bool cll::find_item(int item_to_find) {
 }
 
 /* Overloading method*/
-int cll::operator*() { return head->data; }
+int
+cll::operator*() {
+    return head->data;
+}
 
 /* Overload the pre-increment operator.
    The iterator is advanced to the next node. */
-void cll::operator++() {
+void
+cll::operator++() {
     if (head == NULL) {
         cout << "List is empty !" << endl;
     } else {
-        node *current = head;
-        while (current->next != head) {
-            current = current->next;
-        }
+        node* current = head;
+        while (current->next != head) { current = current->next; }
         current->next = head->next;
-        head = head->next;
+        head          = head->next;
     }
     total--;
 }

@@ -15,8 +15,7 @@
 #endif
 
 /** Define matrix type as a `std::vector` of `std::valarray` */
-template <typename T>
-using matrix = std::vector<std::valarray<T>>;
+template <typename T> using matrix = std::vector<std::valarray<T>>;
 
 /** Perform LU decomposition on matrix
  * \param[in] A matrix to decompose
@@ -26,7 +25,8 @@ using matrix = std::vector<std::valarray<T>>;
  * \returns negative if error occurred
  */
 template <typename T>
-int lu_decomposition(const matrix<T> &A, matrix<double> *L, matrix<double> *U) {
+int
+lu_decomposition(const matrix<T>& A, matrix<double>* L, matrix<double>* U) {
     int row, col, j;
     int mat_size = A.size();
 
@@ -45,9 +45,7 @@ int lu_decomposition(const matrix<T> &A, matrix<double> *L, matrix<double> *U) {
         for (col = row; col < mat_size; col++) {
             // Summation of L[i,j] * U[j,k]
             double lu_sum = 0.;
-            for (j = 0; j < row; j++) {
-                lu_sum += L[0][row][j] * U[0][j][col];
-            }
+            for (j = 0; j < row; j++) { lu_sum += L[0][row][j] * U[0][j][col]; }
 
             // Evaluate U[i,k]
             U[0][row][col] = A[row][col] - lu_sum;
@@ -65,9 +63,7 @@ int lu_decomposition(const matrix<T> &A, matrix<double> *L, matrix<double> *U) {
 
             // Summation of L[i,j] * U[j,k]
             double lu_sum = 0.;
-            for (j = 0; j < row; j++) {
-                lu_sum += L[0][col][j] * U[0][j][row];
-            }
+            for (j = 0; j < row; j++) { lu_sum += L[0][col][j] * U[0][j][row]; }
 
             // Evaluate U[i,k]
             L[0][col][row] = (A[col][row] - lu_sum) / U[0][row][row];
@@ -87,16 +83,14 @@ int lu_decomposition(const matrix<T> &A, matrix<double> *L, matrix<double> *U) {
  * @return determinant of matrix A
  */
 template <typename T>
-double determinant_lu(const matrix<T> &A) {
+double
+determinant_lu(const matrix<T>& A) {
     matrix<double> L(A.size(), std::valarray<double>(A.size()));
     matrix<double> U(A.size(), std::valarray<double>(A.size()));
 
-    if (lu_decomposition(A, &L, &U) < 0)
-        return 0;
+    if (lu_decomposition(A, &L, &U) < 0) { return 0; }
 
     double result = 1.f;
-    for (size_t i = 0; i < A.size(); i++) {
-        result *= L[i][i] * U[i][i];
-    }
+    for (size_t i = 0; i < A.size(); i++) { result *= L[i][i] * U[i][i]; }
     return result;
 }

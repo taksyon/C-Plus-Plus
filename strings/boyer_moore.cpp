@@ -42,14 +42,14 @@
  * @author [Stoycho Kyosev](https://github.com/stoychoX)
  */
 
-#include <cassert>   /// for assert
-#include <climits>   /// for CHAR_MAX macro
-#include <cstring>   /// for strlen
-#include <iostream>  /// for IO operations
-#include <string>    /// for std::string
-#include <vector>    /// for std::vector
+#include <cassert>             /// for assert
+#include <climits>             /// for CHAR_MAX macro
+#include <cstring>             /// for strlen
+#include <iostream>            /// for IO operations
+#include <string>              /// for std::string
+#include <vector>              /// for std::vector
 
-#define APLHABET_SIZE CHAR_MAX  ///< number of symbols in the alphabet we use
+#define APLHABET_SIZE CHAR_MAX ///< number of symbols in the alphabet we use
 
 /**
  * @namespace
@@ -71,12 +71,12 @@ struct pattern {
     std::string pat;
 
     std::vector<size_t>
-        bad_char;  ///< bad char table used in [Bad Character
-                   ///< Heuristic](https://www.geeksforgeeks.org/boyer-moore-algorithm-for-pattern-searching/)
+        bad_char; ///< bad char table used in [Bad Character
+                  ///< Heuristic](https://www.geeksforgeeks.org/boyer-moore-algorithm-for-pattern-searching/)
 
     std::vector<size_t>
-        good_suffix;  ///< good suffix table used for [Good Suffix
-                      ///< heuristic](https://www.geeksforgeeks.org/boyer-moore-algorithm-good-suffix-heuristic/?ref=rp)
+        good_suffix; ///< good suffix table used for [Good Suffix
+                     ///< heuristic](https://www.geeksforgeeks.org/boyer-moore-algorithm-good-suffix-heuristic/?ref=rp)
 };
 
 /**
@@ -86,16 +86,17 @@ struct pattern {
  * @param arg The good suffix table
  * @returns void
  */
-void init_good_suffix(const std::string& str, std::vector<size_t>& arg) {
+void
+init_good_suffix(const std::string& str, std::vector<size_t>& arg) {
     arg.resize(str.size() + 1, 0);
 
     // border_pos[i] - the index of the longest proper suffix of str[i..] which
     // is also a proper prefix.
     std::vector<size_t> border_pos(str.size() + 1, 0);
 
-    size_t current_char = str.length();
+    size_t current_char      = str.length();
 
-    size_t border_index = str.length() + 1;
+    size_t border_index      = str.length() + 1;
 
     border_pos[current_char] = border_index;
 
@@ -117,9 +118,7 @@ void init_good_suffix(const std::string& str, std::vector<size_t>& arg) {
     size_t largest_border_index = border_pos[0];
 
     for (size_t i = 0; i < str.size(); i++) {
-        if (arg[i] == 0) {
-            arg[i] = largest_border_index;
-        }
+        if (arg[i] == 0) { arg[i] = largest_border_index; }
 
         // If we go pass the largest border we find the next one as we iterate
         if (i == largest_border_index) {
@@ -135,7 +134,8 @@ void init_good_suffix(const std::string& str, std::vector<size_t>& arg) {
  * @param arg The bad char table
  * @returns void
  */
-void init_bad_char(const std::string& str, std::vector<size_t>& arg) {
+void
+init_bad_char(const std::string& str, std::vector<size_t>& arg) {
     arg.resize(APLHABET_SIZE, str.length());
 
     for (size_t i = 0; i < str.length(); i++) {
@@ -150,7 +150,8 @@ void init_bad_char(const std::string& str, std::vector<size_t>& arg) {
  * @param arg Initialized structure
  * @returns void
  */
-void init_pattern(const std::string& str, pattern& arg) {
+void
+init_pattern(const std::string& str, pattern& arg) {
     arg.pat = str;
     init_bad_char(str, arg.bad_char);
     init_good_suffix(str, arg.good_suffix);
@@ -162,13 +163,14 @@ void init_pattern(const std::string& str, pattern& arg) {
  * @param arg pattern structure containing the preprocessed pattern
  * @return Vector of indexes of the occurrences of pattern in text
  */
-std::vector<size_t> search(const std::string& str, const pattern& arg) {
-    size_t index_position = arg.pat.size() - 1;
+std::vector<size_t>
+search(const std::string& str, const pattern& arg) {
+    size_t              index_position = arg.pat.size() - 1;
     std::vector<size_t> index_storage;
 
     while (index_position < str.length()) {
-        size_t index_string = index_position;
-        int index_pattern = static_cast<int>(arg.pat.size()) - 1;
+        size_t index_string  = index_position;
+        int    index_pattern = static_cast<int>(arg.pat.size()) - 1;
 
         while (index_pattern >= 0 &&
                str[index_string] == arg.pat[index_pattern]) {
@@ -197,27 +199,25 @@ std::vector<size_t> search(const std::string& str, const pattern& arg) {
  * @returns `true` if pat IS prefix of str.
  * @returns `false` if pat is NOT a prefix of str.
  */
-bool is_prefix(const char* str, const char* pat, size_t len) {
-    if (strlen(str) < len) {
-        return false;
-    }
+bool
+is_prefix(const char* str, const char* pat, size_t len) {
+    if (strlen(str) < len) { return false; }
 
     for (size_t i = 0; i < len; i++) {
-        if (str[i] != pat[i]) {
-            return false;
-        }
+        if (str[i] != pat[i]) { return false; }
     }
 
     return true;
 }
-}  // namespace boyer_moore
-}  // namespace strings
+} // namespace boyer_moore
+} // namespace strings
 /**
  * @brief A test case in which we search for every appearance of the word 'and'
  * @param text The text in which we search for appearance of the word 'and'
  * @returns void
  */
-void and_test(const char* text) {
+void
+and_test(const char* text) {
     strings::boyer_moore::pattern ands;
     strings::boyer_moore::init_pattern("and", ands);
     std::vector<size_t> indexes = strings::boyer_moore::search(text, ands);
@@ -232,7 +232,8 @@ void and_test(const char* text) {
  * @param text The text in which we search for appearance of the word 'pat'
  * @returns void
  */
-void pat_test(const char* text) {
+void
+pat_test(const char* text) {
     strings::boyer_moore::pattern pat;
     strings::boyer_moore::init_pattern("pat", pat);
     std::vector<size_t> indexes = strings::boyer_moore::search(text, pat);
@@ -247,7 +248,9 @@ void pat_test(const char* text) {
  * @brief Self-test implementations
  * @returns void
  */
-static void tests() {
+static
+void
+tests() {
     const char* text =
         "When pat Mr. and Mrs. pat Dursley woke up on the dull, gray  \
                             Tuesday our story starts, \
@@ -266,7 +269,8 @@ static void tests() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    tests();  // run self-test implementations
+int
+main() {
+    tests(); // run self-test implementations
     return 0;
 }

@@ -53,7 +53,8 @@ namespace graph {
  * @param v second vertex
  *
  */
-void addEdge(std::vector<std::vector<size_t>> *adj, size_t u, size_t v) {
+void
+addEdge(std::vector<std::vector<size_t>>* adj, size_t u, size_t v) {
     /*
      *
      * Here we are considering undirected graph that's the
@@ -77,14 +78,14 @@ void addEdge(std::vector<std::vector<size_t>> *adj, size_t u, size_t v) {
  * @param visited already visited vertices
  *
  */
-void explore(const std::vector<std::vector<size_t>> &adj, size_t v,
-             std::vector<bool> *visited) {
+void
+explore(const std::vector<std::vector<size_t>>& adj,
+        size_t                                  v,
+        std::vector<bool>*                      visited) {
     std::cout << v + 1 << " ";
     (*visited)[v] = true;
     for (auto x : adj[v]) {
-        if (!(*visited)[x]) {
-            explore(adj, x, visited);
-        }
+        if (!(*visited)[x]) { explore(adj, x, visited); }
     }
 }
 
@@ -96,17 +97,18 @@ void explore(const std::vector<std::vector<size_t>> &adj, size_t v,
  * @param start vertex from where DFS starts traversing.
  *
  */
-void depth_first_search(const std::vector<std::vector<size_t>> &adj,
-                        size_t start) {
+void
+depth_first_search(const std::vector<std::vector<size_t>>& adj, size_t start) {
     size_t vertices = adj.size();
 
     std::vector<bool> visited(vertices, false);
     explore(adj, start, &visited);
 }
-}  // namespace graph
+} // namespace graph
 
 /** Main function */
-int main() {
+int
+main() {
     size_t vertices = 0, edges = 0;
     std::cout << "Enter the Vertices : ";
     std::cin >> vertices;

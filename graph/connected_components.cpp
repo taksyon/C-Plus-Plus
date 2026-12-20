@@ -43,7 +43,8 @@ namespace graph {
  * @param u any node or vertex of graph.
  * @param v any node or vertex of graph.
  */
-void addEdge(std::vector<std::vector<int>> *adj, int u, int v) {
+void
+addEdge(std::vector<std::vector<int>>* adj, int u, int v) {
     (*adj)[u - 1].push_back(v - 1);
     (*adj)[v - 1].push_back(u - 1);
 }
@@ -56,13 +57,13 @@ void addEdge(std::vector<std::vector<int>> *adj, int u, int v) {
  * @param u vertex or node to be explored.
  * @param visited already visited vertices.
  */
-void explore(const std::vector<std::vector<int>> *adj, int u,
-             std::vector<bool> *visited) {
+void
+explore(const std::vector<std::vector<int>>* adj,
+        int                                  u,
+        std::vector<bool>*                   visited) {
     (*visited)[u] = true;
     for (auto v : (*adj)[u]) {
-        if (!(*visited)[v]) {
-            explore(adj, v, visited);
-        }
+        if (!(*visited)[v]) { explore(adj, v, visited); }
     }
 }
 
@@ -74,9 +75,10 @@ void explore(const std::vector<std::vector<int>> *adj, int u,
  *
  * @return connected_components number of connected components in graph.
  */
-int getConnectedComponents(const std::vector<std::vector<int>> *adj) {
-    int n = adj->size();
-    int connected_components = 0;
+int
+getConnectedComponents(const std::vector<std::vector<int>>* adj) {
+    int               n                    = adj->size();
+    int               connected_components = 0;
     std::vector<bool> visited(n, false);
 
     for (int i = 0; i < n; i++) {
@@ -87,10 +89,11 @@ int getConnectedComponents(const std::vector<std::vector<int>> *adj) {
     }
     return connected_components;
 }
-}  // namespace graph
+} // namespace graph
 
 /** Function to test the algorithm */
-void tests() {
+void
+tests() {
     std::cout << "Running predefined tests..." << std::endl;
     std::cout << "Initiating Test 1..." << std::endl;
     std::vector<std::vector<int>> adj1(9, std::vector<int>());
@@ -124,7 +127,8 @@ void tests() {
 }
 
 /** Main function */
-int main() {
+int
+main() {
     /// running predefined tests
     tests();
 

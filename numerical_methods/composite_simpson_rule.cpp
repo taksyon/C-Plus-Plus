@@ -35,14 +35,14 @@
  *
  */
 
-#include <cassert>  /// for assert
-#include <cmath>    /// for math functions
+#include <cassert>    /// for assert
+#include <cmath>      /// for math functions
 #include <cmath>
-#include <cstdint>     /// for integer allocation
-#include <cstdlib>     /// for std::atof
-#include <functional>  /// for std::function
-#include <iostream>    /// for IO operations
-#include <map>         /// for std::map container
+#include <cstdint>    /// for integer allocation
+#include <cstdlib>    /// for std::atof
+#include <functional> /// for std::function
+#include <iostream>   /// for IO operations
+#include <map>        /// for std::map container
 
 /**
  * @namespace numerical_methods
@@ -64,19 +64,22 @@ namespace simpson_method {
  * @param func: choose the function that will be evaluated
  * @returns the result of the integration
  */
-double evaluate_by_simpson(std::int32_t N, double h, double a,
-                           const std::function<double(double)>& func) {
+double
+evaluate_by_simpson(std::int32_t                         N,
+                    double                               h,
+                    double                               a,
+                    const std::function<double(double)>& func) {
     std::map<std::int32_t, double>
-        data_table;  // Contains the data points. key: i, value: f(xi)
-    double xi = a;   // Initialize xi to the starting point x0 = a
+           data_table; // Contains the data points. key: i, value: f(xi)
+    double xi   = a;   // Initialize xi to the starting point x0 = a
 
     // Create the data table
     double temp = NAN;
     for (std::int32_t i = 0; i <= N; i++) {
         temp = func(xi);
         data_table.insert(
-            std::pair<std::int32_t, double>(i, temp));  // add i and f(xi)
-        xi += h;  // Get the next point xi for the next iteration
+            std::pair<std::int32_t, double>(i, temp)); // add i and f(xi)
+        xi += h; // Get the next point xi for the next iteration
     }
 
     // Evaluate the integral.
@@ -110,15 +113,27 @@ double evaluate_by_simpson(std::int32_t N, double h, double a,
  * @param x The independent variable xi
  * @returns the value of the dependent variable yi = f(xi)
  */
-double f(double x) { return std::sqrt(x) + std::log(x); }
+double
+f(double x) {
+    return std::sqrt(x) + std::log(x);
+}
 /** @brief Another test function */
-double g(double x) { return std::exp(-x) * (4 - std::pow(x, 2)); }
+double
+g(double x) {
+    return std::exp(-x) * (4 - std::pow(x, 2));
+}
 /** @brief Another test function */
-double k(double x) { return std::sqrt(2 * std::pow(x, 3) + 3); }
+double
+k(double x) {
+    return std::sqrt(2 * std::pow(x, 3) + 3);
+}
 /** @brief Another test function*/
-double l(double x) { return x + std::log(2 * x + 1); }
-}  // namespace simpson_method
-}  // namespace numerical_methods
+double
+l(double x) {
+    return x + std::log(2 * x + 1);
+}
+} // namespace simpson_method
+} // namespace numerical_methods
 
 /**
  * \brief Self-test implementations
@@ -129,8 +144,9 @@ double l(double x) { return x + std::log(2 * x + 1); }
  * @param used_argv_parameters is 'true' if argv parameters are given and
  * 'false' if not
  */
-static void test(std::int32_t N, double h, double a, double b,
-                 bool used_argv_parameters) {
+static
+void
+test(std::int32_t N, double h, double a, double b, bool used_argv_parameters) {
     // Call the functions and find the integral of each function
     double result_f = numerical_methods::simpson_method::evaluate_by_simpson(
         N, h, a, numerical_methods::simpson_method::f);
@@ -167,16 +183,17 @@ static void test(std::int32_t N, double h, double a, double b,
  * @param argv commandline array of arguments
  * @returns 0 on exit
  */
-int main(int argc, char** argv) {
-    std::int32_t N = 16;  /// Number of intervals to divide the integration
-                          /// interval. MUST BE EVEN
-    double a = 1, b = 3;  /// Starting and ending point of the integration in
-                          /// the real axis
-    double h = NAN;       /// Step, calculated by a, b and N
+int
+main(int argc, char** argv) {
+    std::int32_t N = 16; /// Number of intervals to divide the integration
+                         /// interval. MUST BE EVEN
+    double a = 1, b = 3; /// Starting and ending point of the integration in
+                         /// the real axis
+    double h = NAN;      /// Step, calculated by a, b and N
 
     bool used_argv_parameters =
-        false;  // If argv parameters are used then the assert must be omitted
-                // for the tst cases
+        false; // If argv parameters are used then the assert must be omitted
+               // for the tst cases
 
     // Get user input (by the command line parameters or the console after
     // displaying messages)
@@ -187,9 +204,7 @@ int main(int argc, char** argv) {
         // Check if a<b else abort
         assert(a < b && "a has to be less than b");
         assert(N > 0 && "N has to be > 0");
-        if (N < 16 || a != 1 || b != 3) {
-            used_argv_parameters = true;
-        }
+        if (N < 16 || a != 1 || b != 3) { used_argv_parameters = true; }
         std::cout << "You selected N=" << N << ", a=" << a << ", b=" << b
                   << std::endl;
     } else {
@@ -200,7 +215,7 @@ int main(int argc, char** argv) {
     // Find the step
     h = (b - a) / N;
 
-    test(N, h, a, b, used_argv_parameters);  // run self-test implementations
+    test(N, h, a, b, used_argv_parameters); // run self-test implementations
 
     return 0;
 }

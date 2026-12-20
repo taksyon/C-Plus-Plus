@@ -4,20 +4,22 @@ using std::cout;
 
 int queue[10];
 int front = 0;
-int rear = 0;
+int rear  = 0;
 int count = 0;
 
-void Enque(int x) {
+void
+Enque(int x) {
     if (count == 10) {
         cout << "\nOverflow";
     } else {
         queue[rear] = x;
-        rear = (rear + 1) % 10;
+        rear        = (rear + 1) % 10;
         count++;
     }
 }
 
-void Deque() {
+void
+Deque() {
     if (front == rear) {
         cout << "\nUnderflow";
     }
@@ -29,13 +31,13 @@ void Deque() {
     }
 }
 
-void show() {
-    for (int i = 0; i < count; i++) {
-        cout << queue[(i + front) % 10] << "\t";
-    }
+void
+show() {
+    for (int i = 0; i < count; i++) { cout << queue[(i + front) % 10] << "\t"; }
 }
 
-int main() {
+int
+main() {
     int ch, x;
     do {
         cout << "\n1. Enque";

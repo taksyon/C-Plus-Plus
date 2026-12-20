@@ -12,9 +12,9 @@
  * digits.
  * @author [Ashish Daulatabad](https://github.com/AshishYUO)
  */
-#include <cassert>   /// for `assert` operations
+#include <cassert>  /// for `assert` operations
 #include <cstdint>
-#include <iostream>  /// for IO operations
+#include <iostream> /// for IO operations
 
 /**
  * @namespace ciphers
@@ -38,18 +38,19 @@ const std::string chars =
  * @param input Input as a string
  * @returns Base64 encoded string
  */
-std::string base64_encode(const std::string &input) {
-    std::string base64_string;  /// Output of this function: base64 string
+std::string
+base64_encode(const std::string& input) {
+    std::string base64_string; /// Output of this function: base64 string
     // base64 deals with 6-bit chars encoded as per chars, so
     // we will always filter 6-bits from input.
     for (uint32_t i = 0; i < input.size(); i += 3) {
-        char first_byte = input[i];  /// First byte of the iteration
+        char first_byte = input[i]; /// First byte of the iteration
         // Take first six bits of first character.
         // Encode the first six bits with character defined in string `chars`
         base64_string.push_back(chars[first_byte >> 2]);
 
         if (i + 1 < input.size()) {
-            char second_byte = input[i + 1];  /// Second byte of the iteration
+            char second_byte = input[i + 1]; /// Second byte of the iteration
             // Take remaining two bits of first character, and four first bits
             // from second character Combine two numbers as 6-bit digits and
             // encode by array chars (first two bits of first byte and next four
@@ -58,7 +59,7 @@ std::string base64_encode(const std::string &input) {
                 chars[(((first_byte & 3) << 4) | ((second_byte & 0xF0) >> 4))]);
 
             if (i + 2 < input.size()) {
-                char third_byte = input[i + 2];  /// Third byte of the iteration
+                char third_byte = input[i + 2]; /// Third byte of the iteration
                 // Take remaining four bits of second character, and first two
                 // bits from third character Combine two numbers as 6-bit digits
                 // and encode by array chars (remaining four bits of second byte
@@ -70,13 +71,13 @@ std::string base64_encode(const std::string &input) {
             } else {
                 // Take remaining four bits of second character as 6-bit number
                 base64_string.push_back(chars[((second_byte & 0x0F) << 2)]);
-                base64_string.push_back('=');  // padding characters
+                base64_string.push_back('='); // padding characters
             }
         } else {
             // Take remaining two bits of first character as 6-bit number
             base64_string.push_back(chars[((first_byte & 3) << 4)]);
-            base64_string.push_back('=');  // padding characters
-            base64_string.push_back('=');  // padding characters
+            base64_string.push_back('='); // padding characters
+            base64_string.push_back('='); // padding characters
         }
     }
     return base64_string;
@@ -88,7 +89,8 @@ std::string base64_encode(const std::string &input) {
  * @param c character to search in array `chars`
  * @returns integer denoting position of character in array `chars`
  */
-uint8_t find_idx(const char c) {
+uint8_t
+find_idx(const char c) {
     if (c >= 'A' && c <= 'Z') {
         return c - 'A';
     } else if (c >= 'a' && c <= 'z') {
@@ -108,14 +110,15 @@ uint8_t find_idx(const char c) {
  * @param base64_str Input as a Base64 string
  * @returns Base64 decoded string
  */
-std::string base64_decode(const std::string &base64_str) {
+std::string
+base64_decode(const std::string& base64_str) {
     std::string
-        base64_decoded;  /// Output of this function: base64 decoded string
+        base64_decoded; /// Output of this function: base64 decoded string
     for (uint32_t i = 0; i < base64_str.size(); i += 4) {
         /// First 6-bit representation of Base64
-        char first_byte = base64_str[i];
+        char first_byte        = base64_str[i];
         /// Second 6-bit representation of Base64
-        char second_byte = base64_str[i + 1];
+        char second_byte       = base64_str[i + 1];
         // Actual str characters are of 8 bits (or 1 byte):
         // :: 8 bits are decode by taking 6 bits from 1st byte of base64 string
         // and first 2 bits from 2nd byte of base64 string.
@@ -147,14 +150,16 @@ std::string base64_decode(const std::string &base64_str) {
     }
     return base64_decoded;
 }
-}  // namespace base64_encoding
-}  // namespace ciphers
+} // namespace base64_encoding
+} // namespace ciphers
 
 /**
  * @brief Self test-implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // 1st Test
     std::string str =
         "To err is human, but to really foul things up you need a computer.";
@@ -195,7 +200,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

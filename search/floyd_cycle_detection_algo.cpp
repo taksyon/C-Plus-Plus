@@ -11,10 +11,10 @@
  * @author [Swastika Gupta](https://github.com/Swastyy)
  */
 
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for IO operations
-#include <vector>    /// for std::vector
+#include <iostream> /// for IO operations
+#include <vector>   /// for std::vector
 /**
  * @namespace search
  * @brief Search algorithms
@@ -34,40 +34,43 @@ namespace cycle_detection {
  * @returns the duplicate number
  */
 template <typename T>
-int32_t duplicateNumber(const std::vector<T> &in_arr, const uint32_t &n) {
+int32_t
+duplicateNumber(const std::vector<T>& in_arr, const uint32_t& n) {
     if (n == 0 ||
-        n == 1) {  // to find duplicate in an array its size should be atleast 2
+        n == 1) { // to find duplicate in an array its size should be atleast 2
         return -1;
     }
-    uint32_t tortoise = in_arr[0];  // variable tortoise is used for the longer
-                                    // jumps in the array
+    uint32_t tortoise = in_arr[0]; // variable tortoise is used for the longer
+                                   // jumps in the array
     uint32_t hare =
-        in_arr[0];  // variable hare is used for shorter jumps in the array
+        in_arr[0]; // variable hare is used for shorter jumps in the array
     do {
         tortoise = in_arr[tortoise];
-        hare = in_arr[in_arr[hare]];
+        hare     = in_arr[in_arr[hare]];
     } while (tortoise != hare);
     tortoise = in_arr[0];
     while (tortoise != hare) {
         tortoise = in_arr[tortoise];
-        hare = in_arr[hare];
+        hare     = in_arr[hare];
     }
     return tortoise;
 }
-}  // namespace cycle_detection
-}  // namespace search
+} // namespace cycle_detection
+} // namespace search
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // 1st test
     // [3, 4, 8, 5, 9, 1, 2, 6, 7, 4] return 4
     std::vector<uint32_t> array1 = {3, 4, 8, 5, 9, 1, 2, 6, 7, 4};
     std::cout << "Test 1... ";
     assert(search::cycle_detection::duplicateNumber(array1, array1.size()) ==
-           4);  // here the duplicate number is 4
+           4); // here the duplicate number is 4
     std::cout << "passed" << std::endl;
 
     // 2nd test
@@ -75,7 +78,7 @@ static void test() {
     std::vector<uint32_t> array2 = {1, 2, 3, 4, 2};
     std::cout << "Test 2... ";
     assert(search::cycle_detection::duplicateNumber(array2, array2.size()) ==
-           2);  // here the duplicate number is 2
+           2); // here the duplicate number is 2
     std::cout << "passed" << std::endl;
 
     // 3rd test
@@ -83,8 +86,8 @@ static void test() {
     std::vector<uint32_t> array3 = {};
     std::cout << "Test 3... ";
     assert(search::cycle_detection::duplicateNumber(array3, array3.size()) ==
-           -1);  // since the input array is empty no duplicate number exists in
-                 // this case
+           -1); // since the input array is empty no duplicate number exists in
+                // this case
     std::cout << "passed" << std::endl;
 }
 
@@ -92,7 +95,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

@@ -15,9 +15,9 @@
  * @author [Kunal Nayak](https://github.com/Kunal766)
  */
 
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for IO operations
+#include <iostream> /// for IO operations
 
 /**
  * @namespace bit_manipulation
@@ -30,16 +30,17 @@ namespace bit_manipulation {
  * @param x the number that will be calculated
  * @returns a number
  */
-uint64_t next_higher_number(uint64_t x) {
-    uint64_t rightOne = 0;
+uint64_t
+next_higher_number(uint64_t x) {
+    uint64_t rightOne         = 0;
     uint64_t nextHigherOneBit = 0;
     uint64_t rightOnesPattern = 0;
 
-    uint64_t next = 0;
+    uint64_t next             = 0;
 
     if (x) {
         // right most set bit
-        rightOne = x & -static_cast<signed>(x);
+        rightOne         = x & -static_cast<signed>(x);
 
         // reset the pattern and set next higher bit
         // left part of x will be here
@@ -65,13 +66,15 @@ uint64_t next_higher_number(uint64_t x) {
     return next;
 }
 
-}  // namespace bit_manipulation
+} // namespace bit_manipulation
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // x = 4 return 8
     assert(bit_manipulation::next_higher_number(4) == 8);
     // x = 6 return 9
@@ -95,7 +98,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

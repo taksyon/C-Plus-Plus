@@ -52,14 +52,17 @@
  * operator to print a matrix
  */
 template <typename T>
-static std::ostream &operator<<(std::ostream &out, matrix<T> const &v) {
-    const int width = 15;
+static
+std::ostream&
+operator<<(std::ostream& out, matrix<T> const& v) {
+    const int  width     = 15;
     const char separator = ' ';
 
     for (size_t row = 0; row < v.size(); row++) {
-        for (size_t col = 0; col < v[row].size(); col++)
+        for (size_t col = 0; col < v[row].size(); col++) {
             out << std::left << std::setw(width) << std::setfill(separator)
                 << v[row][col];
+        }
         out << std::endl;
     }
 
@@ -71,7 +74,7 @@ static std::ostream &operator<<(std::ostream &out, matrix<T> const &v) {
  */
 namespace ciphers {
 /** dictionary of characters that can be encrypted and decrypted */
-static const char *STRKEY =
+static const char* STRKEY =
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789~!@#$%^&"
     "*()_+`-=[]{}|;':\",./<>?\\\r\n \0";
 
@@ -80,7 +83,7 @@ static const char *STRKEY =
  * Cipher](https://en.wikipedia.org/wiki/Hill_cipher) algorithm
  */
 class HillCipher {
- private:
+  private:
     /**
      * @brief Function to generate a random integer in a given interval
      *
@@ -90,7 +93,9 @@ class HillCipher {
      * @return random integer in the interval \f$[a,b)\f$
      */
     template <typename T1, typename T2>
-    static const T2 rand_range(T1 a, T1 b) {
+    static
+    const T2
+    rand_range(T1 a, T1 b) {
         // generate random number between 0 and 1
         long double r = static_cast<long double>(std::rand()) / RAND_MAX;
 
@@ -116,7 +121,9 @@ class HillCipher {
      * should be no more than \f$[0,10]\f$
      */
     template <typename T1, typename T2>
-    static double rand_range(matrix<T2> *M, T1 a, T1 b) {
+    static
+    double
+    rand_range(matrix<T2>* M, T1 a, T1 b) {
         for (size_t i = 0; i < M->size(); i++) {
             for (size_t j = 0; j < M[0][0].size(); j++) {
                 M[0][i][j] = rand_range<T1, T2>(a, b);
@@ -136,14 +143,17 @@ class HillCipher {
      * @return GCD of \f$a\f$ and \f$b\f$
      */
     template <typename T>
-    static const T gcd(T a, T b) {
-        if (b > a)  // ensure always a < b
+    static
+    const T
+    gcd(T a, T b) {
+        if (b > a) { // ensure always a < b
             std::swap(a, b);
+        }
 
         while (b != 0) {
             T tmp = b;
-            b = a % b;
-            a = tmp;
+            b     = a % b;
+            a     = tmp;
         }
 
         return a;
@@ -157,9 +167,10 @@ class HillCipher {
      * @param key encryption or decryption key matrix
      * @return corresponding encrypted or decrypted text
      */
-    static const std::valarray<uint8_t> mat_mul(
-        const std::valarray<uint8_t> &vector, const matrix<int> &key) {
-        std::valarray<uint8_t> out(vector);  // make a copy
+    static
+    const std::valarray<uint8_t>
+    mat_mul(const std::valarray<uint8_t>& vector, const matrix<int>& key) {
+        std::valarray<uint8_t> out(vector); // make a copy
 
         size_t L = std::strlen(STRKEY);
 
@@ -180,7 +191,11 @@ class HillCipher {
      * @param idx index value
      * @return character at the index
      */
-    static inline char get_idx_char(const uint8_t idx) { return STRKEY[idx]; }
+    static inline
+    char
+    get_idx_char(const uint8_t idx) {
+        return STRKEY[idx];
+    }
 
     /**
      * @brief Get the index of a character in the ::STRKEY
@@ -188,12 +203,14 @@ class HillCipher {
      * @param ch character to search
      * @return index of character
      */
-    static inline uint8_t get_char_idx(const char ch) {
+    static inline
+    uint8_t
+    get_char_idx(const char ch) {
         size_t L = std::strlen(STRKEY);
 
-        for (size_t idx = 0; idx <= L; idx++)
-            if (STRKEY[idx] == ch)
-                return idx;
+        for (size_t idx = 0; idx <= L; idx++) {
+            if (STRKEY[idx] == ch) { return idx; }
+        }
 
         std::cerr << __func__ << ":" << __LINE__ << ": (" << ch
                   << ") Should not reach here!\n";
@@ -208,16 +225,17 @@ class HillCipher {
      * @param key key for encryption or decryption
      * @return encrypted/decrypted output
      */
-    static const std::string codec(const std::string &text,
-                                   const matrix<int> &key) {
+    static
+    const std::string
+    codec(const std::string& text, const matrix<int>& key) {
         size_t text_len = text.length();
-        size_t key_len = key.size();
+        size_t key_len  = key.size();
 
         // length of output string must be a multiple of key_len
         // create output string and initialize with '\0' character
-        size_t L2 = text_len % key_len == 0
-                        ? text_len
-                        : text_len + key_len - (text_len % key_len);
+        size_t      L2  = text_len % key_len == 0
+                              ? text_len
+                              : text_len + key_len - (text_len % key_len);
         std::string coded_text(L2, '\0');
 
         // temporary array for batch processing
@@ -235,7 +253,7 @@ class HillCipher {
 
             for (size_t j = 0; j < key_len; j++) {
                 coded_text[i + j] =
-                    STRKEY[batch_int[j]];  // get character at key
+                    STRKEY[batch_int[j]]; // get character at key
             }
         }
 
@@ -248,7 +266,9 @@ class HillCipher {
      * \returns inverse matrix
      **/
     template <typename T>
-    static matrix<double> get_inverse(matrix<T> const &A) {
+    static
+    matrix<double>
+    get_inverse(matrix<T> const& A) {
         // Assuming A is square matrix
         size_t N = A.size();
 
@@ -268,15 +288,16 @@ class HillCipher {
         // preallocate a temporary matrix identical to A
         matrix<double> temp(N, std::valarray<double>(N));
         for (size_t row = 0; row < N; row++) {
-            for (size_t col = 0; col < N; col++)
+            for (size_t col = 0; col < N; col++) {
                 temp[row][col] = static_cast<double>(A[row][col]);
+            }
         }
 
         // start transformations
         for (size_t row = 0; row < N; row++) {
             for (size_t row2 = row; row2 < N && temp[row][row] == 0; row2++) {
                 // this to ensure diagonal elements are not 0
-                temp[row] = temp[row] + temp[row2];
+                temp[row]    = temp[row] + temp[row2];
                 inverse[row] = inverse[row] + inverse[row2];
             }
 
@@ -297,14 +318,13 @@ class HillCipher {
 
             // set diagonal to 1
             double divisor = temp[row][row];
-            temp[row] = temp[row] / divisor;
-            inverse[row] = inverse[row] / divisor;
+            temp[row]      = temp[row] / divisor;
+            inverse[row]   = inverse[row] / divisor;
             // Row transformations
             for (size_t row2 = 0; row2 < N; row2++) {
-                if (row2 == row)
-                    continue;
+                if (row2 == row) { continue; }
                 double factor = temp[row2][row];
-                temp[row2] = temp[row2] - factor * temp[row];
+                temp[row2]    = temp[row2] - factor * temp[row];
                 inverse[row2] = inverse[row2] - factor * inverse[row];
             }
         }
@@ -312,14 +332,15 @@ class HillCipher {
         return inverse;
     }
 
-    static int modulo(int a, int b) {
+    static
+    int
+    modulo(int a, int b) {
         int ret = a % b;
-        if (ret < 0)
-            ret += b;
+        if (ret < 0) { ret += b; }
         return ret;
     }
 
- public:
+  public:
     /**
      * @brief Generate encryption matrix of a given size. Larger size matrices
      * are difficult to generate but provide more security. Important conditions
@@ -337,27 +358,29 @@ class HillCipher {
      * @param limit2 upper limit of range of random elements (default=10)
      * @return Encryption martix
      */
-    static matrix<int> generate_encryption_key(size_t size, int limit1 = 0,
-                                               int limit2 = 10) {
+    static
+    matrix<int>
+    generate_encryption_key(size_t size, int limit1 = 0, int limit2 = 10) {
         matrix<int> encrypt_key(size, std::valarray<int>(size));
-        matrix<int> min_mat = encrypt_key;
-        int mat_determinant = -1;  // because matrix has only ints, the
-                                   // determinant will also be an int
-        int L = std::strlen(STRKEY);
+        matrix<int> min_mat         = encrypt_key;
+        int         mat_determinant = -1; // because matrix has only ints, the
+                                          // determinant will also be an int
+        int         L               = std::strlen(STRKEY);
 
         double dd;
         do {
             // keeping the random number range smaller generates better
             // defined matrices with more ease of cracking
-            dd = rand_range(&encrypt_key, limit1, limit2);
+            dd              = rand_range(&encrypt_key, limit1, limit2);
             mat_determinant = static_cast<int>(dd);
 
-            if (mat_determinant < 0)
+            if (mat_determinant < 0) {
                 mat_determinant = (mat_determinant % L);
-        } while (std::abs(dd) > 1e3 ||  // while ill-defined
-                 dd < 0.1 ||  // while singular or negative determinant
-                 !std::isfinite(dd) ||  // while determinant is not finite
-                 gcd(mat_determinant, L) != 1);  // while no common factors
+            }
+        } while (std::abs(dd) > 1e3 || // while ill-defined
+                 dd < 0.1 ||           // while singular or negative determinant
+                 !std::isfinite(dd) || // while determinant is not finite
+                 gcd(mat_determinant, L) != 1); // while no common factors
         // std::cout <<
 
         return encrypt_key;
@@ -369,19 +392,21 @@ class HillCipher {
      * @param encrypt_key encryption key for which to create a decrypt key
      * @return Decryption martix
      */
-    static matrix<int> generate_decryption_key(matrix<int> const &encrypt_key) {
+    static
+    matrix<int>
+    generate_decryption_key(matrix<int> const& encrypt_key) {
         size_t size = encrypt_key.size();
-        int L = std::strlen(STRKEY);
+        int    L    = std::strlen(STRKEY);
 
         matrix<int> decrypt_key(size, std::valarray<int>(size));
-        int det_encrypt = static_cast<int>(determinant_lu(encrypt_key));
+        int         det_encrypt = static_cast<int>(determinant_lu(encrypt_key));
 
         int mat_determinant = det_encrypt < 0 ? det_encrypt % L : det_encrypt;
 
         matrix<double> tmp_inverse = get_inverse(encrypt_key);
 
         // find co-prime factor for inversion
-        int det_inv = -1;
+        int det_inv                = -1;
         for (int i = 0; i < L; i++) {
             if (modulo(mat_determinant * i, L) == 1) {
                 det_inv = i;
@@ -421,16 +446,16 @@ class HillCipher {
      *
      * @see ::generate_encryption_key
      */
-    static std::pair<matrix<int>, matrix<int>> generate_keys(size_t size,
-                                                             int limit1 = 0,
-                                                             int limit2 = 10) {
+    static
+    std::pair<matrix<int>, matrix<int>>
+    generate_keys(size_t size, int limit1 = 0, int limit2 = 10) {
         matrix<int> encrypt_key = generate_encryption_key(size);
         matrix<int> decrypt_key = generate_decryption_key(encrypt_key);
-        double det2 = determinant_lu(decrypt_key);
+        double      det2        = determinant_lu(decrypt_key);
         while (std::abs(det2) < 0.1 || std::abs(det2) > 1e3) {
             encrypt_key = generate_encryption_key(size, limit1, limit2);
             decrypt_key = generate_decryption_key(encrypt_key);
-            det2 = determinant_lu(decrypt_key);
+            det2        = determinant_lu(decrypt_key);
         }
         return std::make_pair(encrypt_key, decrypt_key);
     }
@@ -442,8 +467,9 @@ class HillCipher {
      * @param encrypt_key  key for encryption
      * @return encrypted text
      */
-    static const std::string encrypt_text(const std::string &text,
-                                          const matrix<int> &encrypt_key) {
+    static
+    const std::string
+    encrypt_text(const std::string& text, const matrix<int>& encrypt_key) {
         return codec(text, encrypt_key);
     }
 
@@ -454,28 +480,30 @@ class HillCipher {
      * @param decrypt_key  key for decryption
      * @return decrypted text
      */
-    static const std::string decrypt_text(const std::string &text,
-                                          const matrix<int> &decrypt_key) {
+    static
+    const std::string
+    decrypt_text(const std::string& text, const matrix<int>& decrypt_key) {
         return codec(text, decrypt_key);
     }
 };
 
-}  // namespace ciphers
+} // namespace ciphers
 
 /**
  * @brief Self test 1 - using 3x3 randomly generated key
  *
  * @param text string to encrypt and decrypt
  */
-void test1(const std::string &text) {
+void
+test1(const std::string& text) {
     // std::string text = "Hello world!";
     std::cout << "======Test 1 (3x3 key) ======\nOriginal text:\n\t" << text
               << std::endl;
 
     std::pair<matrix<int>, matrix<int>> p =
         ciphers::HillCipher::generate_keys(3, 0, 100);
-    matrix<int> ekey = p.first;
-    matrix<int> dkey = p.second;
+    matrix<int> ekey      = p.first;
+    matrix<int> dkey      = p.second;
 
     // matrix<int> ekey = {{22, 28, 25}, {5, 26, 15}, {14, 18, 9}};
     // std::cout << "Encryption key: \n" << ekey;
@@ -502,15 +530,16 @@ void test1(const std::string &text) {
  *
  * @param text string to encrypt and decrypt
  */
-void test2(const std::string &text) {
+void
+test2(const std::string& text) {
     // std::string text = "Hello world!";
     std::cout << "======Test 2 (8x8 key) ======\nOriginal text:\n\t" << text
               << std::endl;
 
     std::pair<matrix<int>, matrix<int>> p =
         ciphers::HillCipher::generate_keys(8, 0, 3);
-    matrix<int> ekey = p.first;
-    matrix<int> dkey = p.second;
+    matrix<int> ekey      = p.first;
+    matrix<int> dkey      = p.second;
 
     std::string gibberish = ciphers::HillCipher::encrypt_text(text, ekey);
     std::cout << "Encrypted text:\n\t" << gibberish << std::endl;
@@ -529,7 +558,8 @@ void test2(const std::string &text) {
 }
 
 /** Main function */
-int main() {
+int
+main() {
     std::srand(std::time(nullptr));
     std::cout << "Key dictionary: (" << std::strlen(ciphers::STRKEY) << ")\n\t"
               << ciphers::STRKEY << "\n";

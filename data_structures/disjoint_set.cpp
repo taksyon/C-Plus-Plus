@@ -34,12 +34,11 @@ vector<int> root, rank;
  * @param n number of element
  *
  */
-void CreateSet(int n) {
+void
+CreateSet(int n) {
     root = vector<int>(n + 1);
     rank = vector<int>(n + 1, 1);
-    for (int i = 1; i <= n; ++i) {
-        root[i] = i;
-    }
+    for (int i = 1; i <= n; ++i) { root[i] = i; }
 }
 
 /**
@@ -50,10 +49,9 @@ void CreateSet(int n) {
  * @return set to which x belongs to
  *
  */
-int Find(int x) {
-    if (root[x] == x) {
-        return x;
-    }
+int
+Find(int x) {
+    if (root[x] == x) { return x; }
     return root[x] = Find(root[x]);
 }
 
@@ -64,7 +62,10 @@ int Find(int x) {
  * @param y element of some set
  *
  */
-bool InSameUnion(int x, int y) { return Find(x) == Find(y); }
+bool
+InSameUnion(int x, int y) {
+    return Find(x) == Find(y);
+}
 
 /**
  *
@@ -75,7 +76,8 @@ bool InSameUnion(int x, int y) { return Find(x) == Find(y); }
  * @param y element of some set
  *
  */
-void Union(int x, int y) {
+void
+Union(int x, int y) {
     int a = Find(x), b = Find(y);
     if (a != b) {
         if (rank[a] < rank[b]) {
@@ -90,7 +92,8 @@ void Union(int x, int y) {
 }
 
 /** Main function */
-int main() {
+int
+main() {
     // tests CreateSet & Find
     int n = 100;
     CreateSet(n);
@@ -102,13 +105,9 @@ int main() {
     }
     // tests InSameUnion & Union
     cout << "1 and 2 are initially not in the same subset" << endl;
-    if (InSameUnion(1, 2)) {
-        cout << "Fail" << endl;
-    }
+    if (InSameUnion(1, 2)) { cout << "Fail" << endl; }
     Union(1, 2);
     cout << "1 and 2 are now in the same subset" << endl;
-    if (!InSameUnion(1, 2)) {
-        cout << "Fail" << endl;
-    }
+    if (!InSameUnion(1, 2)) { cout << "Fail" << endl; }
     return 0;
 }

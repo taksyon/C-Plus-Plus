@@ -7,9 +7,9 @@
  * @see Can be implemented using faster and better algorithms like
  * newton_raphson_method.cpp and false_position.cpp
  */
-#include <cassert>   /// For assert
-#include <cmath>     /// For std::abs, std::sqrt
-#include <iostream>  /// For IO operations
+#include <cassert>  /// For assert
+#include <cmath>    /// For std::abs, std::sqrt
+#include <iostream> /// For IO operations
 
 /**
  * @namespace math
@@ -22,10 +22,9 @@ namespace math {
  * @param a number to find the square root of
  * @returns positive square root of `a`, or `-1` if `a < 0`
  */
-double Sqrt(double a) {
-    if (a > 0 && a < 1) {
-        return 1 / Sqrt(1 / a);
-    }
+double
+Sqrt(double a) {
+    if (a > 0 && a < 1) { return 1 / Sqrt(1 / a); }
     double l = 0, r = a;
     /* Epsilon is the precision.
     A great precision is
@@ -38,21 +37,21 @@ double Sqrt(double a) {
         if (mid * mid > a) {
             r = mid;
         } else {
-            if (a - mid * mid < epsilon) {
-                return mid;
-            }
+            if (a - mid * mid < epsilon) { return mid; }
             l = mid;
         }
     }
     return -1;
 }
-}  // namespace math
+} // namespace math
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     const double eps = 1e-9;
 
     assert(std::abs(std::sqrt(123) - math::Sqrt(123)) < eps);
@@ -66,7 +65,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
+int
+main() {
     test();
     return 0;
 }

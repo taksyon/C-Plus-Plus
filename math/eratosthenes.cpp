@@ -13,11 +13,11 @@
  * @author [Keval Kapdee](https://github.com/thechubbypanda)
  */
 
-#include <cassert>   /// For assert
-#include <chrono>    /// For timing the sieve
-#include <iostream>  /// For IO operations
-#include <string>    /// For string handling
-#include <vector>    /// For std::vector
+#include <cassert>  /// For assert
+#include <chrono>   /// For timing the sieve
+#include <iostream> /// For IO operations
+#include <string>   /// For string handling
+#include <vector>   /// For std::vector
 
 /**
  * @namespace math
@@ -30,7 +30,8 @@ namespace math {
  * elements is the highest number we wish to check for primeness
  * @returns void
  */
-void sieve(std::vector<bool> *vec) {
+void
+sieve(std::vector<bool>* vec) {
     (*vec)[0] = false;
     (*vec)[1] = false;
 
@@ -48,20 +49,21 @@ void sieve(std::vector<bool> *vec) {
  * @param primes The vector that has been passed through `sieve(...)`
  * @returns void
  */
-void print_primes(std::vector<bool> const &primes) {
+void
+print_primes(std::vector<bool> const& primes) {
     for (uint64_t i = 0; i < primes.size(); i++) {
-        if (primes[i]) {
-            std::cout << i << std::endl;
-        }
+        if (primes[i]) { std::cout << i << std::endl; }
     }
 }
-}  // namespace math
+} // namespace math
 
 /**
  * @brief Self-tests the sieve function for major inconsistencies
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     auto primes = std::vector<bool>(10, true);
     math::sieve(&primes);
     assert(primes[0] == false);
@@ -84,27 +86,28 @@ static void test() {
  * @param argv commandline array of arguments
  * @returns 0 on exit
  */
-int main(int argc, char *argv[]) {
-    test();  // run self-test implementations
+int
+main(int argc, char* argv[]) {
+    test(); // run self-test implementations
 
     // The largest prime we will check for
-    auto max = 10000;
+    auto max    = 10000;
 
     // Store a boolean for every number which states if that index is prime or
     // not
     auto primes = std::vector<bool>(max, true);
 
     // Store the algorithm start time
-    auto start = std::chrono::high_resolution_clock::now();
+    auto start  = std::chrono::high_resolution_clock::now();
 
     // Run the sieve
     math::sieve(&primes);
 
     // Time difference calculation
-    auto time = std::chrono::duration_cast<
-                    std::chrono::duration<double, std::ratio<1>>>(
-                    std::chrono::high_resolution_clock::now() - start)
-                    .count();
+    auto time = std::chrono::
+                    duration_cast<std::chrono::duration<double, std::ratio<1>>>(
+                        std::chrono::high_resolution_clock::now() - start)
+                        .count();
 
     // Print the primes if we see that "print" was passed as an arg
     if (argc > 1 && argv[1] == std::string("print")) {

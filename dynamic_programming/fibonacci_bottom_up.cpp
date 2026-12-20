@@ -1,6 +1,7 @@
 #include <iostream>
 using namespace std;
-int fib(int n) {
+int
+fib(int n) {
     int res[3];
     res[0] = 0;
     res[1] = 1;
@@ -11,7 +12,8 @@ int fib(int n) {
     }
     return res[1];
 }
-int main() {
+int
+main() {
     int n;
     cout << "Enter n: ";
     cin >> n;

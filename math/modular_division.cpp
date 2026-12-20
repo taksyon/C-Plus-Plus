@@ -24,9 +24,9 @@
  * @author [Shubham Yadav](https://github.com/shubhamamsa)
  */
 
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for IO operations
+#include <iostream> /// for IO operations
 
 /**
  * @namespace math
@@ -47,19 +47,18 @@ namespace modular_division {
  * @param c integer modulo
  * @return a raised to power b modulo c
  */
-uint64_t power(uint64_t a, uint64_t b, uint64_t c) {
-    uint64_t ans = 1;  /// Initialize the answer to be returned
-    a = a % c;         /// Update a if it is more than or equal to c
+uint64_t
+power(uint64_t a, uint64_t b, uint64_t c) {
+    uint64_t ans = 1;     /// Initialize the answer to be returned
+    a            = a % c; /// Update a if it is more than or equal to c
     if (a == 0) {
-        return 0;  /// In case a is divisible by c;
+        return 0;         /// In case a is divisible by c;
     }
     while (b > 0) {
         /// If b is odd, multiply a with answer
-        if (b & 1) {
-            ans = ((ans % c) * (a % c)) % c;
-        }
+        if (b & 1) { ans = ((ans % c) * (a % c)) % c; }
         /// b must be even now
-        b = b >> 1;  /// b = b/2
+        b = b >> 1; /// b = b/2
         a = ((a % c) * (a % c)) % c;
     }
     return ans;
@@ -72,21 +71,24 @@ uint64_t power(uint64_t a, uint64_t b, uint64_t c) {
  * @param p integer modulo
  * @return a/b modulo c
  */
-uint64_t mod_division(uint64_t a, uint64_t b, uint64_t p) {
-    uint64_t inverse = power(b, p - 2, p) % p;  /// Calculate the inverse of b
+uint64_t
+mod_division(uint64_t a, uint64_t b, uint64_t p) {
+    uint64_t inverse = power(b, p - 2, p) % p; /// Calculate the inverse of b
     uint64_t result =
-        ((a % p) * (inverse % p)) % p;  /// Calculate the final result
+        ((a % p) * (inverse % p)) % p;         /// Calculate the final result
     return result;
 }
-}  // namespace modular_division
-}  // namespace math
+} // namespace modular_division
+} // namespace math
 
 /**
  * Function for testing power function.
  * test cases and assert statement.
  * @returns `void`
  */
-static void test() {
+static
+void
+test() {
     uint64_t test_case_1 = math::modular_division::mod_division(8, 2, 2);
     assert(test_case_1 == 0);
     std::cout << "Test 1 Passed!" << std::endl;
@@ -108,7 +110,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // execute the tests
+int
+main() {
+    test(); // execute the tests
     return 0;
 }

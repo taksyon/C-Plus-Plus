@@ -15,8 +15,8 @@
  * @author [DarthCoder3200](https://github.com/DarthCoder3200)
  * @author [David Leal](https://github.com/Panquesito7)
  */
-#include <array>     /// for assert
-#include <iostream>  /// for IO operations
+#include <array>    /// for assert
+#include <iostream> /// for IO operations
 
 /**
  * @namespace backtracking
@@ -41,13 +41,12 @@ namespace sudoku_solver {
  * @returns `false` if 'mat' equals to 'no'
  */
 template <size_t V>
-bool isPossible(const std::array<std::array<int, V>, V> &mat, int i, int j,
-                int no, int n) {
+bool
+isPossible(
+    const std::array<std::array<int, V>, V>& mat, int i, int j, int no, int n) {
     /// `no` shouldn't be present in either row i or column j
     for (int x = 0; x < n; x++) {
-        if (mat[x][j] == no || mat[i][x] == no) {
-            return false;
-        }
+        if (mat[x][j] == no || mat[i][x] == no) { return false; }
     }
 
     /// `no` shouldn't be present in the 3*3 subgrid
@@ -56,9 +55,7 @@ bool isPossible(const std::array<std::array<int, V>, V> &mat, int i, int j,
 
     for (int x = sx; x < sx + 3; x++) {
         for (int y = sy; y < sy + 3; y++) {
-            if (mat[x][y] == no) {
-                return false;
-            }
+            if (mat[x][y] == no) { return false; }
         }
     }
 
@@ -74,8 +71,10 @@ bool isPossible(const std::array<std::array<int, V>, V> &mat, int i, int j,
  * @return void
  */
 template <size_t V>
-void printMat(const std::array<std::array<int, V>, V> &mat,
-              const std::array<std::array<int, V>, V> &starting_mat, int n) {
+void
+printMat(const std::array<std::array<int, V>, V>& mat,
+         const std::array<std::array<int, V>, V>& starting_mat,
+         int                                      n) {
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < n; j++) {
             if (starting_mat[i][j] != mat[i][j]) {
@@ -84,13 +83,9 @@ void printMat(const std::array<std::array<int, V>, V> &mat,
             } else {
                 std::cout << mat[i][j] << " ";
             }
-            if ((j + 1) % 3 == 0) {
-                std::cout << '\t';
-            }
+            if ((j + 1) % 3 == 0) { std::cout << '\t'; }
         }
-        if ((i + 1) % 3 == 0) {
-            std::cout << std::endl;
-        }
+        if ((i + 1) % 3 == 0) { std::cout << std::endl; }
         std::cout << std::endl;
     }
 }
@@ -107,9 +102,11 @@ void printMat(const std::array<std::array<int, V>, V> &mat,
  * @returns `false` if 'no' was not placed
  */
 template <size_t V>
-bool solveSudoku(std::array<std::array<int, V>, V> &mat,
-                 const std::array<std::array<int, V>, V> &starting_mat, int i,
-                 int j) {
+bool
+solveSudoku(std::array<std::array<int, V>, V>&       mat,
+            const std::array<std::array<int, V>, V>& starting_mat,
+            int                                      i,
+            int                                      j) {
     /// Base Case
     if (i == 9) {
         /// Solved for 9 rows already
@@ -118,24 +115,18 @@ bool solveSudoku(std::array<std::array<int, V>, V> &mat,
     }
 
     /// Crossed the last  Cell in the row
-    if (j == 9) {
-        return solveSudoku<V>(mat, starting_mat, i + 1, 0);
-    }
+    if (j == 9) { return solveSudoku<V>(mat, starting_mat, i + 1, 0); }
 
     /// Blue Cell - Skip
-    if (mat[i][j] != 0) {
-        return solveSudoku<V>(mat, starting_mat, i, j + 1);
-    }
+    if (mat[i][j] != 0) { return solveSudoku<V>(mat, starting_mat, i, j + 1); }
     /// White Cell
     /// Try to place every possible no
     for (int no = 1; no <= 9; no++) {
         if (isPossible<V>(mat, i, j, no, 9)) {
             /// Place the 'no' - assuming a solution will exist
-            mat[i][j] = no;
+            mat[i][j]           = no;
             bool solution_found = solveSudoku<V>(mat, starting_mat, i, j + 1);
-            if (solution_found) {
-                return true;
-            }
+            if (solution_found) { return true; }
             /// Couldn't find a solution
             /// loop will place the next `no`.
         }
@@ -144,15 +135,16 @@ bool solveSudoku(std::array<std::array<int, V>, V> &mat,
     mat[i][j] = 0;
     return false;
 }
-}  // namespace sudoku_solver
-}  // namespace backtracking
+} // namespace sudoku_solver
+} // namespace backtracking
 
 /**
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    const int V = 9;
+int
+main() {
+    const int                         V   = 9;
     std::array<std::array<int, V>, V> mat = {
         std::array<int, V>{5, 3, 0, 0, 7, 0, 0, 0, 0},
         std::array<int, V>{6, 0, 0, 1, 9, 5, 0, 0, 0},
@@ -162,7 +154,8 @@ int main() {
         std::array<int, V>{7, 0, 0, 0, 2, 0, 0, 0, 6},
         std::array<int, V>{0, 6, 0, 0, 0, 0, 2, 8, 0},
         std::array<int, V>{0, 0, 0, 4, 1, 9, 0, 0, 5},
-        std::array<int, V>{0, 0, 0, 0, 8, 0, 0, 7, 9}};
+        std::array<int, V>{0, 0, 0, 0, 8, 0, 0, 7, 9}
+    };
 
     backtracking::sudoku_solver::printMat<V>(mat, mat, 9);
     std::cout << "Solution " << std::endl;

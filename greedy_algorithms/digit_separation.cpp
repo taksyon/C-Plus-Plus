@@ -1,7 +1,8 @@
 /**
  * @file digit_separation.cpp
  * @brief Separates digits from numbers in forward and reverse order
- * @see https://www.log2base2.com/c-examples/loop/split-a-number-into-digits-in-c.html
+ * @see
+ * https://www.log2base2.com/c-examples/loop/split-a-number-into-digits-in-c.html
  * @details The DigitSeparation class provides two methods to separate the
  * digits of large integers: digitSeparationReverseOrder and
  * digitSeparationForwardOrder. The digitSeparationReverseOrder method extracts
@@ -15,12 +16,12 @@
  * @author [Muhammad Junaid Khalid](https://github.com/mjk22071998)
  */
 
-#include <algorithm>  /// For reveresing the vector
-#include <cassert>    /// For assert() function to check for errors
-#include <cmath>      /// For abs() function
-#include <cstdint>    /// For int64_t data type to handle large numbers
-#include <iostream>   /// For input/output operations
-#include <vector>     /// For std::vector to store separated digits
+#include <algorithm> /// For reveresing the vector
+#include <cassert>   /// For assert() function to check for errors
+#include <cmath>     /// For abs() function
+#include <cstdint>   /// For int64_t data type to handle large numbers
+#include <iostream>  /// For input/output operations
+#include <vector>    /// For std::vector to store separated digits
 
 /**
  * @namespace
@@ -33,7 +34,7 @@ namespace greedy_algorithms {
  * positive number.
  */
 class DigitSeparation {
- public:
+  public:
     /**
      * @brief Default constructor for the DigitSeparation class.
      */
@@ -45,8 +46,8 @@ class DigitSeparation {
      * @param largeNumber The large number to separate digits from.
      * @return A vector of digits in reverse order.
      */
-    std::vector<std::int64_t> digitSeparationReverseOrder(
-        std::int64_t largeNumber) const {
+    std::vector<std::int64_t>
+    digitSeparationReverseOrder(std::int64_t largeNumber) const {
         std::vector<std::int64_t> result;
         if (largeNumber != 0) {
             while (largeNumber != 0) {
@@ -65,8 +66,8 @@ class DigitSeparation {
      * @param largeNumber The large number to separate digits from.
      * @return A vector of digits in forward order.
      */
-    std::vector<std::int64_t> digitSeparationForwardOrder(
-        std::int64_t largeNumber) const {
+    std::vector<std::int64_t>
+    digitSeparationForwardOrder(std::int64_t largeNumber) const {
         std::vector<std::int64_t> result =
             digitSeparationReverseOrder(largeNumber);
         std::reverse(result.begin(), result.end());
@@ -74,17 +75,19 @@ class DigitSeparation {
     }
 };
 
-}  // namespace greedy_algorithms
+} // namespace greedy_algorithms
 
 /**
  * @brief self test implementation
  * @return void
  */
-static void tests() {
+static
+void
+tests() {
     greedy_algorithms::DigitSeparation ds;
 
     // Test case: Positive number
-    std::int64_t number = 1234567890;
+    std::int64_t              number          = 1234567890;
     std::vector<std::int64_t> expectedReverse = {0, 9, 8, 7, 6, 5, 4, 3, 2, 1};
     std::vector<std::int64_t> expectedForward = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0};
     std::vector<std::int64_t> reverseOrder =
@@ -95,37 +98,37 @@ static void tests() {
     assert(forwardOrder == expectedForward);
 
     // Test case: Single digit number
-    number = 5;
+    number          = 5;
     expectedReverse = {5};
     expectedForward = {5};
-    reverseOrder = ds.digitSeparationReverseOrder(number);
+    reverseOrder    = ds.digitSeparationReverseOrder(number);
     assert(reverseOrder == expectedReverse);
     forwardOrder = ds.digitSeparationForwardOrder(number);
     assert(forwardOrder == expectedForward);
 
     // Test case: Zero
-    number = 0;
+    number          = 0;
     expectedReverse = {0};
     expectedForward = {0};
-    reverseOrder = ds.digitSeparationReverseOrder(number);
+    reverseOrder    = ds.digitSeparationReverseOrder(number);
     assert(reverseOrder == expectedReverse);
     forwardOrder = ds.digitSeparationForwardOrder(number);
     assert(forwardOrder == expectedForward);
 
     // Test case: Large number
-    number = 987654321012345;
+    number          = 987654321012345;
     expectedReverse = {5, 4, 3, 2, 1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
     expectedForward = {9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 1, 2, 3, 4, 5};
-    reverseOrder = ds.digitSeparationReverseOrder(number);
+    reverseOrder    = ds.digitSeparationReverseOrder(number);
     assert(reverseOrder == expectedReverse);
     forwardOrder = ds.digitSeparationForwardOrder(number);
     assert(forwardOrder == expectedForward);
 
     // Test case: Negative number
-    number = -987654321012345;
+    number          = -987654321012345;
     expectedReverse = {5, 4, 3, 2, 1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
     expectedForward = {9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 1, 2, 3, 4, 5};
-    reverseOrder = ds.digitSeparationReverseOrder(number);
+    reverseOrder    = ds.digitSeparationReverseOrder(number);
     assert(reverseOrder == expectedReverse);
     forwardOrder = ds.digitSeparationForwardOrder(number);
     assert(forwardOrder == expectedForward);
@@ -135,8 +138,9 @@ static void tests() {
  * @brief main function
  * @return 0 on successful exit
  */
-int main() {
-    tests();  // run self test implementation
+int
+main() {
+    tests(); // run self test implementation
 
     return 0;
 }

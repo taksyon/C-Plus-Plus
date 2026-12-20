@@ -18,8 +18,8 @@
  * @author [David Leal](https://github.com/Panquesito7)
  */
 
-#include <array>     /// for std::array
-#include <iostream>  /// for IO operations
+#include <array>    /// for std::array
+#include <iostream> /// for IO operations
 
 /**
  * @namespace backtracking
@@ -38,11 +38,10 @@ namespace graph_coloring {
  * @param color array of colors assigned to the nodes
  */
 template <size_t V>
-void printSolution(const std::array<int, V>& color) {
+void
+printSolution(const std::array<int, V>& color) {
     std::cout << "Following are the assigned colors\n";
-    for (auto& col : color) {
-        std::cout << col;
-    }
+    for (auto& col : color) { std::cout << col; }
     std::cout << "\n";
 }
 
@@ -58,12 +57,13 @@ void printSolution(const std::array<int, V>& color) {
  * @returns `false` if the color is not safe to be assigned to the node
  */
 template <size_t V>
-bool isSafe(int v, const std::array<std::array<int, V>, V>& graph,
-            const std::array<int, V>& color, int c) {
+bool
+isSafe(int                                      v,
+       const std::array<std::array<int, V>, V>& graph,
+       const std::array<int, V>&                color,
+       int                                      c) {
     for (int i = 0; i < V; i++) {
-        if (graph[v][i] && c == color[i]) {
-            return false;
-        }
+        if (graph[v][i] && c == color[i]) { return false; }
     }
     return true;
 }
@@ -78,8 +78,11 @@ bool isSafe(int v, const std::array<std::array<int, V>, V>& graph,
  * @param v index of graph vertex to check
  */
 template <size_t V>
-void graphColoring(const std::array<std::array<int, V>, V>& graph, int m,
-                   std::array<int, V> color, int v) {
+void
+graphColoring(const std::array<std::array<int, V>, V>& graph,
+              int                                      m,
+              std::array<int, V>                       color,
+              int                                      v) {
     // base case:
     // If all vertices are assigned a color then return true
     if (v == V) {
@@ -101,14 +104,15 @@ void graphColoring(const std::array<std::array<int, V>, V>& graph, int m,
         }
     }
 }
-}  // namespace graph_coloring
-}  // namespace backtracking
+} // namespace graph_coloring
+} // namespace backtracking
 
 /**
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
+int
+main() {
     // Create following graph and test whether it is 3 colorable
     // (3)---(2)
     // |   / |
@@ -116,12 +120,12 @@ int main() {
     // | /   |
     // (0)---(1)
 
-    const int V = 4;  // number of vertices in the graph
+    const int                         V = 4; // number of vertices in the graph
     std::array<std::array<int, V>, V> graph = {
         std::array<int, V>({0, 1, 1, 1}), std::array<int, V>({1, 0, 1, 0}),
         std::array<int, V>({1, 1, 0, 1}), std::array<int, V>({1, 0, 1, 0})};
 
-    int m = 3;  // Number of colors
+    int                m = 3; // Number of colors
     std::array<int, V> color{};
 
     backtracking::graph_coloring::graphColoring<V>(graph, m, color, 0);

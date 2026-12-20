@@ -9,9 +9,9 @@
  * @author [Divyajyoti Ukirde](https://github.com/divyajyotiuk)
  * @author [ewd00010](https://github.com/ewd00010)
  */
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for cout
+#include <iostream> /// for cout
 
 /**
  * @namespace
@@ -25,8 +25,9 @@ namespace math {
  * @return true if number is a factorial returns true
  * @return false if number is not a factorial
  */
-bool is_factorial(uint64_t n) {
-    if (n <= 0) {  // factorial numbers are only ever positive Integers
+bool
+is_factorial(uint64_t n) {
+    if (n <= 0) { // factorial numbers are only ever positive Integers
         return false;
     }
 
@@ -47,13 +48,15 @@ bool is_factorial(uint64_t n) {
      */
     return (n == 1);
 }
-}  // namespace math
+} // namespace math
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void tests() {
+static
+void
+tests() {
     assert(math::is_factorial(50) == false);
     assert(math::is_factorial(720) == true);
     assert(math::is_factorial(0) == false);
@@ -68,7 +71,8 @@ static void tests() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    tests();  // run self-test implementations
+int
+main() {
+    tests(); // run self-test implementations
     return 0;
 }

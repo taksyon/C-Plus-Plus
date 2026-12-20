@@ -23,15 +23,14 @@ namespace statistics {
  * If the first number is much far form the mean, the algorithm becomes very
  * inaccurate to compute variance and standard deviation.
  */
-template <typename T>
-class stats_computer1 {
- public:
+template <typename T> class stats_computer1 {
+  public:
     /** Constructor
      * \param[in] x new data sample
      */
-    void new_val(T x) {
-        if (n == 0)
-            K = x;
+    void
+    new_val(T x) {
+        if (n == 0) { K = x; }
         n++;
         T tmp = x - K;
         Ex += tmp;
@@ -39,42 +38,52 @@ class stats_computer1 {
     }
 
     /** return sample mean computed till last sample */
-    double mean() const { return K + Ex / n; }
+    double
+    mean() const {
+        return K + Ex / n;
+    }
 
     /** return data variance computed till last sample */
-    double variance() const { return (Ex2 - (Ex * Ex) / n) / (n - 1); }
+    double
+    variance() const {
+        return (Ex2 - (Ex * Ex) / n) / (n - 1);
+    }
 
     /** return sample standard deviation computed till last sample */
-    double std() const { return std::sqrt(this->variance()); }
+    double
+    std() const {
+        return std::sqrt(this->variance());
+    }
 
     /** short-hand operator to read new sample from input stream
      * \n e.g.: `std::cin >> stats1;`
      */
-    friend std::istream &operator>>(std::istream &input,
-                                    stats_computer1 &stat) {
+    friend
+    std::istream&
+    operator>>(std::istream& input, stats_computer1& stat) {
         T val;
         input >> val;
         stat.new_val(val);
         return input;
     }
 
- private:
+  private:
     unsigned int n = 0;
-    double Ex, Ex2;
-    T K;
+    double       Ex, Ex2;
+    T            K;
 };
 
 /**
  * continuous mean and variance computance using
  * Welford's algorithm  (very accurate)
  */
-template <typename T>
-class stats_computer2 {
- public:
+template <typename T> class stats_computer2 {
+  public:
     /** Constructor
      * \param[in] x new data sample
      */
-    void new_val(T x) {
+    void
+    new_val(T x) {
         n++;
         double delta = x - mu;
         mu += delta / n;
@@ -83,31 +92,41 @@ class stats_computer2 {
     }
 
     /** return sample mean computed till last sample */
-    double mean() const { return mu; }
+    double
+    mean() const {
+        return mu;
+    }
 
     /** return data variance computed till last sample */
-    double variance() const { return M / n; }
+    double
+    variance() const {
+        return M / n;
+    }
 
     /** return sample standard deviation computed till last sample */
-    double std() const { return std::sqrt(this->variance()); }
+    double
+    std() const {
+        return std::sqrt(this->variance());
+    }
 
     /** short-hand operator to read new sample from input stream
      * \n e.g.: `std::cin >> stats1;`
      */
-    friend std::istream &operator>>(std::istream &input,
-                                    stats_computer2 &stat) {
+    friend
+    std::istream&
+    operator>>(std::istream& input, stats_computer2& stat) {
         T val;
         input >> val;
         stat.new_val(val);
         return input;
     }
 
- private:
-    unsigned int n = 0;
-    double mu = 0, var = 0, M = 0;
+  private:
+    unsigned int n  = 0;
+    double       mu = 0, var = 0, M = 0;
 };
 
-}  // namespace statistics
+} // namespace statistics
 
 using statistics::stats_computer1;
 using statistics::stats_computer2;
@@ -115,7 +134,8 @@ using statistics::stats_computer2;
 /** Test the algorithm implementation
  * \param[in] test_data array of data to test the algorithms
  */
-void test_function(const float *test_data, const int number_of_samples) {
+void
+test_function(const float* test_data, const int number_of_samples) {
     float mean = 0.f, variance = 0.f;
 
     stats_computer1<float> stats01;
@@ -155,7 +175,8 @@ void test_function(const float *test_data, const int number_of_samples) {
 }
 
 /** Main function */
-int main() {
+int
+main() {
     const float test_data1[] = {3, 4, 5, -1.4, -3.6, 1.9, 1.};
     test_function(test_data1, sizeof(test_data1) / sizeof(test_data1[0]));
 
@@ -173,8 +194,7 @@ int main() {
 
         // check for failure to read input. Happens for
         // non-numeric data
-        if (std::cin.fail())
-            break;
+        if (std::cin.fail()) { break; }
 
         stats1.new_val(val);
         stats2.new_val(val);

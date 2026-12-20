@@ -11,10 +11,10 @@
  * @author [Swastika Gupta](https://github.com/Swastyy)
  */
 
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for IO operations
-#include <vector>    /// for std::vector
+#include <iostream> /// for IO operations
+#include <vector>   /// for std::vector
 
 /**
  * @namespace backtracking
@@ -37,35 +37,27 @@ namespace wildcard_matching {
  * @returns 1 if pattern matches with matching string otherwise 0
  */
 std::vector<std::vector<int64_t>> dpTable(1000, std::vector<int64_t>(1000, -1));
-bool wildcard_matching(std::string s, std::string p, uint32_t pos1,
-                       uint32_t pos2) {
+bool
+wildcard_matching(std::string s, std::string p, uint32_t pos1, uint32_t pos2) {
     uint32_t n = s.length();
     uint32_t m = p.length();
     // matching is successfull if both strings are done
-    if (pos1 == n && pos2 == m) {
-        return true;
-    }
+    if (pos1 == n && pos2 == m) { return true; }
 
     // matching is unsuccessfull if pattern is not finished but matching string
     // is
-    if (pos1 != n && pos2 == m) {
-        return false;
-    }
+    if (pos1 != n && pos2 == m) { return false; }
 
     // all the remaining characters of patterns must be * inorder to match with
     // finished string
     if (pos1 == n && pos2 != m) {
-        while (pos2 < m && p[pos2] == '*') {
-            pos2++;
-        }
+        while (pos2 < m && p[pos2] == '*') { pos2++; }
 
         return pos2 == m;
     }
 
     // if already calculted for these positions
-    if (dpTable[pos1][pos2] != -1) {
-        return dpTable[pos1][pos2];
-    }
+    if (dpTable[pos1][pos2] != -1) { return dpTable[pos1][pos2]; }
 
     // if the characters are same just go ahead in both the string
     if (s[pos1] == p[pos2]) {
@@ -92,57 +84,59 @@ bool wildcard_matching(std::string s, std::string p, uint32_t pos1,
     }
 }
 
-}  // namespace wildcard_matching
-}  // namespace backtracking
+} // namespace wildcard_matching
+} // namespace backtracking
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // 1st test
     std::cout << "1st test ";
     std::string matching1 = "baaabab";
-    std::string pattern1 = "*****ba*****ab";
+    std::string pattern1  = "*****ba*****ab";
     assert(backtracking::wildcard_matching::wildcard_matching(matching1,
                                                               pattern1, 0, 0) ==
-           1);  // here the pattern matches with given string
+           1); // here the pattern matches with given string
     std::cout << "passed" << std::endl;
 
     // 2nd test
     std::cout << "2nd test ";
     std::string matching2 = "baaabab";
-    std::string pattern2 = "ba*****ab";
+    std::string pattern2  = "ba*****ab";
     assert(backtracking::wildcard_matching::wildcard_matching(matching2,
                                                               pattern2, 0, 0) ==
-           1);  // here the pattern matches with given string
+           1); // here the pattern matches with given string
     std::cout << "passed" << std::endl;
 
     // 3rd test
     std::cout << "3rd test ";
     std::string matching3 = "baaabab";
-    std::string pattern3 = "ba*ab";
+    std::string pattern3  = "ba*ab";
     assert(backtracking::wildcard_matching::wildcard_matching(matching3,
                                                               pattern3, 0, 0) ==
-           1);  // here the pattern matches with given string
+           1); // here the pattern matches with given string
     std::cout << "passed" << std::endl;
 
     // 4th test
     std::cout << "4th test ";
     std::string matching4 = "baaabab";
-    std::string pattern4 = "a*ab";
+    std::string pattern4  = "a*ab";
     assert(backtracking::wildcard_matching::wildcard_matching(matching4,
                                                               pattern4, 0, 0) ==
-           1);  // here the pattern matches with given string
+           1); // here the pattern matches with given string
     std::cout << "passed" << std::endl;
 
     // 5th test
     std::cout << "5th test ";
     std::string matching5 = "baaabab";
-    std::string pattern5 = "aa?ab";
+    std::string pattern5  = "aa?ab";
     assert(backtracking::wildcard_matching::wildcard_matching(matching5,
                                                               pattern5, 0, 0) ==
-           1);  // here the pattern matches with given string
+           1); // here the pattern matches with given string
     std::cout << "passed" << std::endl;
 }
 
@@ -150,7 +144,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

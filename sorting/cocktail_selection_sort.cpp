@@ -9,20 +9,21 @@
 
 // Iterative Version
 
-void CocktailSelectionSort(std::vector<int> *vec, int low, int high) {
+void
+CocktailSelectionSort(std::vector<int>* vec, int low, int high) {
     while (low <= high) {
-        int minimum = (*vec)[low];
+        int minimum      = (*vec)[low];
         int minimumindex = low;
-        int maximum = (*vec)[high];
+        int maximum      = (*vec)[high];
         int maximumindex = high;
 
         for (int i = low; i <= high; i++) {
             if ((*vec)[i] >= maximum) {
-                maximum = (*vec)[i];
+                maximum      = (*vec)[i];
                 maximumindex = i;
             }
             if ((*vec)[i] <= minimum) {
-                minimum = (*vec)[i];
+                minimum      = (*vec)[i];
                 minimumindex = i;
             }
         }
@@ -40,22 +41,22 @@ void CocktailSelectionSort(std::vector<int> *vec, int low, int high) {
 
 // Recursive Version
 
-void CocktailSelectionSort_v2(std::vector<int> *vec, int low, int high) {
-    if (low >= high)
-        return;
+void
+CocktailSelectionSort_v2(std::vector<int>* vec, int low, int high) {
+    if (low >= high) { return; }
 
-    int minimum = (*vec)[low];
+    int minimum      = (*vec)[low];
     int minimumindex = low;
-    int maximum = (*vec)[high];
+    int maximum      = (*vec)[high];
     int maximumindex = high;
 
     for (int i = low; i <= high; i++) {
         if ((*vec)[i] >= maximum) {
-            maximum = (*vec)[i];
+            maximum      = (*vec)[i];
             maximumindex = i;
         }
         if ((*vec)[i] <= minimum) {
-            minimum = (*vec)[i];
+            minimum      = (*vec)[i];
             minimumindex = i;
         }
     }
@@ -71,15 +72,14 @@ void CocktailSelectionSort_v2(std::vector<int> *vec, int low, int high) {
 
 // main function, select any one of iterative or recursive version
 
-int main() {
+int
+main() {
     int n;
     std::cout << "Enter number of elements\n";
     std::cin >> n;
     std::vector<int> v(n);
     std::cout << "Enter all the elements\n";
-    for (int i = 0; i < n; ++i) {
-        std::cin >> v[i];
-    }
+    for (int i = 0; i < n; ++i) { std::cin >> v[i]; }
 
     int method;
     std::cout << "Enter method: \n\t0: iterative\n\t1: recursive:\t";
@@ -94,9 +94,7 @@ int main() {
         return -1;
     }
     std::cout << "Sorted elements are\n";
-    for (int i = 0; i < n; ++i) {
-        std::cout << v[i] << " ";
-    }
+    for (int i = 0; i < n; ++i) { std::cout << v[i] << " "; }
 
     return 0;
 }

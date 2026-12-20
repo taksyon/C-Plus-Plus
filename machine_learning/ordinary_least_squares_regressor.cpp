@@ -10,8 +10,8 @@
  * \author [Krishna Vedala](https://github.com/kvedala)
  */
 #include <cassert>
-#include <cmath>    // for std::abs
-#include <iomanip>  // for print formatting
+#include <cmath>   // for std::abs
+#include <iomanip> // for print formatting
 #include <iostream>
 #include <vector>
 
@@ -19,9 +19,9 @@
  * operator to print a matrix
  */
 template <typename T>
-std::ostream &operator<<(std::ostream &out,
-                         std::vector<std::vector<T>> const &v) {
-    const int width = 10;
+std::ostream&
+operator<<(std::ostream& out, std::vector<std::vector<T>> const& v) {
+    const int  width     = 10;
     const char separator = ' ';
 
     for (size_t row = 0; row < v.size(); row++) {
@@ -39,8 +39,9 @@ std::ostream &operator<<(std::ostream &out,
  * operator to print a vector
  */
 template <typename T>
-std::ostream &operator<<(std::ostream &out, std::vector<T> const &v) {
-    const int width = 15;
+std::ostream&
+operator<<(std::ostream& out, std::vector<T> const& v) {
+    const int  width     = 15;
     const char separator = ' ';
 
     for (size_t row = 0; row < v.size(); row++) {
@@ -56,13 +57,13 @@ std::ostream &operator<<(std::ostream &out, std::vector<T> const &v) {
  * \returns 1 if true, 0 if false
  */
 template <typename T>
-inline bool is_square(std::vector<std::vector<T>> const &A) {
+inline
+bool
+is_square(std::vector<std::vector<T>> const& A) {
     // Assuming A is square matrix
     size_t N = A.size();
     for (size_t i = 0; i < N; i++) {
-        if (A[i].size() != N) {
-            return false;
-        }
+        if (A[i].size() != N) { return false; }
     }
     return true;
 }
@@ -75,8 +76,9 @@ inline bool is_square(std::vector<std::vector<T>> const &A) {
  * \returns resultant matrix
  **/
 template <typename T>
-std::vector<std::vector<T>> operator*(std::vector<std::vector<T>> const &A,
-                                      std::vector<std::vector<T>> const &B) {
+std::vector<std::vector<T>>
+operator*(std::vector<std::vector<T>> const& A,
+          std::vector<std::vector<T>> const& B) {
     // Number of rows in A
     size_t N_A = A.size();
     // Number of columns in B
@@ -109,8 +111,8 @@ std::vector<std::vector<T>> operator*(std::vector<std::vector<T>> const &A,
  * \returns resultant vector
  */
 template <typename T>
-std::vector<T> operator*(std::vector<std::vector<T>> const &A,
-                         std::vector<T> const &B) {
+std::vector<T>
+operator*(std::vector<std::vector<T>> const& A, std::vector<T> const& B) {
     // Number of rows in A
     size_t N_A = A.size();
 
@@ -124,7 +126,9 @@ std::vector<T> operator*(std::vector<std::vector<T>> const &A,
 
     for (size_t row = 0; row < N_A; row++) {
         result[row] = static_cast<T>(0);
-        for (size_t j = 0; j < B.size(); j++) result[row] += A[row][j] * B[j];
+        for (size_t j = 0; j < B.size(); j++) {
+            result[row] += A[row][j] * B[j];
+        }
     }
 
     return result;
@@ -135,7 +139,8 @@ std::vector<T> operator*(std::vector<std::vector<T>> const &A,
  * \returns resultant vector
  */
 template <typename T>
-std::vector<float> operator*(float const scalar, std::vector<T> const &A) {
+std::vector<float>
+operator*(float const scalar, std::vector<T> const& A) {
     // Number of rows in A
     size_t N_A = A.size();
 
@@ -153,7 +158,8 @@ std::vector<float> operator*(float const scalar, std::vector<T> const &A) {
  * \returns resultant vector
  */
 template <typename T>
-std::vector<float> operator*(std::vector<T> const &A, float const scalar) {
+std::vector<float>
+operator*(std::vector<T> const& A, float const scalar) {
     // Number of rows in A
     size_t N_A = A.size();
 
@@ -171,7 +177,8 @@ std::vector<float> operator*(std::vector<T> const &A, float const scalar) {
  * \returns resultant vector
  */
 template <typename T>
-std::vector<float> operator/(std::vector<T> const &A, float const scalar) {
+std::vector<float>
+operator/(std::vector<T> const& A, float const scalar) {
     return (1.f / scalar) * A;
 }
 
@@ -180,7 +187,8 @@ std::vector<float> operator/(std::vector<T> const &A, float const scalar) {
  * \returns resultant vector
  */
 template <typename T>
-std::vector<T> operator-(std::vector<T> const &A, std::vector<T> const &B) {
+std::vector<T>
+operator-(std::vector<T> const& A, std::vector<T> const& B) {
     // Number of rows in A
     size_t N = A.size();
 
@@ -191,7 +199,7 @@ std::vector<T> operator-(std::vector<T> const &A, std::vector<T> const &B) {
         return A;
     }
 
-    for (size_t row = 0; row < N; row++) result[row] = A[row] - B[row];
+    for (size_t row = 0; row < N; row++) { result[row] = A[row] - B[row]; }
 
     return result;
 }
@@ -201,7 +209,8 @@ std::vector<T> operator-(std::vector<T> const &A, std::vector<T> const &B) {
  * \returns resultant vector
  */
 template <typename T>
-std::vector<T> operator+(std::vector<T> const &A, std::vector<T> const &B) {
+std::vector<T>
+operator+(std::vector<T> const& A, std::vector<T> const& B) {
     // Number of rows in A
     size_t N = A.size();
 
@@ -212,7 +221,7 @@ std::vector<T> operator+(std::vector<T> const &A, std::vector<T> const &B) {
         return A;
     }
 
-    for (size_t row = 0; row < N; row++) result[row] = A[row] + B[row];
+    for (size_t row = 0; row < N; row++) { result[row] = A[row] + B[row]; }
 
     return result;
 }
@@ -223,8 +232,8 @@ std::vector<T> operator+(std::vector<T> const &A, std::vector<T> const &B) {
  * \returns inverse matrix
  **/
 template <typename T>
-std::vector<std::vector<float>> get_inverse(
-    std::vector<std::vector<T>> const &A) {
+std::vector<std::vector<float>>
+get_inverse(std::vector<std::vector<T>> const& A) {
     // Assuming A is square matrix
     size_t N = A.size();
 
@@ -256,14 +265,14 @@ std::vector<std::vector<float>> get_inverse(
     for (size_t row = 0; row < N; row++) {
         for (size_t row2 = row; row2 < N && temp[row][row] == 0; row2++) {
             // this to ensure diagonal elements are not 0
-            temp[row] = temp[row] + temp[row2];
+            temp[row]    = temp[row] + temp[row2];
             inverse[row] = inverse[row] + inverse[row2];
         }
 
         for (size_t col2 = row; col2 < N && temp[row][row] == 0; col2++) {
             // this to further ensure diagonal elements are not 0
             for (size_t row2 = 0; row2 < N; row2++) {
-                temp[row2][row] = temp[row2][row] + temp[row2][col2];
+                temp[row2][row]    = temp[row2][row] + temp[row2][col2];
                 inverse[row2][row] = inverse[row2][row] + inverse[row2][col2];
             }
         }
@@ -276,15 +285,13 @@ std::vector<std::vector<float>> get_inverse(
 
         // set diagonal to 1
         auto divisor = static_cast<float>(temp[row][row]);
-        temp[row] = temp[row] / divisor;
+        temp[row]    = temp[row] / divisor;
         inverse[row] = inverse[row] / divisor;
         // Row transformations
         for (size_t row2 = 0; row2 < N; row2++) {
-            if (row2 == row) {
-                continue;
-            }
-            float factor = temp[row2][row];
-            temp[row2] = temp[row2] - factor * temp[row];
+            if (row2 == row) { continue; }
+            float factor  = temp[row2][row];
+            temp[row2]    = temp[row2] - factor * temp[row];
             inverse[row2] = inverse[row2] - factor * inverse[row];
         }
     }
@@ -297,13 +304,13 @@ std::vector<std::vector<float>> get_inverse(
  * \returns resultant matrix
  **/
 template <typename T>
-std::vector<std::vector<T>> get_transpose(
-    std::vector<std::vector<T>> const &A) {
+std::vector<std::vector<T>>
+get_transpose(std::vector<std::vector<T>> const& A) {
     std::vector<std::vector<T>> result(A[0].size());
 
     for (size_t row = 0; row < A[0].size(); row++) {
         std::vector<T> v(A.size());
-        for (size_t col = 0; col < A.size(); col++) v[col] = A[col][row];
+        for (size_t col = 0; col < A.size(); col++) { v[col] = A[col][row]; }
 
         result[row] = v;
     }
@@ -318,8 +325,9 @@ std::vector<std::vector<T>> get_transpose(
  * \returns fitted regression model polynomial coefficients
  */
 template <typename T>
-std::vector<float> fit_OLS_regressor(std::vector<std::vector<T>> const &X,
-                                     std::vector<T> const &Y) {
+std::vector<float>
+fit_OLS_regressor(std::vector<std::vector<T>> const& X,
+                  std::vector<T> const&              Y) {
     // NxF
     std::vector<std::vector<T>> X2 = X;
     for (size_t i = 0; i < X2.size(); i++) {
@@ -327,9 +335,9 @@ std::vector<float> fit_OLS_regressor(std::vector<std::vector<T>> const &X,
         X2[i].push_back(1);
     }
     // (F+1)xN
-    std::vector<std::vector<T>> Xt = get_transpose(X2);
+    std::vector<std::vector<T>> Xt      = get_transpose(X2);
     // (F+1)x(F+1)
-    std::vector<std::vector<T>> tmp = get_inverse(Xt * X2);
+    std::vector<std::vector<T>> tmp     = get_inverse(Xt * X2);
     // (F+1)xN
     std::vector<std::vector<float>> out = tmp * Xt;
     // cout << endl
@@ -349,8 +357,9 @@ std::vector<float> fit_OLS_regressor(std::vector<std::vector<T>> const &X,
  * \return vector with regression values for each sample
  **/
 template <typename T>
-std::vector<float> predict_OLS_regressor(std::vector<std::vector<T>> const &X,
-                                         std::vector<float> const &beta /**< */
+std::vector<float>
+predict_OLS_regressor(std::vector<std::vector<T>> const& X,
+                      std::vector<float> const&          beta /**< */
 ) {
     std::vector<float> result(X.size());
 
@@ -366,19 +375,29 @@ std::vector<float> predict_OLS_regressor(std::vector<std::vector<T>> const &X,
 }
 
 /** Self test checks */
-void ols_test() {
+void
+ols_test() {
     /* test function = x^2 -5 */
     std::cout << "Test 1 (quadratic function)....";
     // create training data set with features = x, x^2, x^3
-    std::vector<std::vector<float>> data1(
-        {{-5, 25, -125}, {-1, 1, -1}, {0, 0, 0}, {1, 1, 1}, {6, 36, 216}});
+    std::vector<std::vector<float>> data1({
+        {-5, 25, -125},
+        {-1,  1,   -1},
+        { 0,  0,    0},
+        { 1,  1,    1},
+        { 6, 36,  216}
+    });
     // create corresponding outputs
     std::vector<float> Y1({20, -4, -5, -4, 31});
     // perform regression modelling
     std::vector<float> beta1 = fit_OLS_regressor(data1, Y1);
     // create test data set with same features = x, x^2, x^3
-    std::vector<std::vector<float>> test_data1(
-        {{-2, 4, -8}, {2, 4, 8}, {-10, 100, -1000}, {10, 100, 1000}});
+    std::vector<std::vector<float>> test_data1({
+        { -2,   4,    -8},
+        {  2,   4,     8},
+        {-10, 100, -1000},
+        { 10, 100,  1000}
+    });
     // expected regression outputs
     std::vector<float> expected1({-1, -1, 95, 95});
     // predicted regression outputs
@@ -392,15 +411,24 @@ void ols_test() {
     /* test function = x^3 + x^2 - 100 */
     std::cout << "Test 2 (cubic function)....";
     // create training data set with features = x, x^2, x^3
-    std::vector<std::vector<float>> data2(
-        {{-5, 25, -125}, {-1, 1, -1}, {0, 0, 0}, {1, 1, 1}, {6, 36, 216}});
+    std::vector<std::vector<float>> data2({
+        {-5, 25, -125},
+        {-1,  1,   -1},
+        { 0,  0,    0},
+        { 1,  1,    1},
+        { 6, 36,  216}
+    });
     // create corresponding outputs
     std::vector<float> Y2({-200, -100, -100, 98, 152});
     // perform regression modelling
     std::vector<float> beta2 = fit_OLS_regressor(data2, Y2);
     // create test data set with same features = x, x^2, x^3
-    std::vector<std::vector<float>> test_data2(
-        {{-2, 4, -8}, {2, 4, 8}, {-10, 100, -1000}, {10, 100, 1000}});
+    std::vector<std::vector<float>> test_data2({
+        { -2,   4,    -8},
+        {  2,   4,     8},
+        {-10, 100, -1000},
+        { 10, 100,  1000}
+    });
     // expected regression outputs
     std::vector<float> expected2({-104, -88, -1000, 1000});
     // predicted regression outputs
@@ -411,14 +439,15 @@ void ols_test() {
     }
     std::cout << "passed\n";
 
-    std::cout << std::endl;  // ensure test results are displayed on screen
-                             // (flush stdout)
+    std::cout << std::endl; // ensure test results are displayed on screen
+                            // (flush stdout)
 }
 
 /**
  * main function
  */
-int main() {
+int
+main() {
     ols_test();
 
     size_t N = 0, F = 0;
@@ -431,7 +460,7 @@ int main() {
     std::cin >> N;
 
     std::vector<std::vector<float>> data(N);
-    std::vector<float> Y(N);
+    std::vector<float>              Y(N);
 
     std::cout
         << "Enter training data. Per sample, provide features and one output."
@@ -462,12 +491,14 @@ int main() {
     for (size_t rows = 0; rows < T; rows++) {
         std::cout << "Sample# " << rows + 1 << ": ";
         std::vector<float> v(F);
-        for (size_t cols = 0; cols < F; cols++) std::cin >> v[cols];
+        for (size_t cols = 0; cols < F; cols++) { std::cin >> v[cols]; }
         data2[rows] = v;
     }
 
     std::vector<float> out = predict_OLS_regressor(data2, beta);
-    for (size_t rows = 0; rows < T; rows++) std::cout << out[rows] << std::endl;
+    for (size_t rows = 0; rows < T; rows++) {
+        std::cout << out[rows] << std::endl;
+    }
 
     return 0;
 }

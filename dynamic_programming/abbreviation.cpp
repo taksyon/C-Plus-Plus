@@ -23,11 +23,11 @@
  * @author [Ashish Daulatabad](https://github.com/AshishYUO)
  */
 
-#include <cassert>   /// for `assert`
-#include <cstdint>   /// for `std::uint32_t`
-#include <iostream>  /// for IO operations
-#include <string>    /// for `std::string` library
-#include <vector>    /// for `std::vector` STL library
+#include <cassert>  /// for `assert`
+#include <cstdint>  /// for `std::uint32_t`
+#include <iostream> /// for IO operations
+#include <string>   /// for `std::string` library
+#include <vector>   /// for `std::vector` STL library
 /**
  * @namespace dynamic_programming
  * @brief Dynamic Programming Algorithms
@@ -56,10 +56,13 @@ namespace abbreviation {
  * @returns `false` if string `str` cannot be converted to `result`
  * @returns `true` if string `str` can be converted to `result`
  */
-bool abbreviation_recursion(std::vector<std::vector<bool>> *memo,
-                            std::vector<std::vector<bool>> *visited,
-                            const std::string &str, const std::string &result,
-                            uint32_t str_idx = 0, uint32_t result_idx = 0) {
+bool
+abbreviation_recursion(std::vector<std::vector<bool>>* memo,
+                       std::vector<std::vector<bool>>* visited,
+                       const std::string&              str,
+                       const std::string&              result,
+                       uint32_t                        str_idx    = 0,
+                       uint32_t                        result_idx = 0) {
     bool ans = memo->at(str_idx).at(result_idx);
     if (str_idx == str.size() && result_idx == result.size()) {
         return true;
@@ -99,7 +102,7 @@ bool abbreviation_recursion(std::vector<std::vector<bool>> *memo,
             }
         }
     }
-    (*memo)[str_idx][result_idx] = ans;
+    (*memo)[str_idx][result_idx]    = ans;
     (*visited)[str_idx][result_idx] = true;
     return (*memo)[str_idx][result_idx];
 }
@@ -116,16 +119,13 @@ bool abbreviation_recursion(std::vector<std::vector<bool>> *memo,
  * @returns `false` if string `str` cannot be converted to `result`
  * @returns `true` if string `str` can be converted to `result`
  */
-bool abbreviation(const std::string &str, const std::string &result) {
+bool
+abbreviation(const std::string& str, const std::string& result) {
     std::vector<std::vector<bool>> memo(
         str.size() + 1, std::vector<bool>(result.size() + 1, false));
 
-    for (uint32_t i = 0; i <= str.size(); ++i) {
-        memo[i][0] = true;
-    }
-    for (uint32_t i = 1; i <= result.size(); ++i) {
-        memo[0][i] = false;
-    }
+    for (uint32_t i = 0; i <= str.size(); ++i) { memo[i][0] = true; }
+    for (uint32_t i = 1; i <= result.size(); ++i) { memo[0][i] = false; }
     for (uint32_t i = 1; i <= str.size(); ++i) {
         for (uint32_t j = 1; j <= result.size(); ++j) {
             if (str[i - 1] == result[j - 1]) {
@@ -143,15 +143,17 @@ bool abbreviation(const std::string &str, const std::string &result) {
     }
     return memo.back().back();
 }
-}  // namespace abbreviation
-}  // namespace dynamic_programming
+} // namespace abbreviation
+} // namespace dynamic_programming
 
 /**
  * @brief Self test-implementations
  * @returns void
  */
-static void test() {
-    std::string s = "daBcd", t = "ABC";
+static
+void
+test() {
+    std::string                    s = "daBcd", t = "ABC";
     std::vector<std::vector<bool>> memo(s.size() + 1,
                                         std::vector<bool>(t.size() + 1, false)),
         visited(s.size() + 1, std::vector<bool>(t.size() + 1, false));
@@ -159,8 +161,8 @@ static void test() {
     assert(dynamic_programming::abbreviation::abbreviation_recursion(
                &memo, &visited, s, t) == true);
     assert(dynamic_programming::abbreviation::abbreviation(s, t) == true);
-    s = "XXVVnDEFYgYeMXzWINQYHAQKKOZEYgSRCzLZAmUYGUGILjMDET";
-    t = "XXVVDEFYYMXWINQYHAQKKOZEYSRCLZAUYGUGILMDETQVWU";
+    s    = "XXVVnDEFYgYeMXzWINQYHAQKKOZEYgSRCzLZAmUYGUGILjMDET";
+    t    = "XXVVDEFYYMXWINQYHAQKKOZEYSRCLZAUYGUGILMDETQVWU";
     memo = std::vector<std::vector<bool>>(
         s.size() + 1, std::vector<bool>(t.size() + 1, false));
 
@@ -171,8 +173,8 @@ static void test() {
                &memo, &visited, s, t) == false);
     assert(dynamic_programming::abbreviation::abbreviation(s, t) == false);
 
-    s = "DRFNLZZVHLPZWIupjwdmqafmgkg";
-    t = "DRFNLZZVHLPZWI";
+    s    = "DRFNLZZVHLPZWIupjwdmqafmgkg";
+    t    = "DRFNLZZVHLPZWI";
 
     memo = std::vector<std::vector<bool>>(
         s.size() + 1, std::vector<bool>(t.size() + 1, false));
@@ -189,7 +191,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

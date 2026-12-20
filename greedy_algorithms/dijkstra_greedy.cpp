@@ -1,10 +1,10 @@
 /**
  * @file
- * @brief [Dijkstra](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm) algorithm
- * implementation
+ * @brief [Dijkstra](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm)
+ * algorithm implementation
  * @details
  * _Quote from Wikipedia._
- * 
+ *
  * **Dijkstra's algorithm** is an algorithm for finding the
  * shortest paths between nodes in a weighted graph, which may represent, for
  * example, road networks. It was conceived by computer scientist Edsger W.
@@ -14,10 +14,10 @@
  * @author [Arpan Jain](https://github.com/arpanjain97)
  */
 
-#include <cassert>   /// for assert
-#include <climits>   /// for INT_MAX
-#include <iostream>  /// for IO operations
-#include <vector>    /// for std::vector
+#include <cassert>  /// for assert
+#include <climits>  /// for INT_MAX
+#include <iostream> /// for IO operations
+#include <vector>   /// for std::vector
 
 /**
  * @namespace
@@ -26,15 +26,17 @@
 namespace greedy_algorithms {
 /**
  * @namespace
- * @brief Functions for the [Dijkstra](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm) algorithm implementation
+ * @brief Functions for the
+ * [Dijkstra](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm) algorithm
+ * implementation
  */
 namespace dijkstra {
 /**
  * @brief Wrapper class for storing a graph
  */
 class Graph {
- public:
-    int vertexNum = 0;
+  public:
+    int                           vertexNum = 0;
     std::vector<std::vector<int>> edges{};
 
     /**
@@ -44,15 +46,11 @@ class Graph {
     explicit Graph(const int V) {
         // Initialize the array edges
         this->edges = std::vector<std::vector<int>>(V, std::vector<int>(V, 0));
-        for (int i = 0; i < V; i++) {
-            edges[i] = std::vector<int>(V, 0);
-        }
+        for (int i = 0; i < V; i++) { edges[i] = std::vector<int>(V, 0); }
 
         // Fills the array with zeros
         for (int i = 0; i < V; i++) {
-            for (int j = 0; j < V; j++) {
-                edges[i][j] = 0;
-            }
+            for (int j = 0; j < V; j++) { edges[i][j] = 0; }
         }
 
         this->vertexNum = V;
@@ -65,7 +63,8 @@ class Graph {
      * @param weight the weight of the edge that should be added
      * @returns void
      */
-    void add_edge(int src, int dst, int weight) {
+    void
+    add_edge(int src, int dst, int weight) {
         this->edges[src][dst] = weight;
     }
 };
@@ -79,7 +78,8 @@ class Graph {
  * @param V the number of vertices in the graph
  * @returns index of the vertex with the minimum distance
  */
-int minimum_distance(std::vector<int> mdist, std::vector<bool> vset, int V) {
+int
+minimum_distance(std::vector<int> mdist, std::vector<bool> vset, int V) {
     int minVal = INT_MAX, minInd = 0;
     for (int i = 0; i < V; i++) {
         if (!vset[i] && (mdist[i] < minVal)) {
@@ -101,13 +101,13 @@ int minimum_distance(std::vector<int> mdist, std::vector<bool> vset, int V) {
  * @param V The number of vertices in the graph.
  * @return void
  */
-void print(std::vector<int> dist, int V) {
+void
+print(std::vector<int> dist, int V) {
     std::cout << "\nVertex  Distance\n";
     for (int i = 0; i < V; i++) {
         if (dist[i] < INT_MAX) {
             std::cout << i << "\t" << dist[i] << "\n";
-        }
-        else {
+        } else {
             std::cout << i << "\tINF" << "\n";
         }
     }
@@ -121,22 +121,24 @@ void print(std::vector<int> dist, int V) {
  * @param src the source of the given vertex
  * @returns void
  */
-void dijkstra(Graph graph, int src) {
-    int V = graph.vertexNum;
-    std::vector<int> mdist{};  // Stores updated distances to the vertex
-    std::vector<bool> vset{};  // `vset[i]` is true if the vertex `i` is included in the shortest path tree
+void
+dijkstra(Graph graph, int src) {
+    int               V = graph.vertexNum;
+    std::vector<int>  mdist{}; // Stores updated distances to the vertex
+    std::vector<bool> vset{}; // `vset[i]` is true if the vertex `i` is included
+                              // in the shortest path tree
 
     // Initialize `mdist and `vset`. Set the distance of the source as zero
     for (int i = 0; i < V; i++) {
         mdist[i] = INT_MAX;
-        vset[i] = false;
+        vset[i]  = false;
     }
 
     mdist[src] = 0;
 
     // iterate to find the shortest path
     for (int count = 0; count < V - 1; count++) {
-        int u = minimum_distance(mdist, vset, V);
+        int u   = minimum_distance(mdist, vset, V);
 
         vset[u] = true;
 
@@ -150,14 +152,16 @@ void dijkstra(Graph graph, int src) {
 
     print(mdist, V);
 }
-}  // namespace dijkstra
-}  // namespace greedy_algorithms
+} // namespace dijkstra
+} // namespace greedy_algorithms
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void tests() {
+static
+void
+tests() {
     greedy_algorithms::dijkstra::Graph graph(8);
 
     // 1st test.
@@ -196,7 +200,8 @@ static void tests() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    tests();  // run self-test implementations
+int
+main() {
+    tests(); // run self-test implementations
     return 0;
 }

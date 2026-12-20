@@ -9,9 +9,9 @@
  * @see fibonacci_large.cpp, fibonacci_fast.cpp, string_fibonacci.cpp
  */
 
-#include <cassert>   /// For assert
-#include <cstdint>   /// For uint64_t
-#include <iostream>  /// for IO operations
+#include <cassert>  /// For assert
+#include <cstdint>  /// For uint64_t
+#include <iostream> /// for IO operations
 
 /**
  * @namespace fibonacci
@@ -23,23 +23,24 @@ namespace math::fibonacci {
  * @param n the index of the Fibonacci number
  * @returns n-th element of the Fibonacci's sequence
  */
-uint64_t fibonacci(uint64_t n) {
+uint64_t
+fibonacci(uint64_t n) {
     // If the input is 0 or 1 just return the same (Base Case)
     // This will set the first 2 values of the sequence
-    if (n <= 1) {
-        return n;
-    }
+    if (n <= 1) { return n; }
 
     // Add the preceding 2 values of the sequence to get next
     return fibonacci(n - 1) + fibonacci(n - 2);
 }
-}  // namespace math::fibonacci
+} // namespace math::fibonacci
 
 /**
  * @brief Self-test implementation
  * @returns `void`
  */
-static void test() {
+static
+void
+test() {
     assert(math::fibonacci::fibonacci(0) == 0);
     assert(math::fibonacci::fibonacci(1) == 1);
     assert(math::fibonacci::fibonacci(2) == 1);
@@ -54,7 +55,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

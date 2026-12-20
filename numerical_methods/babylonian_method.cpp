@@ -11,7 +11,7 @@
 
 #include <cassert>  /// for assert
 #include <cmath>
-#include <iostream>  /// for IO operations
+#include <iostream> /// for IO operations
 
 /**
  * @namespace numerical_methods
@@ -27,30 +27,29 @@ namespace numerical_methods {
  * @returns x1 the square root of radicand
  */
 
-double babylonian_method(double radicand) {
-    int i = 1;  /// To find initial root or rough approximation
+double
+babylonian_method(double radicand) {
+    int i = 1; /// To find initial root or rough approximation
 
-    while (i * i <= radicand) {
-        i++;
-    }
+    while (i * i <= radicand) { i++; }
 
-    i--;  /// Real Initial value will be i-1 as loop stops on +1 value
+    i--;           /// Real Initial value will be i-1 as loop stops on +1 value
 
-    double x0 = i;  /// Storing previous value for comparison
+    double x0 = i; /// Storing previous value for comparison
     double x1 =
-        (radicand / x0 + x0) / 2;  /// Storing calculated value for comparison
-    double temp = NAN;             /// Temp variable to x0 and x1
+        (radicand / x0 + x0) / 2; /// Storing calculated value for comparison
+    double temp = NAN;            /// Temp variable to x0 and x1
 
     while (std::max(x0, x1) - std::min(x0, x1) < 0.0001) {
-        temp = (radicand / x1 + x1) / 2;  /// Newly calculated root
-        x0 = x1;
-        x1 = temp;
+        temp = (radicand / x1 + x1) / 2; /// Newly calculated root
+        x0   = x1;
+        x1   = temp;
     }
 
-    return x1;  /// Returning final root
+    return x1; /// Returning final root
 }
 
-}  // namespace numerical_methods
+} // namespace numerical_methods
 
 /**
  * @brief Self-test implementations
@@ -59,14 +58,16 @@ double babylonian_method(double radicand) {
  * in predicted and true value is less than 0.0001.
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     /* descriptions of the following test */
 
-    auto testcase1 = 125348;  /// Testcase 1
-    auto testcase2 = 752080;  /// Testcase 2
+    auto testcase1    = 125348;        /// Testcase 1
+    auto testcase2    = 752080;        /// Testcase 2
 
-    auto real_output1 = 354.045194855;  /// Real Output 1
-    auto real_output2 = 867.225460881;  /// Real Output 2
+    auto real_output1 = 354.045194855; /// Real Output 1
+    auto real_output2 = 867.225460881; /// Real Output 2
 
     auto test_result1 = numerical_methods::babylonian_method(testcase1);
     /// Test result for testcase 1
@@ -91,8 +92,9 @@ static void test() {
  * @returns 0 on exit
  */
 
-int main() {
-    test();  //  run self-test implementations
-             //  with 2 defined test cases
+int
+main() {
+    test(); //  run self-test implementations
+            //  with 2 defined test cases
     return 0;
 }

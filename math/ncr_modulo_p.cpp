@@ -9,9 +9,9 @@
  * @author [Kaustubh Damania](https://github.com/KaustubhDamania)
  */
 
-#include <cassert>   /// for assert
-#include <iostream>  /// for std::cout
-#include <vector>    /// for std::vector
+#include <cassert>  /// for assert
+#include <iostream> /// for std::cout
+#include <vector>   /// for std::vector
 
 /**
  * @namespace math
@@ -41,19 +41,19 @@ namespace utils {
  * @param[out] y the Bézout coefficient of b
  * @return the gcd of a and b
  */
-int64_t gcdExtended(const int64_t& a, const int64_t& b, int64_t& x,
-                    int64_t& y) {
+int64_t
+gcdExtended(const int64_t& a, const int64_t& b, int64_t& x, int64_t& y) {
     if (a == 0) {
         x = 0;
         y = 1;
         return b;
     }
 
-    int64_t x1 = 0, y1 = 0;
+    int64_t       x1 = 0, y1 = 0;
     const int64_t gcd = gcdExtended(b % a, a, x1, y1);
 
-    x = y1 - (b / a) * x1;
-    y = x1;
+    x                 = y1 - (b / a) * x1;
+    y                 = x1;
     return gcd;
 }
 
@@ -63,24 +63,25 @@ int64_t gcdExtended(const int64_t& a, const int64_t& b, int64_t& x,
  * @param[in] m the modulus
  * @return the inverce of a modulo m, if it exists, -1 otherwise
  */
-int64_t modInverse(const int64_t& a, const int64_t& m) {
-    int64_t x = 0, y = 0;
+int64_t
+modInverse(const int64_t& a, const int64_t& m) {
+    int64_t       x = 0, y = 0;
     const int64_t g = gcdExtended(a, m, x, y);
-    if (g != 1) {  // modular inverse doesn't exist
+    if (g != 1) { // modular inverse doesn't exist
         return -1;
     } else {
         return ((x + m) % m);
     }
 }
-}  // namespace utils
+} // namespace utils
 /**
  * @brief Class which contains all methods required for calculating nCr mod p
  */
 class NCRModuloP {
- private:
-    const int64_t p = 0;  /// the p from (nCr % p)
+  private:
+    const int64_t p = 0; /// the p from (nCr % p)
     const std::vector<int64_t>
-        fac;  /// stores precomputed factorial(i) % p value
+        fac;             /// stores precomputed factorial(i) % p value
 
     /**
      * @brief computes the array of values of factorials reduced modulo mod
@@ -89,17 +90,18 @@ class NCRModuloP {
      * @return vector storing factorials of the numbers 0, ..., max_arg_val
      * reduced modulo mod
      */
-    static std::vector<int64_t> computeFactorialsMod(const int64_t& max_arg_val,
-                                                     const int64_t& mod) {
+    static
+    std::vector<int64_t>
+    computeFactorialsMod(const int64_t& max_arg_val, const int64_t& mod) {
         auto res = std::vector<int64_t>(max_arg_val + 1);
-        res[0] = 1;
+        res[0]   = 1;
         for (int64_t i = 1; i <= max_arg_val; i++) {
             res[i] = (res[i - 1] * i) % mod;
         }
         return res;
     }
 
- public:
+  public:
     /**
      * @brief constructs an NCRModuloP object allowing to compute (nCr)%p for
      * inputs from 0 to size
@@ -113,33 +115,30 @@ class NCRModuloP {
      * @param[in] r the number of objects to choose from
      * @return the value nCr % p
      */
-    int64_t ncr(const int64_t& n, const int64_t& r) const {
+    int64_t
+    ncr(const int64_t& n, const int64_t& r) const {
         // Base cases
-        if (r > n) {
-            return 0;
-        }
-        if (r == 1) {
-            return n % p;
-        }
-        if (r == 0 || r == n) {
-            return 1;
-        }
+        if (r > n) { return 0; }
+        if (r == 1) { return n % p; }
+        if (r == 0 || r == n) { return 1; }
         // fac is a global array with fac[r] = (r! % p)
-        const auto denominator = (fac[r] * fac[n - r]) % p;
+        const auto denominator     = (fac[r] * fac[n - r]) % p;
         const auto denominator_inv = utils::modInverse(denominator, p);
-        if (denominator_inv < 0) {  // modular inverse doesn't exist
+        if (denominator_inv < 0) { // modular inverse doesn't exist
             return -1;
         }
         return (fac[n] * denominator_inv) % p;
     }
 };
-}  // namespace ncr_modulo_p
-}  // namespace math
+} // namespace ncr_modulo_p
+} // namespace math
 
 /**
  * @brief tests math::ncr_modulo_p::NCRModuloP
  */
-static void tests() {
+static
+void
+tests() {
     struct TestCase {
         const int64_t size;
         const int64_t p;
@@ -147,8 +146,11 @@ static void tests() {
         const int64_t r;
         const int64_t expected;
 
-        TestCase(const int64_t size, const int64_t p, const int64_t n,
-                 const int64_t r, const int64_t expected)
+        TestCase(const int64_t size,
+                 const int64_t p,
+                 const int64_t n,
+                 const int64_t r,
+                 const int64_t expected)
             : size(size), p(p), n(n), r(r), expected(expected) {}
     };
     const std::vector<TestCase> test_cases = {
@@ -172,13 +174,14 @@ static void tests() {
 /**
  * @brief example showing the usage of the math::ncr_modulo_p::NCRModuloP class
  */
-void example() {
+void
+example() {
     const int64_t size = 1e6 + 1;
-    const int64_t p = 1e9 + 7;
+    const int64_t p    = 1e9 + 7;
 
     // the ncrObj contains the precomputed values of factorials modulo p for
     // values from 0 to size
-    const auto ncrObj = math::ncr_modulo_p::NCRModuloP(size, p);
+    const auto ncrObj  = math::ncr_modulo_p::NCRModuloP(size, p);
 
     // having the ncrObj we can efficiently query the values of (n C r)%p
     // note that time of the computation does not depend on size
@@ -188,7 +191,8 @@ void example() {
     }
 }
 
-int main() {
+int
+main() {
     tests();
     example();
     return 0;

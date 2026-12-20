@@ -9,55 +9,62 @@
 #include <iostream>
 
 struct node {
-    int val;
-    node *left;
-    node *right;
+    int   val;
+    node* left;
+    node* right;
 };
 
 struct Queue {
-    node *t[100];
-    int front;
-    int rear;
+    node* t[100];
+    int   front;
+    int   rear;
 };
 
 Queue queue;
 
-void enqueue(node *n) { queue.t[queue.rear++] = n; }
+void
+enqueue(node* n) {
+    queue.t[queue.rear++] = n;
+}
 
-node *dequeue() { return (queue.t[queue.front++]); }
+node*
+dequeue() {
+    return (queue.t[queue.front++]);
+}
 
-void Insert(node *n, int x) {
+void
+Insert(node* n, int x) {
     if (x < n->val) {
         if (n->left == NULL) {
-            node *temp = new node;
-            temp->val = x;
-            temp->left = NULL;
+            node* temp  = new node;
+            temp->val   = x;
+            temp->left  = NULL;
             temp->right = NULL;
-            n->left = temp;
+            n->left     = temp;
         } else {
             Insert(n->left, x);
         }
     } else {
         if (n->right == NULL) {
-            node *temp = new node;
-            temp->val = x;
-            temp->left = NULL;
+            node* temp  = new node;
+            temp->val   = x;
+            temp->left  = NULL;
             temp->right = NULL;
-            n->right = temp;
+            n->right    = temp;
         } else {
             Insert(n->right, x);
         }
     }
 }
 
-int findMaxInLeftST(node *n) {
-    while (n->right != NULL) {
-        n = n->right;
-    }
+int
+findMaxInLeftST(node* n) {
+    while (n->right != NULL) { n = n->right; }
     return n->val;
 }
 
-void Remove(node *p, node *n, int x) {
+void
+Remove(node* p, node* n, int x) {
     if (n->val == x) {
         if (n->right == NULL && n->left == NULL) {
             if (x < p->val) {
@@ -78,7 +85,7 @@ void Remove(node *p, node *n, int x) {
                 p->left = n->right;
             }
         } else {
-            int y = findMaxInLeftST(n->left);
+            int y  = findMaxInLeftST(n->left);
             n->val = y;
             Remove(n, n->right, y);
         }
@@ -89,7 +96,8 @@ void Remove(node *p, node *n, int x) {
     }
 }
 
-void BFT(node *n) {
+void
+BFT(node* n) {
     if (n != NULL) {
         std::cout << n->val << "  ";
         enqueue(n->left);
@@ -98,7 +106,8 @@ void BFT(node *n) {
     }
 }
 
-void Pre(node *n) {
+void
+Pre(node* n) {
     if (n != NULL) {
         std::cout << n->val << "  ";
         Pre(n->left);
@@ -106,7 +115,8 @@ void Pre(node *n) {
     }
 }
 
-void In(node *n) {
+void
+In(node* n) {
     if (n != NULL) {
         In(n->left);
         std::cout << n->val << "  ";
@@ -114,7 +124,8 @@ void In(node *n) {
     }
 }
 
-void Post(node *n) {
+void
+Post(node* n) {
     if (n != NULL) {
         Post(n->left);
         Post(n->right);
@@ -122,16 +133,17 @@ void Post(node *n) {
     }
 }
 
-int main() {
+int
+main() {
     queue.front = 0;
-    queue.rear = 0;
-    int value;
-    int ch;
-    node *root = new node;
+    queue.rear  = 0;
+    int   value;
+    int   ch;
+    node* root = new node;
     std::cout << "\nEnter the value of root node :";
     std::cin >> value;
-    root->val = value;
-    root->left = NULL;
+    root->val   = value;
+    root->left  = NULL;
     root->right = NULL;
     do {
         std::cout << "\n1. Insert"
@@ -155,18 +167,10 @@ int main() {
             std::cin >> x;
             Remove(root, root, x);
             break;
-        case 3:
-            BFT(root);
-            break;
-        case 4:
-            Pre(root);
-            break;
-        case 5:
-            In(root);
-            break;
-        case 6:
-            Post(root);
-            break;
+        case 3: BFT(root); break;
+        case 4: Pre(root); break;
+        case 5: In(root); break;
+        case 6: Post(root); break;
         }
     } while (ch != 0);
 

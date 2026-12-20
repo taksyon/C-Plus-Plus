@@ -22,25 +22,24 @@ namespace {
  * @param arr array to write
  */
 template <typename T>
-std::ostream &operator<<(std::ostream &out, const std::vector<T> &arr) {
+std::ostream&
+operator<<(std::ostream& out, const std::vector<T>& arr) {
     for (size_t i = 0; i < arr.size(); ++i) {
         out << arr[i];
-        if (i < arr.size() - 1) {
-            out << ", ";
-        }
+        if (i < arr.size() - 1) { out << ", "; }
     }
     return out;
 }
 
-}  // namespace
+} // namespace
 
 /**
  * @namespace sorting
  * @brief Sorting Algorithms
  */
 namespace sorting {
-namespace {  // using un-named namespace here to prevent partition function
-             // being visible to end-users
+namespace { // using un-named namespace here to prevent partition function
+            // being visible to end-users
 /** This function partitions `arr[]` in three parts
  * 1. \f$arr[l\ldots i]\f$ contains all elements smaller than pivot
  * 2. \f$arr[(i+1)\ldots (j-1)]\f$ contains all occurrences of pivot
@@ -53,8 +52,9 @@ namespace {  // using un-named namespace here to prevent partition function
  * @param [out] j updated upper limit of partition
  */
 template <typename T>
-void partition3(std::vector<T> *arr, int32_t low, int32_t high, int32_t *i,
-                int32_t *j) {
+void
+partition3(
+    std::vector<T>* arr, int32_t low, int32_t high, int32_t* i, int32_t* j) {
     // To handle 2 elements
     if (high - low <= 1) {
         if ((*arr)[high] < (*arr)[low]) {
@@ -65,8 +65,8 @@ void partition3(std::vector<T> *arr, int32_t low, int32_t high, int32_t *i,
         return;
     }
 
-    int32_t mid = low;
-    T pivot = (*arr)[high];
+    int32_t mid   = low;
+    T       pivot = (*arr)[high];
     while (mid <= high) {
         if ((*arr)[mid] < pivot) {
             std::swap((*arr)[low++], (*arr)[mid++]);
@@ -79,9 +79,9 @@ void partition3(std::vector<T> *arr, int32_t low, int32_t high, int32_t *i,
 
     // update i and j
     *i = low - 1;
-    *j = mid;  // or high-1
+    *j = mid; // or high-1
 }
-}  // namespace
+} // namespace
 
 /** 3-way partition based quick sort. This function accepts array pointer and
  * modified the input array.
@@ -91,8 +91,9 @@ void partition3(std::vector<T> *arr, int32_t low, int32_t high, int32_t *i,
  * @param [in] high upper limit of window to partition
  */
 template <typename T>
-void quicksort(std::vector<T> *arr, int32_t low, int32_t high) {
-    if (low >= high) {  // 1 or 0 elements
+void
+quicksort(std::vector<T>* arr, int32_t low, int32_t high) {
+    if (low >= high) { // 1 or 0 elements
         return;
     }
 
@@ -116,8 +117,9 @@ void quicksort(std::vector<T> *arr, int32_t low, int32_t high) {
  * @returns sorted array vector
  */
 template <typename T>
-std::vector<T> quicksort(std::vector<T> arr, int32_t low, int32_t high) {
-    if (low >= high) {  // 1 or 0 elements
+std::vector<T>
+quicksort(std::vector<T> arr, int32_t low, int32_t high) {
+    if (low >= high) { // 1 or 0 elements
         return arr;
     }
 
@@ -132,17 +134,19 @@ std::vector<T> quicksort(std::vector<T> arr, int32_t low, int32_t high) {
 
     return arr;
 }
-}  // namespace sorting
+} // namespace sorting
 
 /** Test function for integer type arrays */
-static void test_int() {
+static
+void
+test_int() {
     std::cout << "\nTesting integer type arrays\n";
 
     for (int num_tests = 1; num_tests < 21; num_tests++) {
-        size_t size = std::rand() % 500;
+        size_t           size = std::rand() % 500;
         std::vector<int> arr(size);
-        for (auto &a : arr) {
-            a = std::rand() % 500 - 250;  // random numbers between -250, 249
+        for (auto& a : arr) {
+            a = std::rand() % 500 - 250; // random numbers between -250, 249
         }
 
         std::cout << "Test " << num_tests << "\t Array size:" << size << "\t ";
@@ -157,15 +161,17 @@ static void test_int() {
 }
 
 /** Test function for double type arrays */
-static void test_double() {
+static
+void
+test_double() {
     std::cout << "\nTesting Double type arrays\n";
     for (int num_tests = 1; num_tests < 21; num_tests++) {
-        size_t size = std::rand() % 500;
+        size_t              size = std::rand() % 500;
         std::vector<double> arr(size);
-        for (auto &a : arr) {
+        for (auto& a : arr) {
             a = double(std::rand() % 500) -
-                250.f;   // random numbers between -250, 249
-            a /= 100.f;  // convert to -2.5 to 2.49
+                250.f;  // random numbers between -250, 249
+            a /= 100.f; // convert to -2.5 to 2.49
         }
 
         std::cout << "Test " << num_tests << "\t Array size:" << size << "\t ";
@@ -181,7 +187,8 @@ static void test_double() {
 }
 
 /** Driver program for above functions */
-int main() {
+int
+main() {
     std::srand(std::time(nullptr));
     test_int();
     test_double();

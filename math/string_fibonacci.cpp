@@ -13,7 +13,7 @@
 #ifdef _MSC_VER
 #include <string>  // use this for MS Visual C
 #else
-#include <cstring>  // otherwise
+#include <cstring> // otherwise
 #endif
 
 /**
@@ -22,21 +22,18 @@
  * \param [in] b second number in string to add
  * \returns sum as a std::string
  */
-std::string add(std::string a, std::string b) {
+std::string
+add(std::string a, std::string b) {
     std::string temp = "";
 
     // carry flag
-    int carry = 0;
+    int carry        = 0;
 
     // fills up with zeros
-    while (a.length() < b.length()) {
-        a = "0" + a;
-    }
+    while (a.length() < b.length()) { a = "0" + a; }
 
     // fills up with zeros
-    while (b.length() < a.length()) {
-        b = "0" + b;
-    }
+    while (b.length() < a.length()) { b = "0" + b; }
 
     // adds the numbers a and b
     for (int i = a.length() - 1; i >= 0; i--) {
@@ -51,14 +48,10 @@ std::string add(std::string a, std::string b) {
     }
 
     // processes the carry flag
-    if (carry == 1) {
-        temp = "1" + temp;
-    }
+    if (carry == 1) { temp = "1" + temp; }
 
     // removes leading zeros.
-    while (temp[0] == '0' && temp.length() > 1) {
-        temp = temp.substr(1);
-    }
+    while (temp[0] == '0' && temp.length() > 1) { temp = temp.substr(1); }
 
     return temp;
 }
@@ -66,12 +59,13 @@ std::string add(std::string a, std::string b) {
 /** Fibonacci iterator
  * \param [in] n n^th Fibonacci number
  */
-void fib_Accurate(uint64_t n) {
-    std::string tmp = "";
+void
+fib_Accurate(uint64_t n) {
+    std::string tmp       = "";
     std::string fibMinus1 = "1";
     std::string fibMinus2 = "0";
     for (uint64_t i = 0; i < n; i++) {
-        tmp = add(fibMinus1, fibMinus2);
+        tmp       = add(fibMinus1, fibMinus2);
         fibMinus2 = fibMinus1;
         fibMinus1 = tmp;
     }
@@ -79,7 +73,8 @@ void fib_Accurate(uint64_t n) {
 }
 
 /** main function */
-int main() {
+int
+main() {
     int n;
     std::cout << "Enter whatever number N you want to find the fibonacci of\n";
     std::cin >> n;

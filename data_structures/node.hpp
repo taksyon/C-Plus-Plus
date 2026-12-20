@@ -5,22 +5,22 @@
 #ifndef DATA_STRUCTURES_NODE_HPP_
 #define DATA_STRUCTURES_NODE_HPP_
 
-#include <iostream>  /// for std::cout
-#include <memory>    /// for std::shared_ptr
-#include <vector>    /// for std::vector
+#include <iostream> /// for std::cout
+#include <memory>   /// for std::shared_ptr
+#include <vector>   /// for std::vector
 
 /** Definition of the node as a linked-list
  * \tparam ValueType type of data nodes of the linked list should contain
  */
-template <class ValueType>
-struct Node {
-    using value_type = ValueType;
-    ValueType data = {};
+template <class ValueType> struct Node {
+    using value_type                      = ValueType;
+    ValueType                        data = {};
     std::shared_ptr<Node<ValueType>> next = {};
 };
 
 template <typename Node, typename Action>
-void traverse(const Node* const inNode, const Action& action) {
+void
+traverse(const Node* const inNode, const Action& action) {
     if (inNode) {
         action(*inNode);
         traverse(inNode->next.get(), action);
@@ -28,14 +28,16 @@ void traverse(const Node* const inNode, const Action& action) {
 }
 
 template <typename Node>
-void display_all(const Node* const inNode) {
+void
+display_all(const Node* const inNode) {
     traverse(inNode,
              [](const Node& curNode) { std::cout << curNode.data << " "; });
 }
 
 template <typename Node>
-std::vector<typename Node::value_type> push_all_to_vector(
-    const Node* const inNode, const std::size_t expected_size = 0) {
+std::vector<typename Node::value_type>
+push_all_to_vector(const Node* const inNode,
+                   const std::size_t expected_size = 0) {
     std::vector<typename Node::value_type> res;
     res.reserve(expected_size);
     traverse(inNode,
@@ -43,4 +45,4 @@ std::vector<typename Node::value_type> push_all_to_vector(
     return res;
 }
 
-#endif  // DATA_STRUCTURES_NODE_HPP_
+#endif // DATA_STRUCTURES_NODE_HPP_

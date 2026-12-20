@@ -24,28 +24,27 @@
  * \brief Data-structure algorithms
  */
 namespace data_structures {
-constexpr int MAX_LEVEL = 2;        ///< Maximum level of skip list
-constexpr float PROBABILITY = 0.5;  ///< Current probability for "coin toss"
+constexpr int   MAX_LEVEL   = 2;   ///< Maximum level of skip list
+constexpr float PROBABILITY = 0.5; ///< Current probability for "coin toss"
 
 /**
  *  Node structure [Key][Node*, Node*...]
  */
 struct Node {
-    int key;      ///< key integer
-    void* value;  ///< pointer of value
+    int   key;   ///< key integer
+    void* value; ///< pointer of value
     std::vector<std::shared_ptr<Node>>
-        forward;  ///< nodes of the given one in all levels
+        forward; ///< nodes of the given one in all levels
 
     /**
      * Creates node with provided key, level and value
      * @param key is number that is used for comparision
      * @param level is the maximum level node's going to added
      */
-    Node(int key, int level, void* value = nullptr) : key(key), value(value) {
+    Node(int key, int level, void* value = nullptr)
+        : key(key), value(value) {
         // Initialization of forward vector
-        for (int i = 0; i < (level + 1); i++) {
-            forward.push_back(nullptr);
-        }
+        for (int i = 0; i < (level + 1); i++) { forward.push_back(nullptr); }
     }
 };
 
@@ -53,16 +52,16 @@ struct Node {
  * SkipList class implementation with basic methods
  */
 class SkipList {
-    int level;                     ///< Maximum level of the skiplist
-    std::shared_ptr<Node> header;  ///< Pointer to the header node
+    int                   level;  ///< Maximum level of the skiplist
+    std::shared_ptr<Node> header; ///< Pointer to the header node
 
- public:
+  public:
     /**
      * Skip List constructor. Initializes header, start
      * Node for searching in the list
      */
     SkipList() {
-        level = 0;
+        level  = 0;
         // Header initialization
         header = std::make_shared<Node>(-1, MAX_LEVEL);
     }
@@ -72,7 +71,8 @@ class SkipList {
      * Every higher level is 2 times less likely.
      * @return random level for skip list
      */
-    int randomLevel() {
+    int
+    randomLevel() {
         int lvl = 0;
         while (static_cast<float>(std::rand()) / RAND_MAX < PROBABILITY &&
                lvl < MAX_LEVEL) {
@@ -87,9 +87,10 @@ class SkipList {
      * @param key is number that is used for comparision
      * @param value pointer to a value, that can be any type
      */
-    void insertElement(int key, void* value) {
+    void
+    insertElement(int key, void* value) {
         std::cout << "Inserting" << key << "...";
-        std::shared_ptr<Node> x = header;
+        std::shared_ptr<Node>                            x = header;
         std::array<std::shared_ptr<Node>, MAX_LEVEL + 1> update;
         update.fill(nullptr);
 
@@ -100,14 +101,16 @@ class SkipList {
             update[i] = x;
         }
 
-        x = x->forward[0];
+        x                 = x->forward[0];
 
         bool doesnt_exist = (x == nullptr || x->key != key);
         if (doesnt_exist) {
             int rlevel = randomLevel();
 
             if (rlevel > level) {
-                for (int i = level + 1; i < rlevel + 1; i++) update[i] = header;
+                for (int i = level + 1; i < rlevel + 1; i++) {
+                    update[i] = header;
+                }
 
                 // Update current level
                 level = rlevel;
@@ -116,7 +119,7 @@ class SkipList {
             std::shared_ptr<Node> n =
                 std::make_shared<Node>(key, rlevel, value);
             for (int i = 0; i <= rlevel; i++) {
-                n->forward[i] = update[i]->forward[i];
+                n->forward[i]         = update[i]->forward[i];
                 update[i]->forward[i] = n;
             }
             std::cout << "Inserted" << std::endl;
@@ -130,7 +133,8 @@ class SkipList {
      * Deletes an element by key and prints if has been removed successfully
      * @param key is number that is used for comparision.
      */
-    void deleteElement(int key) {
+    void
+    deleteElement(int key) {
         std::shared_ptr<Node> x = header;
 
         std::array<std::shared_ptr<Node>, MAX_LEVEL + 1> update;
@@ -143,19 +147,17 @@ class SkipList {
             update[i] = x;
         }
 
-        x = x->forward[0];
+        x                 = x->forward[0];
 
         bool doesnt_exist = (x == nullptr || x->key != key);
 
         if (!doesnt_exist) {
             for (int i = 0; i <= level; i++) {
-                if (update[i]->forward[i] != x) {
-                    break;
-                }
+                if (update[i]->forward[i] != x) { break; }
                 update[i]->forward[i] = x->forward[i];
             }
             /* Remove empty levels*/
-            while (level > 0 && header->forward[level] == nullptr) level--;
+            while (level > 0 && header->forward[level] == nullptr) { level--; }
             std::cout << "Deleted" << std::endl;
         } else {
             std::cout << "Doesn't exist" << std::endl;
@@ -167,12 +169,15 @@ class SkipList {
      * @param key is number that is used for comparision
      * @return pointer to the value of the node
      */
-    void* searchElement(int key) {
+    void*
+    searchElement(int key) {
         std::shared_ptr<Node> x = header;
         std::cout << "Searching for " << key << std::endl;
 
         for (int i = level; i >= 0; i--) {
-            while (x->forward[i] && x->forward[i]->key < key) x = x->forward[i];
+            while (x->forward[i] && x->forward[i]->key < key) {
+                x = x->forward[i];
+            }
         }
 
         x = x->forward[0];
@@ -188,7 +193,8 @@ class SkipList {
     /**
      * Display skip list level
      */
-    void displayList() {
+    void
+    displayList() {
         std::cout << "Displaying list:\n";
         for (int i = 0; i <= level; i++) {
             std::shared_ptr<Node> node = header->forward[i];
@@ -202,14 +208,15 @@ class SkipList {
     }
 };
 
-}  // namespace data_structures
+} // namespace data_structures
 
 /**
  * Main function:
  * Creates and inserts random 2^[number of levels]
  * elements into the skip lists and than displays it
  */
-int main() {
+int
+main() {
     std::srand(std::time(nullptr));
 
     data_structures::SkipList lst;

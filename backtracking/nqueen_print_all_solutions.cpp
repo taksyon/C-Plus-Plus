@@ -7,8 +7,8 @@
  * @author [David Leal](https://github.com/Panquesito7)
  *
  */
-#include <array>     /// for std::array
-#include <iostream>  /// for IO operations
+#include <array>    /// for std::array
+#include <iostream> /// for IO operations
 
 /**
  * @namespace backtracking
@@ -28,11 +28,10 @@ namespace n_queens_all_solutions {
  * @param board matrix where numbers are saved
  */
 template <size_t n>
-void PrintSol(const std::array<std::array<int, n>, n>& board) {
+void
+PrintSol(const std::array<std::array<int, n>, n>& board) {
     for (int i = 0; i < n; i++) {
-        for (int j = 0; j < n; j++) {
-            std::cout << board[i][j] << " ";
-        }
+        for (int j = 0; j < n; j++) { std::cout << board[i][j] << " "; }
         std::cout << std::endl;
     }
     std::cout << std::endl;
@@ -48,25 +47,19 @@ void PrintSol(const std::array<std::array<int, n>, n>& board) {
  * @returns `false` if queen can't be placed on matrix
  */
 template <size_t n>
-bool CanIMove(const std::array<std::array<int, n>, n>& board, int row,
-              int col) {
+bool
+CanIMove(const std::array<std::array<int, n>, n>& board, int row, int col) {
     /// check in the row
     for (int i = 0; i < col; i++) {
-        if (board[row][i] == 1) {
-            return false;
-        }
+        if (board[row][i] == 1) { return false; }
     }
     /// check the first diagonal
     for (int i = row, j = col; i >= 0 && j >= 0; i--, j--) {
-        if (board[i][j] == 1) {
-            return false;
-        }
+        if (board[i][j] == 1) { return false; }
     }
     /// check the second diagonal
     for (int i = row, j = col; i <= n - 1 && j >= 0; i++, j--) {
-        if (board[i][j] == 1) {
-            return false;
-        }
+        if (board[i][j] == 1) { return false; }
     }
     return true;
 }
@@ -78,7 +71,8 @@ bool CanIMove(const std::array<std::array<int, n>, n>& board, int row,
  * @param col current index in columns
  */
 template <size_t n>
-void NQueenSol(std::array<std::array<int, n>, n> board, int col) {
+void
+NQueenSol(std::array<std::array<int, n>, n> board, int col) {
     if (col >= n) {
         PrintSol(board);
         return;
@@ -91,15 +85,16 @@ void NQueenSol(std::array<std::array<int, n>, n> board, int col) {
         }
     }
 }
-}  // namespace n_queens_all_solutions
-}  // namespace backtracking
+} // namespace n_queens_all_solutions
+} // namespace backtracking
 
 /**
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    const int n = 4;
+int
+main() {
+    const int                         n = 4;
     std::array<std::array<int, n>, n> board{0};
 
     backtracking::n_queens_all_solutions::NQueenSol(board, 0);

@@ -8,11 +8,11 @@
  * This algorithm is used to calculate shadows in Quake III Arena.
  */
 
-#include <cassert>   /// for assert
-#include <cmath>     /// for `std::sqrt`
+#include <cassert>  /// for assert
+#include <cmath>    /// for `std::sqrt`
 #include <cstdint>
-#include <iostream>  /// for IO operations
-#include <limits>    /// for numeric_limits
+#include <iostream> /// for IO operations
+#include <limits>   /// for numeric_limits
 /**
  * @brief This is the function that calculates the fast inverse square root.
  * The following code is the fast inverse square root implementation from
@@ -25,23 +25,25 @@
  * @return the inverse square root
  */
 template <typename T = double, char iterations = 2>
-inline T Fast_InvSqrt(T x) {
+inline
+T
+Fast_InvSqrt(T x) {
     using Tint = typename std::conditional<sizeof(T) == 8, std::int64_t,
                                            std::int32_t>::type;
-    T y = x;
-    T x2 = y * 0.5;
+    T y        = x;
+    T x2       = y * 0.5;
 
     Tint i =
-        *reinterpret_cast<Tint *>(&y);  // Store floating-point bits in integer
+        *reinterpret_cast<Tint*>(&y); // Store floating-point bits in integer
 
     i = (sizeof(T) == 8 ? 0x5fe6eb50c7b537a9 : 0x5f3759df) -
-        (i >> 1);  // Initial guess for Newton's method
+        (i >> 1);                     // Initial guess for Newton's method
 
-    y = *reinterpret_cast<T *>(&i);  // Convert new bits into float
+    y = *reinterpret_cast<T*>(&i);    // Convert new bits into float
 
-    y = y * (1.5 - (x2 * y * y));  // 1st iteration Newton's method
+    y = y * (1.5 - (x2 * y * y));     // 1st iteration Newton's method
     if (iterations == 2) {
-        y = y * (1.5 - (x2 * y * y));  // 2nd iteration, the more exact result
+        y = y * (1.5 - (x2 * y * y)); // 2nd iteration, the more exact result
     }
     return y;
 }
@@ -56,7 +58,8 @@ inline T Fast_InvSqrt(T x) {
  * @return the inverse square root
  */
 template <typename T = double>
-T Standard_InvSqrt(T number) {
+T
+Standard_InvSqrt(T number) {
     T squareRoot = sqrt(number);
     return 1.0f / squareRoot;
 }
@@ -65,7 +68,9 @@ T Standard_InvSqrt(T number) {
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     const float epsilon = 1e-3f;
 
     /* Tests with multiple values */
@@ -84,8 +89,9 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     std::cout << "The Fast inverse square root of 36 is: "
               << Fast_InvSqrt<float, 1>(36.0f) << std::endl;
     std::cout << "The Fast inverse square root of 36 is: "

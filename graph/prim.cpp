@@ -5,11 +5,12 @@
 
 using PII = std::pair<int, int>;
 
-int prim(int x, const std::vector<std::vector<PII> > &graph) {
+int
+prim(int x, const std::vector<std::vector<PII>>& graph) {
     // priority queue to maintain edges with respect to weights
-    std::priority_queue<PII, std::vector<PII>, std::greater<PII> > Q;
+    std::priority_queue<PII, std::vector<PII>, std::greater<PII>> Q;
     std::vector<bool> marked(graph.size(), false);
-    int minimum_cost = 0;
+    int               minimum_cost = 0;
 
     Q.push(std::make_pair(0, x));
     while (!Q.empty()) {
@@ -18,29 +19,24 @@ int prim(int x, const std::vector<std::vector<PII> > &graph) {
         Q.pop();
         x = p.second;
         // Checking for cycle
-        if (marked[x] == true) {
-            continue;
-        }
+        if (marked[x] == true) { continue; }
         minimum_cost += p.first;
         marked[x] = true;
-        for (const PII &neighbor : graph[x]) {
+        for (const PII& neighbor : graph[x]) {
             int y = neighbor.second;
-            if (marked[y] == false) {
-                Q.push(neighbor);
-            }
+            if (marked[y] == false) { Q.push(neighbor); }
         }
     }
     return minimum_cost;
 }
 
-int main() {
+int
+main() {
     int nodes = 0, edges = 0;
-    std::cin >> nodes >> edges;  // number of nodes & edges in graph
-    if (nodes == 0 || edges == 0) {
-        return 0;
-    }
+    std::cin >> nodes >> edges; // number of nodes & edges in graph
+    if (nodes == 0 || edges == 0) { return 0; }
 
-    std::vector<std::vector<PII> > graph(nodes);
+    std::vector<std::vector<PII>> graph(nodes);
 
     // Edges with their nodes & weight
     for (int i = 0; i < edges; ++i) {

@@ -26,7 +26,8 @@
  * @return new gap
  *
  */
-int FindNextGap(int gap) {
+int
+FindNextGap(int gap) {
     gap = (gap * 10) / 13;
 
     return std::max(1, gap);
@@ -39,7 +40,8 @@ int FindNextGap(int gap) {
  * @param r end index of array
  *
  */
-void CombSort(int *arr, int l, int r) {
+void
+CombSort(int* arr, int l, int r) {
     /**
      *
      * initial gap will be maximum and the maximum possible value is
@@ -48,7 +50,7 @@ void CombSort(int *arr, int l, int r) {
      * the array we are using r to initialize the initial gap.
      *
      */
-    int gap = r;
+    int gap      = r;
 
     /// Initialize swapped as true to make sure that loop runs
     bool swapped = true;
@@ -56,7 +58,7 @@ void CombSort(int *arr, int l, int r) {
     /// Keep running until gap = 1 or none elements were swapped
     while (gap != 1 || swapped) {
         /// Find next gap
-        gap = FindNextGap(gap);
+        gap     = FindNextGap(gap);
 
         swapped = false;
 
@@ -70,7 +72,8 @@ void CombSort(int *arr, int l, int r) {
     }
 }
 
-void tests() {
+void
+tests() {
     /// Test 1
     int arr1[10] = {34, 56, 6, 23, 76, 34, 76, 343, 4, 76};
     CombSort(arr1, 0, 10);
@@ -85,17 +88,18 @@ void tests() {
 }
 
 /** Main function */
-int main() {
+int
+main() {
     /// Running predefined tests
     tests();
 
     /// For user interaction
     int n;
     std::cin >> n;
-    int *arr = new int[n];
-    for (int i = 0; i < n; ++i) std::cin >> arr[i];
+    int* arr = new int[n];
+    for (int i = 0; i < n; ++i) { std::cin >> arr[i]; }
     CombSort(arr, 0, n);
-    for (int i = 0; i < n; ++i) std::cout << arr[i] << ' ';
+    for (int i = 0; i < n; ++i) { std::cout << arr[i] << ' '; }
     delete[] arr;
     return 0;
 }

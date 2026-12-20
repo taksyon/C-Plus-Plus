@@ -4,9 +4,9 @@
  * @author Anmol3299
  * \brief A basic implementation of trie class to store only lower-case strings.
  */
-#include <iostream>  // for io operations
-#include <memory>    // for std::shared_ptr<>
-#include <string>    // for std::string class
+#include <iostream> // for io operations
+#include <memory>   // for std::shared_ptr<>
+#include <string>   // for std::string class
 
 /**
  * A basic implementation of trie class to store only lower-case strings.
@@ -14,7 +14,7 @@
  * value of @ ALPHABETS to 128.
  */
 class Trie {
- private:
+  private:
     static constexpr size_t ALPHABETS = 26;
 
     /**
@@ -38,11 +38,11 @@ class Trie {
      * @return `true` if a child is found
      * @return `false` if a child is not found
      */
-    inline static bool hasChildren(std::shared_ptr<TrieNode> node) {
+    inline static
+    bool
+    hasChildren(std::shared_ptr<TrieNode> node) {
         for (size_t i = 0; i < ALPHABETS; i++) {
-            if (node->character[i]) {
-                return true;
-            }
+            if (node->character[i]) { return true; }
         }
         return false;
     }
@@ -61,16 +61,13 @@ class Trie {
      * nullptr.
      * @throw a runtime error in case @ word is not found in the trie.
      */
-    std::shared_ptr<TrieNode> removeWordHelper(const std::string& word,
-                                               std::shared_ptr<TrieNode> curr,
-                                               size_t index) {
+    std::shared_ptr<TrieNode>
+    removeWordHelper(const std::string&        word,
+                     std::shared_ptr<TrieNode> curr,
+                     size_t                    index) {
         if (word.size() == index) {
-            if (curr->isEndOfWord) {
-                curr->isEndOfWord = false;
-            }
-            if (hasChildren(curr)) {
-                return curr;
-            }
+            if (curr->isEndOfWord) { curr->isEndOfWord = false; }
+            if (hasChildren(curr)) { return curr; }
             return nullptr;
         }
 
@@ -92,21 +89,21 @@ class Trie {
         // abbey, str2 = abbex and we want to delete string "abbey", then in
         // this case, there would be no need to check all characters for the
         // chars a,b,b.
-        if (curr->character[idx] || hasChildren(curr)) {
-            return curr;
-        }
+        if (curr->character[idx] || hasChildren(curr)) { return curr; }
         return nullptr;
     }
 
- public:
+  public:
     /// constructor to initialise the root of the trie.
-    Trie() : m_root(std::make_shared<TrieNode>()) {}
+    Trie()
+        : m_root(std::make_shared<TrieNode>()) {}
 
     /**
      * Insert a word into the trie.
      * @param word which needs to be inserted into the string.
      */
-    void insert(const std::string& word) {
+    void
+    insert(const std::string& word) {
         auto curr = m_root;
         for (char ch : word) {
             size_t index = ch - 'a';
@@ -129,27 +126,27 @@ class Trie {
      * @return False if word is not found in trie or isEndOfWord is set to
      * false.
      */
-    bool search(const std::string& word) {
+    bool
+    search(const std::string& word) {
         auto curr = m_root;
         for (char ch : word) {
             size_t index = ch - 'a';
 
             // if any node for a character is not found, then return that the
             // word cannot be formed.
-            if (!curr->character[index]) {
-                return false;
-            }
+            if (!curr->character[index]) { return false; }
             curr = curr->character[index];
         }
         return curr->isEndOfWord;
     }
 
     // Function to remove the word which calls the helper function.
-    void removeWord(const std::string& word) {
+    void
+    removeWord(const std::string& word) {
         m_root = removeWordHelper(word, m_root, 0);
     }
 
- private:
+  private:
     // data member to store the root of the trie.
     std::shared_ptr<TrieNode> m_root;
 };
@@ -157,7 +154,8 @@ class Trie {
 /**
  * Main function
  */
-int main() {
+int
+main() {
     Trie trie;
     trie.insert("hel");
     trie.insert("hello");

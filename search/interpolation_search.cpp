@@ -29,11 +29,11 @@
  * @author Unknown author
  *******************************************************************************/
 
-#include <algorithm>  /// for std::sort function
-#include <cassert>    /// for std::assert
+#include <algorithm> /// for std::sort function
+#include <cassert>   /// for std::assert
 #include <cstdint>
-#include <iostream>   /// for IO operations
-#include <vector>     /// for std::vector
+#include <iostream>  /// for IO operations
+#include <vector>    /// for std::vector
 
 /******************************************************************************
  * @namespace search
@@ -55,8 +55,8 @@ namespace interpolation_search {
  * @param number value to be searched
  * @returns integer index of `number` in vector `arr`
  *******************************************************************************/
-uint64_t interpolationSearch(const std::vector<uint64_t> &arr,
-                             uint64_t number) {
+uint64_t
+interpolationSearch(const std::vector<uint64_t>& arr, uint64_t number) {
     uint64_t size = arr.size();
     uint64_t low = 0, high = (size - 1);
 
@@ -64,9 +64,7 @@ uint64_t interpolationSearch(const std::vector<uint64_t> &arr,
     // defined by corner
     while (low <= high && number >= arr[low] && number <= arr[high]) {
         if (low == high) {
-            if (arr[low] == number) {
-                return low;
-            }
+            if (arr[low] == number) { return low; }
             return -1;
         }
         // Probing the position with keeping uniform distribution in mind.
@@ -76,36 +74,40 @@ uint64_t interpolationSearch(const std::vector<uint64_t> &arr,
              (number - arr[low]));
 
         if (arr[pos] == number) {
-            return pos;  // Condition of target found
+            return pos; // Condition of target found
         }
 
         if (arr[pos] < number) {
-            low = pos + 1;  // If x is larger, x is in upper part
+            low = pos + 1; // If x is larger, x is in upper part
         }
 
         else {
-            high = pos - 1;  // If x is smaller, x is in the lower part
+            high = pos - 1; // If x is smaller, x is in the lower part
         }
     }
     return -1;
 }
 
-}  // namespace interpolation_search
+} // namespace interpolation_search
 
-}  // namespace search
+} // namespace search
 
 /*******************************************************************************
  * @brief Self-test implementation
  * @returns void
  *******************************************************************************/
-static void tests() {
+static
+void
+tests() {
     // testcase
     // array = [10, 12, 13, 16, 18, 19, 20, 21, 1, 2, 3, 4, 22, 23, 24, 33, 35,
     // 42, 47] , Value = 33 should return 15
-    std::vector<uint64_t> arr = {{10, 12, 13, 16, 18, 19, 20, 21, 1, 2, 3, 4,
-                                  22, 23, 24, 33, 35, 42, 47}};
+    std::vector<uint64_t> arr = {
+        {10, 12, 13, 16, 18, 19, 20, 21, 1, 2, 3, 4, 22, 23, 24, 33, 35, 42,
+         47}
+    };
     sort(arr.begin(), arr.end());
-    uint64_t number = 33;  // Element to be searched
+    uint64_t number          = 33; // Element to be searched
     uint64_t expected_answer = 15;
     uint64_t derived_answer =
         search::interpolation_search::interpolationSearch(arr, number);
@@ -118,7 +120,8 @@ static void tests() {
  * @brief Main function
  * @returns 0 on exit
  *******************************************************************************/
-int main() {
-    tests();  // run self-test implementations
+int
+main() {
+    tests(); // run self-test implementations
     return 0;
 }

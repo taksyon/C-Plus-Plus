@@ -57,11 +57,11 @@
  * complexity
 */
 
-#include <algorithm>  /// for std::is_sorted
-#include <cassert>    /// for assert
+#include <algorithm> /// for std::is_sorted
+#include <cassert>   /// for assert
 #include <cstdint>
-#include <iostream>   /// for IO operations
-#include <vector>     /// for std::vector
+#include <iostream>  /// for IO operations
+#include <vector>    /// for std::vector
 
 /**
  * @namespace sorting
@@ -80,12 +80,13 @@ namespace sorting {
  * @param n size of the array
  */
 template <typename T>
-void recursive_bubble_sort(std::vector<T> *nums, uint64_t n) {
-    if (n == 1) {  //!< base case; when size of the array is 1
+void
+recursive_bubble_sort(std::vector<T>* nums, uint64_t n) {
+    if (n == 1) { //!< base case; when size of the array is 1
         return;
     }
 
-    for (uint64_t i = 0; i < n - 1; i++) {  //!< iterating over the entire array
+    for (uint64_t i = 0; i < n - 1; i++) { //!< iterating over the entire array
         //!< if a larger number appears before the smaller one, swap them.
         if ((*nums)[i] > (*nums)[i + 1]) {
             std::swap((*nums)[i], (*nums)[i + 1]);
@@ -95,16 +96,18 @@ void recursive_bubble_sort(std::vector<T> *nums, uint64_t n) {
     //!< calling the function after we have fixed the last element
     recursive_bubble_sort(nums, n - 1);
 }
-}  // namespace sorting
+} // namespace sorting
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // 1st example. Creating an array of type `int`.
     std::cout << "1st test using `int`\n";
-    const uint64_t size = 6;
+    const uint64_t       size = 6;
     std::vector<int64_t> arr;
     // populating the array
     arr.push_back(22);
@@ -119,9 +122,7 @@ static void test() {
     assert(std::is_sorted(std::begin(arr), std::end(arr)));
     std::cout << " 1st test passed!\n";
     // printing the array
-    for (uint64_t i = 0; i < size; i++) {
-        std::cout << arr[i] << ", ";
-    }
+    for (uint64_t i = 0; i < size; i++) { std::cout << arr[i] << ", "; }
     std::cout << std::endl;
 
     // 2nd example. Creating an array of type `double`.
@@ -141,9 +142,7 @@ static void test() {
     assert(std::is_sorted(std::begin(double_arr), std::end(double_arr)));
     std::cout << " 2nd test passed!\n";
     // printing the array
-    for (uint64_t i = 0; i < size; i++) {
-        std::cout << double_arr[i] << ", ";
-    }
+    for (uint64_t i = 0; i < size; i++) { std::cout << double_arr[i] << ", "; }
     std::cout << std::endl;
 }
 
@@ -151,7 +150,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

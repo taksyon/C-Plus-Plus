@@ -18,12 +18,13 @@ struct MinHeapNode {
 
     {
         left = right = NULL;
-        this->data = data;
-        this->freq = freq;
+        this->data   = data;
+        this->freq   = freq;
     }
 };
 
-void deleteAll(const MinHeapNode* const root) {
+void
+deleteAll(const MinHeapNode* const root) {
     if (root) {
         deleteAll(root->left);
         deleteAll(root->right);
@@ -34,20 +35,19 @@ void deleteAll(const MinHeapNode* const root) {
 // For comparison of
 // two heap nodes (needed in min heap)
 struct compare {
-    bool operator()(const MinHeapNode* const l,
-                    const MinHeapNode* const r) const {
+    bool
+    operator()(const MinHeapNode* const l, const MinHeapNode* const r) const {
         return l->freq > r->freq;
     }
 };
 
 // Prints huffman codes from
 // the root of Huffman Tree.
-void printCodes(struct MinHeapNode* root, const string& str) {
-    if (!root)
-        return;
+void
+printCodes(struct MinHeapNode* root, const string& str) {
+    if (!root) { return; }
 
-    if (root->data != '$')
-        cout << root->data << ": " << str << "\n";
+    if (root->data != '$') { cout << root->data << ": " << str << "\n"; }
 
     printCodes(root->left, str + "0");
     printCodes(root->right, str + "1");
@@ -55,14 +55,16 @@ void printCodes(struct MinHeapNode* root, const string& str) {
 
 // The main function that builds a Huffman Tree and
 // print codes by traversing the built Huffman Tree
-void HuffmanCodes(const char data[], const int freq[], int size) {
+void
+HuffmanCodes(const char data[], const int freq[], int size) {
     struct MinHeapNode *left, *right;
 
     // Create a min heap & inserts all characters of data[]
     priority_queue<MinHeapNode*, vector<MinHeapNode*>, compare> minHeap;
 
-    for (int i = 0; i < size; ++i)
+    for (int i = 0; i < size; ++i) {
         minHeap.push(new MinHeapNode(data[i], freq[i]));
+    }
 
     // Iterate while size of heap doesn't become 1
     while (minHeap.size() != 1) {
@@ -83,8 +85,8 @@ void HuffmanCodes(const char data[], const int freq[], int size) {
         // for internal nodes, not used
         auto* const top = new MinHeapNode('$', left->freq + right->freq);
 
-        top->left = left;
-        top->right = right;
+        top->left       = left;
+        top->right      = right;
 
         minHeap.push(top);
     }
@@ -96,11 +98,12 @@ void HuffmanCodes(const char data[], const int freq[], int size) {
 }
 
 // Driver program to test above functions
-int main() {
-    char arr[] = {'a', 'b', 'c', 'd', 'e', 'f'};
-    int freq[] = {5, 9, 12, 13, 16, 45};
+int
+main() {
+    char arr[]  = {'a', 'b', 'c', 'd', 'e', 'f'};
+    int  freq[] = {5, 9, 12, 13, 16, 45};
 
-    int size = sizeof(arr) / sizeof(arr[0]);
+    int size    = sizeof(arr) / sizeof(arr[0]);
 
     HuffmanCodes(arr, freq, size);
 

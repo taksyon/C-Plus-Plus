@@ -16,9 +16,9 @@
  * @author [David Leal](https://github.com/Panquesito7)
  */
 
-#include <array>     /// for std::array
-#include <cassert>   /// for assert
-#include <iostream>  /// for IO operations
+#include <array>    /// for std::array
+#include <cassert>  /// for assert
+#include <iostream> /// for IO operations
 
 /**
  * @namespace backtracking
@@ -44,15 +44,15 @@ namespace rat_maze {
  * @returns `false` for the backtracking part
  */
 template <size_t size>
-bool solveMaze(int currposrow, int currposcol,
-               const std::array<std::array<int, size>, size> &maze,
-               std::array<std::array<int, size>, size> soln) {
+bool
+solveMaze(int                                            currposrow,
+          int                                            currposcol,
+          const std::array<std::array<int, size>, size>& maze,
+          std::array<std::array<int, size>, size>        soln) {
     if ((currposrow == size - 1) && (currposcol == size - 1)) {
         soln[currposrow][currposcol] = 1;
         for (int i = 0; i < size; ++i) {
-            for (int j = 0; j < size; ++j) {
-                std::cout << soln[i][j] << " ";
-            }
+            for (int j = 0; j < size; ++j) { std::cout << soln[i][j] << " "; }
             std::cout << std::endl;
         }
         return true;
@@ -76,30 +76,33 @@ bool solveMaze(int currposrow, int currposcol,
         return false;
     }
 }
-}  // namespace rat_maze
-}  // namespace backtracking
+} // namespace rat_maze
+} // namespace backtracking
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
-    const int size = 4;
+static
+void
+test() {
+    const int                               size = 4;
     std::array<std::array<int, size>, size> maze = {
-        std::array<int, size>{1, 0, 1, 0}, std::array<int, size>{1, 0, 1, 1},
-        std::array<int, size>{1, 0, 0, 1}, std::array<int, size>{1, 1, 1, 1}};
+        std::array<int, size>{1, 0, 1, 0},
+         std::array<int, size>{1, 0, 1, 1},
+        std::array<int, size>{1, 0, 0, 1},
+         std::array<int, size>{1, 1, 1, 1}
+    };
 
     std::array<std::array<int, size>, size> soln{};
 
     // Backtracking: setup matrix solution to zero
     for (int i = 0; i < size; ++i) {
-        for (int j = 0; j < size; ++j) {
-            soln[i][j] = 0;
-        }
+        for (int j = 0; j < size; ++j) { soln[i][j] = 0; }
     }
 
-    int currposrow = 0;  // Current position in the rows
-    int currposcol = 0;  // Current position in the columns
+    int currposrow = 0; // Current position in the rows
+    int currposcol = 0; // Current position in the columns
 
     assert(backtracking::rat_maze::solveMaze<size>(currposrow, currposcol, maze,
                                                    soln) == 1);
@@ -109,7 +112,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

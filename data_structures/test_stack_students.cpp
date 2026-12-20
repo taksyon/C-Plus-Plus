@@ -8,6 +8,8 @@
  *     ./main student.txt
  ************************************************************
  * */
+#include "./stack.hpp"
+
 #include <cassert>
 #include <cmath>
 #include <fstream>
@@ -15,15 +17,14 @@
 #include <iostream>
 #include <string>
 
-#include "./stack.hpp"
-
-int main(int argc, char* argv[]) {
-    double GPA = NAN;
-    double highestGPA = NAN;
+int
+main(int argc, char* argv[]) {
+    double      GPA        = NAN;
+    double      highestGPA = NAN;
     std::string name;
 
     assert(argc == 2);
-    std::ifstream infile;
+    std::ifstream      infile;
     stack<std::string> stk;
 
     infile.open(argv[1]);

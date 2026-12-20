@@ -45,11 +45,11 @@
  * @author [Nitin Sharma](https://github.com/foo290)
  * */
 
-#include <cassert>        /// for assert
+#include <cassert>       /// for assert
 #include <cstdint>
-#include <iostream>       /// for IO Operations
-#include <list>           /// for std::list
-#include <unordered_map>  /// for std::unordered_map
+#include <iostream>      /// for IO Operations
+#include <list>          /// for std::list
+#include <unordered_map> /// for std::unordered_map
 
 /**
  * @namespace others
@@ -66,18 +66,18 @@ namespace lru_cache {
  * @brief LRU cache class
  */
 class LRUCache {
-    uint64_t pageFrame;         ///< Page frame, or total size of the cache.
-    std::list<uint64_t> cache;  ///< Cache linked list (using the STL)
+    uint64_t            pageFrame; ///< Page frame, or total size of the cache.
+    std::list<uint64_t> cache;     ///< Cache linked list (using the STL)
     std::unordered_map<uint64_t, std::list<uint64_t>::iterator>
-        pageMap;  ///< Hash map containing pages and their addresses
+        pageMap; ///< Hash map containing pages and their addresses
 
     uint64_t hits =
-        0;  ///< Total number of hits, or total number of times a page
+        0;       ///< Total number of hits, or total number of times a page
     ///< was found in cache.
-    uint64_t pageFault = 0;  ///< Total number of miss/page fault, or total
-                             ///< number of times a page was not found in cache
+    uint64_t pageFault = 0; ///< Total number of miss/page fault, or total
+                            ///< number of times a page was not found in cache
 
- public:
+  public:
     /**
      * @brief Constructor, Initialize thee LRU class with page frame.
      * @param pf Page frame or total size of cache.
@@ -89,10 +89,11 @@ class LRUCache {
      * @param page The page that you are referring to.
      * @returns void
      * */
-    void refer(uint64_t page) {
+    void
+    refer(uint64_t page) {
         // If the page requested not in cache.
         if (pageMap.find(page) == pageMap.end()) {
-            pageFault++;  ///< Increase the page fault by one.
+            pageFault++; ///< Increase the page fault by one.
 
             // Check if the cache is full
             if (cache.size() == pageFrame) {
@@ -118,26 +119,31 @@ class LRUCache {
      * @brief A function to display the current cache
      * @returns Void
      * */
-    void display() {
-        for (uint64_t &it : cache) {
-            std::cout << it << " ";
-        }
+    void
+    display() {
+        for (uint64_t& it : cache) { std::cout << it << " "; }
         std::cout << std::endl;
     }
     /**
      * @brief A function to get page hits
      * @returns int
      * */
-    uint64_t getHits() const { return hits; }
+    uint64_t
+    getHits() const {
+        return hits;
+    }
     /**
      * @brief A function to get page fault
      * @returns int
      * */
-    uint64_t getPageFault() const { return pageFault; }
+    uint64_t
+    getPageFault() const {
+        return pageFault;
+    }
 };
 
-}  // namespace lru_cache
-}  // namespace others
+} // namespace lru_cache
+} // namespace others
 
 namespace lru_tests {
 /**
@@ -146,7 +152,8 @@ namespace lru_tests {
  * @returns void
  * */
 template <typename T>
-void log(T msg) {
+void
+log(T msg) {
     // It's just to avoid writing cout and endl
     std::cout << "[TESTS] : ---> " << msg << std::endl;
 }
@@ -157,8 +164,10 @@ void log(T msg) {
  * miss
  * @returns void
  * */
-static void test_1() {
-    uint64_t expected_hits = 2;
+static
+void
+test_1() {
+    uint64_t expected_hits      = 2;
     uint64_t expected_pageFault = 4;
 
     log("Running Test-1...");
@@ -184,8 +193,10 @@ static void test_1() {
  * miss
  * @returns void
  * */
-static void test_2() {
-    uint64_t expected_hits = 4;
+static
+void
+test_2() {
+    uint64_t expected_hits      = 4;
     uint64_t expected_pageFault = 2;
 
     log("Running Test-2...");
@@ -211,8 +222,10 @@ static void test_2() {
  * miss
  * @returns void
  * */
-static void test_3() {
-    uint64_t expected_hits = 1;
+static
+void
+test_3() {
+    uint64_t expected_hits      = 1;
     uint64_t expected_pageFault = 5;
 
     log("Running Test-3...");
@@ -236,20 +249,23 @@ static void test_3() {
  * @brief A function to invoke all test cases
  * @returns void
  * */
-static void run_tests() {
+static
+void
+run_tests() {
     test_1();
     test_2();
     test_3();
     log("");
     log("TESTS COMPLETED!");
 }
-}  // namespace lru_tests
+} // namespace lru_tests
 
 /**
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
+int
+main() {
     lru_tests::run_tests();
 
     // Usage

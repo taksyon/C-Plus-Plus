@@ -13,9 +13,9 @@
  * @author [Anjali Jha](https://github.com/anjali1903)
  */
 
-#include <cassert>  /// for assert
-#include <string>   /// for std::string
-#include <vector>   /// for std::vector
+#include <cassert> /// for assert
+#include <string>  /// for std::string
+#include <vector>  /// for std::vector
 
 /**
  * @namespace
@@ -28,12 +28,12 @@ namespace dynamic_programming {
  * @param a string whose longest palindromic subsequence is to be found
  * @returns longest palindromic subsequence of the string
  */
-std::string lps(const std::string& a) {
-    const auto b = std::string(a.rbegin(), a.rend());
-    const auto m = a.length();
+std::string
+lps(const std::string& a) {
+    const auto b   = std::string(a.rbegin(), a.rend());
+    const auto m   = a.length();
     using ind_type = std::string::size_type;
-    std::vector<std::vector<ind_type> > res(m + 1,
-                                            std::vector<ind_type>(m + 1));
+    std::vector<std::vector<ind_type>> res(m + 1, std::vector<ind_type>(m + 1));
 
     // Finding the length of the longest
     // palindromic subsequence and storing
@@ -53,7 +53,7 @@ std::string lps(const std::string& a) {
     auto idx = res[m][m];
     // Creating string of index+1 length
     std::string ans(idx, '\0');
-    ind_type i = m, j = m;
+    ind_type    i = m, j = m;
 
     // starting from right-most bottom-most corner
     // and storing them one by one in ans
@@ -77,13 +77,15 @@ std::string lps(const std::string& a) {
 
     return ans;
 }
-}  // namespace dynamic_programming
+} // namespace dynamic_programming
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     assert(dynamic_programming::lps("radar") == "radar");
     assert(dynamic_programming::lps("abbcbaa") == "abcba");
     assert(dynamic_programming::lps("bbbab") == "bbbb");
@@ -94,7 +96,8 @@ static void test() {
  * @brief Main Function
  * @returns 0 on exit
  */
-int main() {
-    test();  // execute the tests
+int
+main() {
+    test(); // execute the tests
     return 0;
 }

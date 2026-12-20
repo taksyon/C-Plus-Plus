@@ -2,9 +2,10 @@
 
 int queue[10];
 int front = 0;
-int rear = 0;
+int rear  = 0;
 
-void Enque(int x) {
+void
+Enque(int x) {
     if (rear == 10) {
         std::cout << "\nOverflow";
     } else {
@@ -12,28 +13,27 @@ void Enque(int x) {
     }
 }
 
-void Deque() {
+void
+Deque() {
     if (front == rear) {
         std::cout << "\nUnderflow";
     }
 
     else {
         std::cout << "\n" << queue[front++] << " deleted";
-        for (int i = front; i < rear; i++) {
-            queue[i - front] = queue[i];
-        }
-        rear = rear - front;
+        for (int i = front; i < rear; i++) { queue[i - front] = queue[i]; }
+        rear  = rear - front;
         front = 0;
     }
 }
 
-void show() {
-    for (int i = front; i < rear; i++) {
-        std::cout << queue[i] << "\t";
-    }
+void
+show() {
+    for (int i = front; i < rear; i++) { std::cout << queue[i] << "\t"; }
 }
 
-int main() {
+int
+main() {
     int ch, x;
     do {
         std::cout << "\n1. Enque";

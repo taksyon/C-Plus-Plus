@@ -1,7 +1,8 @@
 #include "cll.h"
 using namespace std;
 
-int main() {
+int
+main() {
     /* Test CLL */
     cout << "----------- Test construct -----------" << endl;
     cll list1;
@@ -22,14 +23,16 @@ int main() {
     list1.insert_tail(20);
     list1.display();
     cout << "----------- Test find item -----------" << endl;
-    if (list1.find_item(10))
+    if (list1.find_item(10)) {
         cout << "PASS" << endl;
-    else
+    } else {
         cout << "FAIL" << endl;
-    if (!list1.find_item(30))
+    }
+    if (!list1.find_item(30)) {
         cout << "PASS" << endl;
-    else
+    } else {
         cout << "FAIL" << endl;
+    }
     cout << "----------- Test * operator -----------" << endl;
     int value = *list1;
     cout << "Value at *list1: " << value << endl;

@@ -25,10 +25,10 @@
  *
  */
 
-#include <cassert>    /// for assert
-#include <cstdint>    /// for integral types
-#include <exception>  /// for std::invalid_argument
-#include <iostream>   /// for std::cout
+#include <cassert>   /// for assert
+#include <cstdint>   /// for integral types
+#include <exception> /// for std::invalid_argument
+#include <iostream>  /// for std::cout
 
 /**
  * @namespace
@@ -44,10 +44,9 @@ namespace math {
  * @warning Maximum=20 because there are no 128-bit integers in C++. 21!
  * returns 1.419e+19, which is not 21! but (21! % UINT64_MAX).
  */
-uint64_t iterativeFactorial(uint8_t n) {
-    if (n > 20) {
-        throw std::invalid_argument("Maximum n value is 20");
-    }
+uint64_t
+iterativeFactorial(uint8_t n) {
+    if (n > 20) { throw std::invalid_argument("Maximum n value is 20"); }
 
     // 1 because it is the identity number of multiplication.
     uint64_t accumulator = 1;
@@ -60,13 +59,15 @@ uint64_t iterativeFactorial(uint8_t n) {
     return accumulator;
 }
 
-}  // namespace math
+} // namespace math
 
 /**
  * @brief Self-test implementations to test iterativeFactorial function.
  * @note There is 1 special case: 0! = 1.
  */
-static void test() {
+static
+void
+test() {
     // Special case test
     std::cout << "Exception case test \n"
                  "Input: 0 \n"
@@ -105,9 +106,7 @@ static void test() {
     bool wasExceptionThrown = false;
     try {
         math::iterativeFactorial(21);
-    } catch (const std::invalid_argument&) {
-        wasExceptionThrown = true;
-    }
+    } catch (const std::invalid_argument&) { wasExceptionThrown = true; }
     assert(wasExceptionThrown);
 
     std::cout << "All tests have passed successfully.\n";
@@ -117,7 +116,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // Run self-test implementation
+int
+main() {
+    test(); // Run self-test implementation
     return 0;
 }

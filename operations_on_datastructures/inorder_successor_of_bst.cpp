@@ -33,9 +33,9 @@
  * @author [Nitin Sharma](https://github.com/foo290)
  * */
 
-#include <cassert>   ///  for assert
-#include <iostream>  ///  for IO Operations
-#include <vector>    ///  for std::vector
+#include <cassert>  ///  for assert
+#include <iostream> ///  for IO Operations
+#include <vector>   ///  for std::vector
 
 /**
  * @namespace operations_on_datastructures
@@ -54,10 +54,10 @@ namespace inorder_traversal_of_bst {
  * @brief A Node structure representing a single node in BST
  */
 class Node {
- public:
+  public:
     int64_t data;  ///< The key/value of the node
-    Node *left;    ///< Pointer to Left child
-    Node *right;   ///< Pointer to right child
+    Node*   left;  ///< Pointer to Left child
+    Node*   right; ///< Pointer to right child
 };
 
 /**
@@ -65,11 +65,12 @@ class Node {
  * @param data Data for the node.
  * @returns A pointer to the newly allocated Node.
  * */
-Node *makeNode(int64_t data) {
-    Node *node = new Node();
-    node->data = data;      ///< setting data for node
-    node->left = nullptr;   ///< setting left child as null
-    node->right = nullptr;  ///< setting right child as null
+Node*
+makeNode(int64_t data) {
+    Node* node  = new Node();
+    node->data  = data;    ///< setting data for node
+    node->left  = nullptr; ///< setting left child as null
+    node->right = nullptr; ///< setting right child as null
     return node;
 }
 
@@ -79,7 +80,8 @@ Node *makeNode(int64_t data) {
  * @param data Data to be inserted.
  * @returns Node* Pointer to the root node.
  * */
-Node *Insert(Node *root, int64_t data) {
+Node*
+Insert(Node* root, int64_t data) {
     if (root == nullptr) {
         root = makeNode(data);
     } else if (data <= root->data) {
@@ -97,11 +99,12 @@ Node *Insert(Node *root, int64_t data) {
  * @param data Data to be Searched.
  * @returns Node* pointer to the found node
  * */
-Node *getNode(Node *root, int64_t data) {
+Node*
+getNode(Node* root, int64_t data) {
     if (root == nullptr) {
         return nullptr;
     } else if (root->data == data) {
-        return root;  /// Node found!
+        return root; /// Node found!
     } else if (data > root->data) {
         /// Traverse right subtree recursively as the given data is greater than
         /// the data in root node, data must be present in right subtree.
@@ -118,13 +121,10 @@ Node *getNode(Node *root, int64_t data) {
  * @param root A pointer to root node.
  * @returns Node* Pointer to the found node
  * */
-Node *findMinNode(Node *root) {
-    if (root == nullptr) {
-        return root;
-    }
-    while (root->left != nullptr) {
-        root = root->left;
-    }
+Node*
+findMinNode(Node* root) {
+    if (root == nullptr) { return root; }
+    while (root->left != nullptr) { root = root->left; }
     return root;
 }
 
@@ -133,14 +133,13 @@ Node *findMinNode(Node *root) {
  * @param root A pointer to the root node of the BST.
  * @returns void
  * */
-void printInorder(Node *root) {
-    if (root == nullptr) {
-        return;
-    }
+void
+printInorder(Node* root) {
+    if (root == nullptr) { return; }
 
     printInorder(root->left);  /// recursive call to left subtree
     std::cout << root->data << " ";
-    printInorder(root->right);  /// recursive call to right subtree
+    printInorder(root->right); /// recursive call to right subtree
 }
 
 /**
@@ -152,10 +151,9 @@ void printInorder(Node *root) {
  * inserted as nodes in BST.
  * @returns Node pointer to the root node.
  * */
-Node *makeBST(Node *root, const std::vector<int64_t> &data) {
-    for (int64_t values : data) {
-        root = Insert(root, values);
-    }
+Node*
+makeBST(Node* root, const std::vector<int64_t>& data) {
+    for (int64_t values : data) { root = Insert(root, values); }
     return root;
 }
 
@@ -173,11 +171,10 @@ Node *makeBST(Node *root, const std::vector<int64_t> &data) {
  * successor.
  * @returns Node pointer to the inorder successor node.
  * */
-Node *getInorderSuccessor(Node *root, int64_t data) {
-    Node *current = getNode(root, data);
-    if (current == nullptr) {
-        return nullptr;
-    }
+Node*
+getInorderSuccessor(Node* root, int64_t data) {
+    Node* current = getNode(root, data);
+    if (current == nullptr) { return nullptr; }
 
     // Case - 1
     if (current->right != nullptr) {
@@ -185,19 +182,19 @@ Node *getInorderSuccessor(Node *root, int64_t data) {
     }
     // case - 2
     else {
-        Node *successor = nullptr;
-        Node *ancestor = root;
+        Node* successor = nullptr;
+        Node* ancestor  = root;
 
         while (ancestor != current && ancestor != nullptr) {
             // This means my current node is in left of the root node
             if (current->data < ancestor->data) {
                 successor = ancestor;
-                ancestor = ancestor->left;  // keep going left
+                ancestor  = ancestor->left; // keep going left
             } else {
                 ancestor = ancestor->right;
             }
         }
-        return successor;  // Nodes with maximum vales will not have a successor
+        return successor; // Nodes with maximum vales will not have a successor
     }
 }
 
@@ -207,40 +204,41 @@ Node *getInorderSuccessor(Node *root, int64_t data) {
  * @param root Root node of the tree.
  * @returns void
  * */
-void deallocate(Node *rootNode) {
-    if (rootNode == nullptr) {
-        return;
-    }
+void
+deallocate(Node* rootNode) {
+    if (rootNode == nullptr) { return; }
     deallocate(rootNode->left);
     deallocate(rootNode->right);
     delete (rootNode);
 }
 
-}  // namespace inorder_traversal_of_bst
-}  // namespace operations_on_datastructures
+} // namespace inorder_traversal_of_bst
+} // namespace operations_on_datastructures
 
 /**
  * @brief class encapsulating the necessary test cases
  */
 class TestCases {
- private:
+  private:
     /**
      * @brief A function to print given message on console.
      * @tparam T Type of the given message.
      * @returns void
      * */
     template <typename T>
-    void log(T msg) {
+    void
+    log(T msg) {
         // It's just to avoid writing cout and endl
         std::cout << "[TESTS] : ---> " << msg << std::endl;
     }
 
- public:
+  public:
     /**
      * @brief Executes test cases
      * @returns void
      * */
-    void runTests() {
+    void
+    runTests() {
         log("Running Tests...");
 
         testCase_1();
@@ -256,9 +254,10 @@ class TestCases {
      * node.
      * @returns void
      * */
-    void testCase_1() {
-        const operations_on_datastructures::inorder_traversal_of_bst::Node
-            *expectedOutput = nullptr;  ///< Expected output of this test
+    void
+    testCase_1() {
+        const operations_on_datastructures::inorder_traversal_of_bst::Node*
+            expectedOutput = nullptr; ///< Expected output of this test
 
         log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
         log("This is test case 1 : ");
@@ -266,31 +265,31 @@ class TestCases {
         log("   EDGE CASE : Printing inorder successor for last node in the "
             "BST, Output will be nullptr.");
 
-        operations_on_datastructures::inorder_traversal_of_bst::Node *root =
+        operations_on_datastructures::inorder_traversal_of_bst::Node* root =
             nullptr;
         std::vector<int64_t> node_data{
-            20, 3, 5, 6, 2, 23, 45, 78, 21};  ///< Data to make nodes in BST
+            20, 3, 5, 6, 2, 23, 45, 78, 21}; ///< Data to make nodes in BST
 
         root = operations_on_datastructures::inorder_traversal_of_bst::makeBST(
             root,
-            node_data);  ///< Adding nodes to BST
+            node_data); ///< Adding nodes to BST
 
         std::cout << "Inorder sequence is : ";
         operations_on_datastructures::inorder_traversal_of_bst::printInorder(
-            root);  ///< Printing inorder to cross-verify.
+            root); ///< Printing inorder to cross-verify.
         std::cout << std::endl;
 
-        operations_on_datastructures::inorder_traversal_of_bst::Node
-            *inorderSuccessor = operations_on_datastructures::
+        operations_on_datastructures::inorder_traversal_of_bst::Node*
+            inorderSuccessor = operations_on_datastructures::
                 inorder_traversal_of_bst::getInorderSuccessor(
-                    root, 78);  ///< The inorder successor node for given data
+                    root, 78); ///< The inorder successor node for given data
 
         log("Checking assert expression...");
         assert(inorderSuccessor == expectedOutput);
         log("Assertion check passed!");
 
         operations_on_datastructures::inorder_traversal_of_bst::deallocate(
-            root);  /// memory cleanup!
+            root); /// memory cleanup!
 
         log("[PASS] : TEST CASE 1 PASS!");
         log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
@@ -301,37 +300,38 @@ class TestCases {
      * of 20.
      * @returns void
      * */
-    void testCase_2() {
-        const int expectedOutput = 21;  ///< Expected output of this test
+    void
+    testCase_2() {
+        const int expectedOutput = 21; ///< Expected output of this test
 
         log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
         log("This is test case 2 : ");
 
-        operations_on_datastructures::inorder_traversal_of_bst::Node *root =
+        operations_on_datastructures::inorder_traversal_of_bst::Node* root =
             nullptr;
         std::vector<int64_t> node_data{
-            20, 3, 5, 6, 2, 23, 45, 78, 21};  ///< Data to make nodes in BST
+            20, 3, 5, 6, 2, 23, 45, 78, 21}; ///< Data to make nodes in BST
 
         root = operations_on_datastructures::inorder_traversal_of_bst::makeBST(
             root,
-            node_data);  ///< Adding nodes to BST
+            node_data); ///< Adding nodes to BST
 
         std::cout << "Inorder sequence is : ";
         operations_on_datastructures::inorder_traversal_of_bst::printInorder(
-            root);  ///< Printing inorder to cross-verify.
+            root); ///< Printing inorder to cross-verify.
         std::cout << std::endl;
 
-        operations_on_datastructures::inorder_traversal_of_bst::Node
-            *inorderSuccessor = operations_on_datastructures::
+        operations_on_datastructures::inorder_traversal_of_bst::Node*
+            inorderSuccessor = operations_on_datastructures::
                 inorder_traversal_of_bst::getInorderSuccessor(
-                    root, 20);  ///< The inorder successor node for given data
+                    root, 20); ///< The inorder successor node for given data
 
         log("Checking assert expression...");
         assert(inorderSuccessor->data == expectedOutput);
         log("Assertion check passed!");
 
         operations_on_datastructures::inorder_traversal_of_bst::deallocate(
-            root);  /// memory cleanup!
+            root); /// memory cleanup!
 
         log("[PASS] : TEST CASE 2 PASS!");
         log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
@@ -342,38 +342,39 @@ class TestCases {
      * of 20.
      * @returns void
      * */
-    void testCase_3() {
-        const int expectedOutput = 110;  ///< Expected output of this test
+    void
+    testCase_3() {
+        const int expectedOutput = 110; ///< Expected output of this test
 
         log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
         log("This is test case 3 : ");
 
-        operations_on_datastructures::inorder_traversal_of_bst::Node *root =
+        operations_on_datastructures::inorder_traversal_of_bst::Node* root =
             nullptr;
         std::vector<int64_t> node_data{
             89,  67,  32, 56, 90, 123, 120,
-            110, 115, 6,  78, 7,  10};  ///< Data to make nodes in BST
+            110, 115, 6,  78, 7,  10}; ///< Data to make nodes in BST
 
         root = operations_on_datastructures::inorder_traversal_of_bst::makeBST(
             root,
-            node_data);  ///< Adding nodes to BST
+            node_data); ///< Adding nodes to BST
 
         std::cout << "Inorder sequence is : ";
         operations_on_datastructures::inorder_traversal_of_bst::printInorder(
-            root);  ///< Printing inorder to cross-verify.
+            root); ///< Printing inorder to cross-verify.
         std::cout << std::endl;
 
-        operations_on_datastructures::inorder_traversal_of_bst::Node
-            *inorderSuccessor = operations_on_datastructures::
+        operations_on_datastructures::inorder_traversal_of_bst::Node*
+            inorderSuccessor = operations_on_datastructures::
                 inorder_traversal_of_bst::getInorderSuccessor(
-                    root, 90);  ///< The inorder successor node for given data
+                    root, 90); ///< The inorder successor node for given data
 
         log("Checking assert expression...");
         assert(inorderSuccessor->data == expectedOutput);
         log("Assertion check passed!");
 
         operations_on_datastructures::inorder_traversal_of_bst::deallocate(
-            root);  /// memory cleanup!
+            root); /// memory cleanup!
 
         log("[PASS] : TEST CASE 3 PASS!");
         log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
@@ -384,7 +385,9 @@ class TestCases {
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     TestCases tc;
     tc.runTests();
 }
@@ -393,20 +396,21 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test();                                   // run self-test implementations
 
-    operations_on_datastructures::inorder_traversal_of_bst::Node *root =
-        nullptr;  ///< root node of the bst
+    operations_on_datastructures::inorder_traversal_of_bst::Node* root =
+        nullptr;                              ///< root node of the bst
     std::vector<int64_t> node_data{3,  4, 5,
-                                   89, 1, 2};  ///< Data to add nodes in BST
+                                   89, 1, 2}; ///< Data to add nodes in BST
 
-    int64_t targetElement = 4;  ///< An element to find inorder successor for.
+    int64_t targetElement = 4; ///< An element to find inorder successor for.
     root = operations_on_datastructures::inorder_traversal_of_bst::makeBST(
-        root, node_data);  ///< Making BST
+        root, node_data);      ///< Making BST
 
-    operations_on_datastructures::inorder_traversal_of_bst::Node
-        *inorderSuccessor = operations_on_datastructures::
+    operations_on_datastructures::inorder_traversal_of_bst::Node*
+        inorderSuccessor = operations_on_datastructures::
             inorder_traversal_of_bst::getInorderSuccessor(root, targetElement);
 
     std::cout << "In-order sequence is : ";
@@ -421,7 +425,7 @@ int main() {
                   << inorderSuccessor->data << std::endl;
     }
 
-    deallocate(root);  /// memory cleanup!
+    deallocate(root); /// memory cleanup!
 
     return 0;
 }

@@ -10,11 +10,11 @@
  * @author [Sujal Gupta](https://github.com/heysujal)
  */
 
-#include <algorithm>  /// for std::is_sorted
-#include <cassert>    /// for assert
+#include <algorithm> /// for std::is_sorted
+#include <cassert>   /// for assert
 #include <cstdint>
-#include <iostream>   /// for std::swap and io operations
-#include <vector>     /// for std::vector
+#include <iostream>  /// for std::swap and io operations
+#include <vector>    /// for std::vector
 
 /**
  * @namespace sorting
@@ -36,42 +36,39 @@ namespace dnf_sort {
  * @returns void
  */
 template <typename T>
-std::vector<T> dnfSort(const std::vector<T> &in_arr) {
+std::vector<T>
+dnfSort(const std::vector<T>& in_arr) {
     std::vector<T> arr(in_arr);
-    uint64_t lo = 0;
-    uint64_t hi = arr.size() - 1;
-    uint64_t mid = 0;
+    uint64_t       lo  = 0;
+    uint64_t       hi  = arr.size() - 1;
+    uint64_t       mid = 0;
 
     // Iterate till all the elements
     // are sorted
     while (mid <= hi) {
         switch (arr[mid]) {
-            // If the element is 0
-            case 0:
-                std::swap(arr[lo++], arr[mid++]);
-                break;
+        // If the element is 0
+        case 0: std::swap(arr[lo++], arr[mid++]); break;
 
-            // If the element is 1 .
-            case 1:
-                mid++;
-                break;
+        // If the element is 1 .
+        case 1: mid++; break;
 
-            // If the element is 2
-            case 2:
-                std::swap(arr[mid], arr[hi--]);
-                break;
+        // If the element is 2
+        case 2: std::swap(arr[mid], arr[hi--]); break;
         }
     }
     return arr;
 }
-}  // namespace dnf_sort
-}  // namespace sorting
+} // namespace dnf_sort
+} // namespace sorting
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // 1st test
     // [1, 0, 2, 1] return [0, 1, 1, 2]
     std::vector<uint64_t> array1 = {0, 1, 1, 2};
@@ -106,7 +103,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // execute the test
+int
+main() {
+    test(); // execute the test
     return 0;
 }

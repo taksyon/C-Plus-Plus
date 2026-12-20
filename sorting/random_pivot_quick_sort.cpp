@@ -44,12 +44,12 @@
  * @author [Nitin Sharma](https://github.com/foo290)
  */
 
-#include <algorithm>  /// for std::is_sorted(), std::swap()
-#include <array>      /// for std::array
-#include <cassert>    /// for assert
-#include <ctime>      /// for initializing random number generator
-#include <iostream>   /// for IO operations
-#include <tuple>      /// for returning multiple values form a function at once
+#include <algorithm> /// for std::is_sorted(), std::swap()
+#include <array>     /// for std::array
+#include <cassert>   /// for assert
+#include <ctime>     /// for initializing random number generator
+#include <iostream>  /// for IO operations
+#include <tuple>     /// for returning multiple values form a function at once
 
 /**
  * @namespace sorting
@@ -70,10 +70,9 @@ namespace random_pivot_quick_sort {
  * @returns void
  * */
 template <size_t T>
-void showArray(std::array<int64_t, T> arr) {
-    for (int64_t i = 0; i < arr.size(); i++) {
-        std::cout << arr[i] << " ";
-    }
+void
+showArray(std::array<int64_t, T> arr) {
+    for (int64_t i = 0; i < arr.size(); i++) { std::cout << arr[i] << " "; }
     std::cout << std::endl;
 }
 
@@ -85,8 +84,9 @@ void showArray(std::array<int64_t, T> arr) {
  * @param end The ending index.
  * @returns int64_t A random number between start and end index.
  * */
-int64_t getRandomIndex(int64_t start, int64_t end) {
-    srand(time(nullptr));  // Initialize random number generator.
+int64_t
+getRandomIndex(int64_t start, int64_t end) {
+    srand(time(nullptr)); // Initialize random number generator.
     int64_t randomPivotIndex = start + rand() % (end - start + 1);
     return randomPivotIndex;
 }
@@ -100,21 +100,21 @@ int64_t getRandomIndex(int64_t start, int64_t end) {
  * index and pivot sorted array.
  */
 template <size_t size>
-std::tuple<int64_t, std::array<int64_t, size>> partition(
-    std::array<int64_t, size> arr, int64_t start, int64_t end) {
-    int64_t pivot = arr[end];  // Randomly selected element will be here from
-                               // caller function (quickSortRP()).
-    int64_t pInd = start;
+std::tuple<int64_t, std::array<int64_t, size>>
+partition(std::array<int64_t, size> arr, int64_t start, int64_t end) {
+    int64_t pivot = arr[end]; // Randomly selected element will be here from
+                              // caller function (quickSortRP()).
+    int64_t pInd  = start;
 
     for (int64_t i = start; i < end; i++) {
         if (arr[i] <= pivot) {
-            std::swap(arr[i], arr[pInd]);  // swapping the elements from current
-                                           // index to pInd.
+            std::swap(arr[i], arr[pInd]); // swapping the elements from current
+                                          // index to pInd.
             pInd++;
         }
     }
     std::swap(arr[pInd],
-              arr[end]);  // swapping the pivot element to its sorted position
+              arr[end]); // swapping the pivot element to its sorted position
     return std::make_tuple(pInd, arr);
 }
 
@@ -127,15 +127,15 @@ std::tuple<int64_t, std::array<int64_t, size>> partition(
  * @returns std::array<int64_t , size> A fully sorted array in ascending order.
  */
 template <size_t size>
-std::array<int64_t, size> quickSortRP(std::array<int64_t, size> arr,
-                                      int64_t start, int64_t end) {
+std::array<int64_t, size>
+quickSortRP(std::array<int64_t, size> arr, int64_t start, int64_t end) {
     if (start < end) {
         int64_t randomIndex = getRandomIndex(start, end);
 
         // switching the pivot with right most bound.
         std::swap(arr[end], arr[randomIndex]);
 
-        int64_t pivotIndex = 0;
+        int64_t pivotIndex        = 0;
         // getting pivot index and pivot sorted array.
         std::tie(pivotIndex, arr) = partition(arr, start, end);
 
@@ -157,7 +157,8 @@ std::array<int64_t, size> quickSortRP(std::array<int64_t, size> arr,
  * @returns std::array<int64_t , size> Unsorted array of specified size.
  * */
 template <size_t size>
-std::array<int64_t, size> generateUnsortedArray(int64_t from, int64_t to) {
+std::array<int64_t, size>
+generateUnsortedArray(int64_t from, int64_t to) {
     srand(time(nullptr));
     std::array<int64_t, size> unsortedArray{};
     assert(from < to);
@@ -172,31 +173,33 @@ std::array<int64_t, size> generateUnsortedArray(int64_t from, int64_t to) {
     return unsortedArray;
 }
 
-}  // namespace random_pivot_quick_sort
-}  // namespace sorting
+} // namespace random_pivot_quick_sort
+} // namespace sorting
 
 /**
  * @brief a class containing the necessary test cases
  */
 class TestCases {
- private:
+  private:
     /**
      * @brief A function to print64_t given message on console.
      * @tparam T Type of the given message.
      * @returns void
      * */
     template <typename T>
-    void log(T msg) {
+    void
+    log(T msg) {
         // It's just to avoid writing cout and endl
         std::cout << "[TESTS] : ---> " << msg << std::endl;
     }
 
- public:
+  public:
     /**
      * @brief Executes test cases
      * @returns void
      * */
-    void runTests() {
+    void
+    runTests() {
         log("Running Tests...");
 
         testCase_1();
@@ -211,7 +214,8 @@ class TestCases {
      * @brief A test case with single input
      * @returns void
      * */
-    void testCase_1() {
+    void
+    testCase_1() {
         const int64_t inputSize = 1;
         log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
             "~");
@@ -221,7 +225,7 @@ class TestCases {
         std::array<int64_t, inputSize> unsorted_arr{2};
 
         int64_t start = 0;
-        int64_t end = unsorted_arr.size() - 1;  // length - 1
+        int64_t end   = unsorted_arr.size() - 1; // length - 1
 
         log("Running algorithm of data of length 50 ...");
         std::array<int64_t, unsorted_arr.size()> sorted_arr =
@@ -242,7 +246,8 @@ class TestCases {
      * @brief A test case with input array of length 500
      * @returns void
      * */
-    void testCase_2() {
+    void
+    testCase_2() {
         const int64_t inputSize = 500;
         log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
             "~");
@@ -254,7 +259,7 @@ class TestCases {
                 1, 10000);
 
         int64_t start = 0;
-        int64_t end = unsorted_arr.size() - 1;  // length - 1
+        int64_t end   = unsorted_arr.size() - 1; // length - 1
 
         log("Running algorithm of data of length 500 ...");
         std::array<int64_t, unsorted_arr.size()> sorted_arr =
@@ -275,7 +280,8 @@ class TestCases {
      * @brief A test case with array of length 1000.
      * @returns void
      * */
-    void testCase_3() {
+    void
+    testCase_3() {
         const int64_t inputSize = 1000;
         log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
             "~");
@@ -287,7 +293,7 @@ class TestCases {
                 1, 10000);
 
         int64_t start = 0;
-        int64_t end = unsorted_arr.size() - 1;  // length - 1
+        int64_t end   = unsorted_arr.size() - 1; // length - 1
 
         log("Running algorithm...");
         std::array<int64_t, unsorted_arr.size()> sorted_arr =
@@ -309,7 +315,9 @@ class TestCases {
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     TestCases tc = TestCases();
     tc.runTests();
 }
@@ -318,10 +326,11 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // Executes various test cases.
+int
+main() {
+    test(); // Executes various test cases.
 
-    const int64_t inputSize = 10;
+    const int64_t                  inputSize = 10;
     std::array<int64_t, inputSize> unsorted_array =
         sorting::random_pivot_quick_sort::generateUnsortedArray<inputSize>(
             50, 1000);

@@ -22,7 +22,8 @@
  * @param res large number representation using array
  * @param res_size number of digits in `res`
  */
-int multiply(int x, int res[], int res_size) {
+int
+multiply(int x, int res[], int res_size) {
     // Initialize carry
     int carry = 0;
 
@@ -33,17 +34,17 @@ int multiply(int x, int res[], int res_size) {
 
         // Store last digit of
         // 'prod' in res[]
-        res[i] = prod % 10;
+        res[i]   = prod % 10;
 
         // Put rest in carry
-        carry = prod / 10;
+        carry    = prod / 10;
     }
 
     // Put carry in res and
     // increase result size
     while (carry) {
         res[res_size] = carry % 10;
-        carry = carry / 10;
+        carry         = carry / 10;
         res_size++;
     }
     return res_size;
@@ -53,7 +54,8 @@ int multiply(int x, int res[], int res_size) {
  * @param x base
  * @param n exponent
  */
-void power(int x, int n) {
+void
+power(int x, int n) {
     // printing value "1" for power = 0
     if (n == 0) {
         std::cout << "1";
@@ -62,24 +64,25 @@ void power(int x, int n) {
 
     int res[MAX];
     int res_size = 0;
-    int temp = x;
+    int temp     = x;
 
     // Initialize result
     while (temp != 0) {
         res[res_size++] = temp % 10;
-        temp = temp / 10;
+        temp            = temp / 10;
     }
 
     // Multiply x n times
     // (x^n = x*x*x....n times)
-    for (int i = 2; i <= n; i++) res_size = multiply(x, res, res_size);
+    for (int i = 2; i <= n; i++) { res_size = multiply(x, res, res_size); }
 
     std::cout << x << "^" << n << " = ";
-    for (int i = res_size - 1; i >= 0; i--) std::cout << res[i];
+    for (int i = res_size - 1; i >= 0; i--) { std::cout << res[i]; }
 }
 
 /** Main function */
-int main() {
+int
+main() {
     int exponent, base;
     std::cout << "Enter base ";
     std::cin >> base;

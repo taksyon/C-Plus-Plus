@@ -25,7 +25,8 @@ using qr_algorithm::operator<<;
  *
  * \param[out] A matrix to create (must be pre-allocated in memory)
  */
-void create_matrix(std::valarray<std::valarray<double>> *A) {
+void
+create_matrix(std::valarray<std::valarray<double>>* A) {
     int i, j, tmp, lim2 = LIMS >> 1;
     int N = A->size();
 
@@ -35,8 +36,8 @@ void create_matrix(std::valarray<std::valarray<double>> *A) {
     for (i = 0; i < N; i++) {
         A[0][i][i] = (std::rand() % LIMS) - lim2;
         for (j = i + 1; j < N; j++) {
-            tmp = (std::rand() % LIMS) - lim2;
-            A[0][i][j] = tmp;  // summetrically distribute random values
+            tmp        = (std::rand() % LIMS) - lim2;
+            A[0][i][j] = tmp; // summetrically distribute random values
             A[0][j][i] = tmp;
         }
     }
@@ -51,9 +52,10 @@ void create_matrix(std::valarray<std::valarray<double>> *A) {
  * \param[out] OUT output matrix (must be pre-allocated)
  * \returns pointer to resultant matrix
  */
-void mat_mul(const std::valarray<std::valarray<double>> &A,
-             const std::valarray<std::valarray<double>> &B,
-             std::valarray<std::valarray<double>> *OUT) {
+void
+mat_mul(const std::valarray<std::valarray<double>>& A,
+        const std::valarray<std::valarray<double>>& B,
+        std::valarray<std::valarray<double>>*       OUT) {
     int R1 = A.size();
     int C1 = A[0].size();
     int R2 = B.size();
@@ -66,9 +68,7 @@ void mat_mul(const std::valarray<std::valarray<double>> &A,
     for (int i = 0; i < R1; i++) {
         for (int j = 0; j < C2; j++) {
             OUT[0][i][j] = 0.f;
-            for (int k = 0; k < C1; k++) {
-                OUT[0][i][j] += A[i][k] * B[k][j];
-            }
+            for (int k = 0; k < C1; k++) { OUT[0][i][j] += A[i][k] * B[k][j]; }
         }
     }
 }
@@ -95,11 +95,12 @@ namespace qr_algorithm {
  * \param[in] print_intermediates (optional) whether to print intermediate A, Q
  * and R matrices (default = `false`)
  */
-std::valarray<double> eigen_values(std::valarray<std::valarray<double>> *A,
-                                   bool print_intermediates = false) {
-    int rows = A->size();
-    int columns = rows;
-    int counter = 0, num_eigs = rows - 1;
+std::valarray<double>
+eigen_values(std::valarray<std::valarray<double>>* A,
+             bool print_intermediates = false) {
+    int    rows    = A->size();
+    int    columns = rows;
+    int    counter = 0, num_eigs = rows - 1;
     double last_eig = 0;
 
     std::valarray<std::valarray<double>> Q(rows);
@@ -164,7 +165,7 @@ std::valarray<double> eigen_values(std::valarray<std::valarray<double>> *A,
     return eigen_vals;
 }
 
-}  // namespace qr_algorithm
+} // namespace qr_algorithm
 
 /**
  * test function to compute eigen values of a 2x2 matrix
@@ -174,9 +175,13 @@ std::valarray<double> eigen_values(std::valarray<std::valarray<double>> *A,
  * \end{bmatrix}\f]
  * which are approximately, {15.56158, 0.384227}
  */
-void test1() {
-    std::valarray<std::valarray<double>> X = {{5, 7}, {7, 11}};
-    double y[] = {15.56158, 0.384227};  // corresponding y-values
+void
+test1() {
+    std::valarray<std::valarray<double>> X = {
+        {5,  7},
+        {7, 11}
+    };
+    double y[] = {15.56158, 0.384227}; // corresponding y-values
 
     std::cout << "------- Test 1 -------" << std::endl;
     std::valarray<double> eig_vals = qr_algorithm::eigen_values(&X);
@@ -190,7 +195,7 @@ void test1() {
                 std::cout << "(" << eig_vals[j] << ") ";
             }
         }
-        assert(result);  // ensure that i^th expected eigen value was computed
+        assert(result); // ensure that i^th expected eigen value was computed
         std::cout << "found\n";
     }
     std::cout << "Test 1 Passed\n\n";
@@ -207,14 +212,18 @@ void test1() {
  * \end{bmatrix}\f]
  * which are approximately, {9.27648, -9.26948, 2.0181, -1.03516, -5.98994}
  */
-void test2() {
-    std::valarray<std::valarray<double>> X = {{-4, 4, 2, 0, -3},
-                                              {4, -4, 4, -3, -1},
-                                              {2, 4, 4, 3, -3},
-                                              {0, -3, 3, -1, -3},
-                                              {-3, -1, -3, -3, 0}};
-    double y[] = {9.27648, -9.26948, 2.0181, -1.03516,
-                  -5.98994};  // corresponding y-values
+void
+test2() {
+    std::valarray<std::valarray<double>> X = {
+        {-4,  4,  2,  0, -3},
+        { 4, -4,  4, -3, -1},
+        { 2,  4,  4,  3, -3},
+        { 0, -3,  3, -1, -3},
+        {-3, -1, -3, -3,  0}
+    };
+    double y[] = {
+        9.27648, -9.26948, 2.0181, -1.03516,
+        -5.98994}; // corresponding y-values
 
     std::cout << "------- Test 2 -------" << std::endl;
     std::valarray<double> eig_vals = qr_algorithm::eigen_values(&X);
@@ -231,7 +240,7 @@ void test2() {
                 std::cout << "(" << eig_vals[j] << ") ";
             }
         }
-        assert(result);  // ensure that i^th expected eigen value was computed
+        assert(result); // ensure that i^th expected eigen value was computed
         std::cout << "found\n";
     }
     std::cout << "Test 2 Passed\n\n";
@@ -240,11 +249,12 @@ void test2() {
 /**
  * main function
  */
-int main(int argc, char **argv) {
+int
+main(int argc, char** argv) {
     int mat_size = 5;
     if (argc == 2) {
         mat_size = atoi(argv[1]);
-    } else {  // if invalid input argument is given run tests
+    } else { // if invalid input argument is given run tests
         test1();
         test2();
         std::cout << "Usage: ./qr_eigen_values [mat_size]\n";
@@ -263,21 +273,19 @@ int main(int argc, char **argv) {
 
     std::valarray<std::valarray<double>> A(rows);
 
-    for (int i = 0; i < rows; i++) {
-        A[i] = std::valarray<double>(columns);
-    }
+    for (int i = 0; i < rows; i++) { A[i] = std::valarray<double>(columns); }
 
     /* create a random matrix */
     create_matrix(&A);
 
     std::cout << A << "\n";
 
-    clock_t t1 = clock();
+    clock_t               t1         = clock();
     std::valarray<double> eigen_vals = qr_algorithm::eigen_values(&A);
     double dtime = static_cast<double>(clock() - t1) / CLOCKS_PER_SEC;
 
     std::cout << "Eigen vals: ";
-    for (i = 0; i < mat_size; i++) std::cout << eigen_vals[i] << "\t";
+    for (i = 0; i < mat_size; i++) { std::cout << eigen_vals[i] << "\t"; }
     std::cout << "\nTime taken to compute: " << dtime << " sec\n";
 
     return 0;

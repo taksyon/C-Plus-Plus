@@ -9,12 +9,12 @@
     https://oeis.org/A000108/
  */
 
-#include <cassert>     /// for assert
-#include <cstdint>     /// for std::uint64_t
-#include <cstdlib>     /// for std::size_t
-#include <functional>  /// for std::plus & std::multiplies
-#include <numeric>     /// for std::transform_reduce
-#include <vector>      /// for std::vector
+#include <cassert>    /// for assert
+#include <cstdint>    /// for std::uint64_t
+#include <cstdlib>    /// for std::size_t
+#include <functional> /// for std::plus & std::multiplies
+#include <numeric>    /// for std::transform_reduce
+#include <vector>     /// for std::vector
 
 /**
  * @brief computes and caches Catalan numbers
@@ -23,28 +23,32 @@ class catalan_numbers {
     using value_type = std::uint64_t;
     std::vector<value_type> known{1, 1};
 
-    value_type compute_next() {
+    value_type
+    compute_next() {
         return std::transform_reduce(known.begin(), known.end(), known.rbegin(),
                                      static_cast<value_type>(0), std::plus<>(),
                                      std::multiplies<>());
     }
 
-    void add() { known.push_back(this->compute_next()); }
+    void
+    add() {
+        known.push_back(this->compute_next());
+    }
 
- public:
+  public:
     /**
      * @brief computes the n-th Catalan number and updates the cache.
      * @return the n-th Catalan number
      */
-    value_type get(std::size_t n) {
-        while (known.size() <= n) {
-            this->add();
-        }
+    value_type
+    get(std::size_t n) {
+        while (known.size() <= n) { this->add(); }
         return known[n];
     }
 };
 
-void test_catalan_numbers_up_to_20() {
+void
+test_catalan_numbers_up_to_20() {
     // data verified with https://oeis.org/A000108/
     catalan_numbers cn;
     assert(cn.get(0) == 1ULL);
@@ -70,13 +74,15 @@ void test_catalan_numbers_up_to_20() {
     assert(cn.get(20) == 6564120420ULL);
 }
 
-void test_catalan_numbers_25() {
+void
+test_catalan_numbers_25() {
     // data verified with https://oeis.org/A000108/
     catalan_numbers cn;
     assert(cn.get(25) == 4861946401452ULL);
 }
 
-int main() {
+int
+main() {
     test_catalan_numbers_up_to_20();
     test_catalan_numbers_25();
 }

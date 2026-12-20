@@ -1,15 +1,17 @@
-#include <cassert>   /// for assert
-#include <iostream>  /// for std::cout
-
 #include "./queue.hpp"
 
+#include <cassert>  /// for assert
+#include <iostream> /// for std::cout
+
 template <typename T>
-void testConstructedQueueIsEmpty() {
+void
+testConstructedQueueIsEmpty() {
     const queue<T> curQueue;
     assert(curQueue.isEmptyQueue());
 }
 
-void testEnQueue() {
+void
+testEnQueue() {
     queue<int> curQueue;
     curQueue.enQueue(10);
     assert(curQueue.toVector() == std::vector<int>({10}));
@@ -20,7 +22,8 @@ void testEnQueue() {
     assert(curQueue.toVector() == std::vector<int>({10, 20, 30, 40}));
 }
 
-void testDeQueue() {
+void
+testDeQueue() {
     queue<int> curQueue;
     curQueue.enQueue(10);
     curQueue.enQueue(20);
@@ -36,7 +39,8 @@ void testDeQueue() {
     assert(curQueue.isEmptyQueue());
 }
 
-void testFront() {
+void
+testFront() {
     queue<int> curQueue;
     curQueue.enQueue(10);
     assert(curQueue.front() == 10);
@@ -44,7 +48,8 @@ void testFront() {
     assert(curQueue.front() == 10);
 }
 
-void testQueueAfterClearIsEmpty() {
+void
+testQueueAfterClearIsEmpty() {
     queue<int> curQueue;
     curQueue.enQueue(10);
     curQueue.enQueue(20);
@@ -53,29 +58,28 @@ void testQueueAfterClearIsEmpty() {
     assert(curQueue.isEmptyQueue());
 }
 
-void testFrontThrowsAnInvalidArgumentWhenQueueEmpty() {
+void
+testFrontThrowsAnInvalidArgumentWhenQueueEmpty() {
     const queue<int> curQueue;
-    bool wasException = false;
+    bool             wasException = false;
     try {
         curQueue.front();
-    } catch (const std::invalid_argument&) {
-        wasException = true;
-    }
+    } catch (const std::invalid_argument&) { wasException = true; }
     assert(wasException);
 }
 
-void testDeQueueThrowsAnInvalidArgumentWhenQueueEmpty() {
+void
+testDeQueueThrowsAnInvalidArgumentWhenQueueEmpty() {
     queue<int> curQueue;
-    bool wasException = false;
+    bool       wasException = false;
     try {
         curQueue.deQueue();
-    } catch (const std::invalid_argument&) {
-        wasException = true;
-    }
+    } catch (const std::invalid_argument&) { wasException = true; }
     assert(wasException);
 }
 
-int main() {
+int
+main() {
     testConstructedQueueIsEmpty<int>();
     testConstructedQueueIsEmpty<double>();
     testConstructedQueueIsEmpty<std::vector<long double>>();

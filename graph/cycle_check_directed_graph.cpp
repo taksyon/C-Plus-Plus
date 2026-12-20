@@ -8,13 +8,13 @@
  */
 
 #include <cstdint>
-#include <iostream>     // for std::cout
-#include <map>          // for std::map
-#include <queue>        // for std::queue
-#include <stdexcept>    // for throwing errors
-#include <type_traits>  // for std::remove_reference
-#include <utility>      // for std::move
-#include <vector>       // for std::vector
+#include <iostream>    // for std::cout
+#include <map>         // for std::map
+#include <queue>       // for std::queue
+#include <stdexcept>   // for throwing errors
+#include <type_traits> // for std::remove_reference
+#include <utility>     // for std::move
+#include <vector>      // for std::vector
 
 /**
  * Implementation of non-weighted directed edge of a graph.
@@ -26,11 +26,11 @@ struct Edge {
     unsigned int src;
     unsigned int dest;
 
-    Edge() = delete;
-    ~Edge() = default;
-    Edge(Edge&&) = default;
-    Edge& operator=(Edge&&) = default;
-    Edge(Edge const&) = default;
+    Edge()                       = delete;
+    ~Edge()                      = default;
+    Edge(Edge&&)                 = default;
+    Edge& operator=(Edge&&)      = default;
+    Edge(Edge const&)            = default;
     Edge& operator=(Edge const&) = default;
 
     /** Set the source and destination of the vertex.
@@ -53,12 +53,13 @@ using AdjList = std::map<unsigned int, std::vector<unsigned int>>;
  * respectively. The vertices are labelled 0 - (m_vertices - 1).
  */
 class Graph {
- public:
-    Graph() : m_adjList({}) {}
-    ~Graph() = default;
-    Graph(Graph&&) = default;
-    Graph& operator=(Graph&&) = default;
-    Graph(Graph const&) = default;
+  public:
+    Graph()
+        : m_adjList({}) {}
+    ~Graph()                       = default;
+    Graph(Graph&&)                 = default;
+    Graph& operator=(Graph&&)      = default;
+    Graph(Graph const&)            = default;
     Graph& operator=(Graph const&) = default;
 
     /** Create a graph from vertices and adjacency list.
@@ -101,14 +102,18 @@ class Graph {
      *
      * @return const reference to the adjacency list
      */
-    std::remove_reference<AdjList>::type const& getAdjList() const {
+    std::remove_reference<AdjList>::type const&
+    getAdjList() const {
         return m_adjList;
     }
 
     /**
      * @return number of vertices in the graph.
      */
-    unsigned int getVertices() const { return m_vertices; }
+    unsigned int
+    getVertices() const {
+        return m_vertices;
+    }
 
     /** Add vertices in the graph.
      *
@@ -116,13 +121,17 @@ class Graph {
      * default.
      *
      */
-    void addVertices(unsigned int num = 1) { m_vertices += num; }
+    void
+    addVertices(unsigned int num = 1) {
+        m_vertices += num;
+    }
 
     /** Add an edge in the graph.
      *
      * @param edge that needs to be added.
      */
-    void addEdge(Edge const& edge) {
+    void
+    addEdge(Edge const& edge) {
         if (edge.src >= m_vertices || edge.dest >= m_vertices) {
             throw std::range_error("Either src or dest of edge out of range");
         }
@@ -134,7 +143,8 @@ class Graph {
      * @param source is source vertex of the edge.
      * @param destination is the destination vertex of the edge.
      */
-    void addEdge(unsigned int source, unsigned int destination) {
+    void
+    addEdge(unsigned int source, unsigned int destination) {
         if (source >= m_vertices || destination >= m_vertices) {
             throw std::range_error(
                 "Either source or destination of edge out of range");
@@ -142,9 +152,9 @@ class Graph {
         m_adjList[source].emplace_back(destination);
     }
 
- private:
+  private:
     unsigned int m_vertices = 0;
-    AdjList m_adjList;
+    AdjList      m_adjList;
 };
 
 /**
@@ -157,7 +167,7 @@ class Graph {
  * - isCyclidBFS used BFS traversal method to check for cycle in a graph.
  */
 class CycleCheck {
- private:
+  private:
     enum nodeStates : uint8_t { not_visited = 0, in_stack, visited };
 
     /** Helper function of "isCyclicDFS".
@@ -168,15 +178,17 @@ class CycleCheck {
      *
      * @return true if graph has a cycle, else false.
      */
-    static bool isCyclicDFSHelper(AdjList const& adjList,
-                                  std::vector<nodeStates>* state,
-                                  unsigned int node) {
+    static
+    bool
+    isCyclicDFSHelper(AdjList const&           adjList,
+                      std::vector<nodeStates>* state,
+                      unsigned int             node) {
         // Add node "in_stack" state.
         (*state)[node] = in_stack;
 
         // If the node has children, then recursively visit all children of the
         // node.
-        auto const it = adjList.find(node);
+        auto const it  = adjList.find(node);
         if (it != adjList.end()) {
             for (auto child : it->second) {
                 // If state of child node is "not_visited", evaluate that child
@@ -202,7 +214,7 @@ class CycleCheck {
         return false;
     }
 
- public:
+  public:
     /** Driver function to check if a graph has a cycle.
      *
      * This function uses DFS to check for cycle in the graph.
@@ -210,7 +222,9 @@ class CycleCheck {
      * @param graph which needs to be evaluated for the presence of cycle.
      * @return true if a cycle is detected, else false.
      */
-    static bool isCyclicDFS(Graph const& graph) {
+    static
+    bool
+    isCyclicDFS(Graph const& graph) {
         auto vertices = graph.getVertices();
 
         /** State of the node.
@@ -247,26 +261,24 @@ class CycleCheck {
      * @param graph which needs to be evaluated for the presence of cycle.
      * @return true if a cycle is detected, else false.
      */
-    static bool isCyclicBFS(Graph const& graph) {
+    static
+    bool
+    isCyclicBFS(Graph const& graph) {
         auto graphAjdList = graph.getAdjList();
-        auto vertices = graph.getVertices();
+        auto vertices     = graph.getVertices();
 
         std::vector<unsigned int> indegree(vertices, 0);
         // Calculate the indegree i.e. the number of incident edges to the node.
         for (auto const& list : graphAjdList) {
             auto children = list.second;
-            for (auto const& child : children) {
-                indegree[child]++;
-            }
+            for (auto const& child : children) { indegree[child]++; }
         }
 
         std::queue<unsigned int> can_be_solved;
         for (unsigned int node = 0; node < vertices; node++) {
             // If a node doesn't have any input edges, then that node will
             // definately not result in a cycle and can be visited safely.
-            if (!indegree[node]) {
-                can_be_solved.emplace(node);
-            }
+            if (!indegree[node]) { can_be_solved.emplace(node); }
         }
 
         // Vertices that need to be traversed.
@@ -302,9 +314,16 @@ class CycleCheck {
 /**
  * Main function.
  */
-int main() {
+int
+main() {
     // Instantiate the graph.
-    Graph g(7, std::vector<Edge>{{0, 1}, {1, 2}, {2, 0}, {2, 5}, {3, 5}});
+    Graph g(7, std::vector<Edge>{
+                   {0, 1},
+                   {1, 2},
+                   {2, 0},
+                   {2, 5},
+                   {3, 5}
+    });
     // Check for cycle using BFS method.
     std::cout << CycleCheck::isCyclicBFS(g) << '\n';
 

@@ -17,10 +17,10 @@
  * @author [Qannaf AL-SAHMI](https://github.com/Qannaf)
  */
 
-#include <cassert>   /// for assert
-#include <cstdlib>   /// for std::rand
-#include <iostream>  /// for IO operations
-#include <vector>    /// for std::vector
+#include <cassert>  /// for assert
+#include <cstdlib>  /// for std::rand
+#include <iostream> /// for IO operations
+#include <vector>   /// for std::vector
 
 /**
  * @namespace math
@@ -44,27 +44,28 @@ using Point = struct {
  * point structure (coded above).
  * @return  an estimate of the number π.
  */
-double approximate_pi(const std::vector<Point> &pts) {
-    double count = 0;  // Points in circle
+double
+approximate_pi(const std::vector<Point>& pts) {
+    double count = 0; // Points in circle
     for (Point p : pts) {
-        if ((p.x * p.x) + (p.y * p.y) <= 1) {
-            count++;
-        }
+        if ((p.x * p.x) + (p.y * p.y) <= 1) { count++; }
     }
     return 4.0 * count / static_cast<double>(pts.size());
 }
-}  // namespace math
+} // namespace math
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void tests() {
+static
+void
+tests() {
     std::vector<math::Point> rands;
     for (std::size_t i = 0; i < 100000; i++) {
         math::Point p;
-        p.x = rand() / static_cast<double>(RAND_MAX);  // 0 <= x <= 1
-        p.y = rand() / static_cast<double>(RAND_MAX);  // 0 <= y <= 1
+        p.x = rand() / static_cast<double>(RAND_MAX); // 0 <= x <= 1
+        p.y = rand() / static_cast<double>(RAND_MAX); // 0 <= y <= 1
         rands.push_back(p);
     }
     assert(math::approximate_pi(rands) > 3.135);
@@ -77,7 +78,8 @@ static void tests() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    tests();  // run self-test implementations
+int
+main() {
+    tests(); // run self-test implementations
     return 0;
 }

@@ -18,10 +18,10 @@
  * @see dsu_union_rank.cpp
  */
 
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for IO operations
-#include <vector>    /// for std::vector
+#include <iostream> /// for IO operations
+#include <vector>   /// for std::vector
 
 using std::cout;
 using std::endl;
@@ -32,13 +32,13 @@ using std::vector;
  * @param n number of elements
  */
 class dsu {
- private:
-    vector<uint64_t> p;           ///< keeps track of the parent of ith element
-    vector<uint64_t> depth;       ///< tracks the depth(rank) of i in the tree
-    vector<uint64_t> setSize;     ///< size of each chunk(set)
-    vector<uint64_t> maxElement;  ///< maximum of each set to which i belongs to
-    vector<uint64_t> minElement;  ///< minimum of each set to which i belongs to
- public:
+  private:
+    vector<uint64_t> p;          ///< keeps track of the parent of ith element
+    vector<uint64_t> depth;      ///< tracks the depth(rank) of i in the tree
+    vector<uint64_t> setSize;    ///< size of each chunk(set)
+    vector<uint64_t> maxElement; ///< maximum of each set to which i belongs to
+    vector<uint64_t> minElement; ///< minimum of each set to which i belongs to
+  public:
     /**
      * @brief contructor for initialising all data members.
      * @param n number of elements
@@ -46,23 +46,19 @@ class dsu {
     explicit dsu(uint64_t n) {
         p.assign(n, 0);
         /// initially, all of them are their own parents
-        for (uint64_t i = 0; i < n; i++) {
-            p[i] = i;
-        }
+        for (uint64_t i = 0; i < n; i++) { p[i] = i; }
         /// initially all have depth are equals to zero
         depth.assign(n, 0);
         maxElement.assign(n, 0);
         minElement.assign(n, 0);
         for (uint64_t i = 0; i < n; i++) {
-            depth[i] = 0;
+            depth[i]      = 0;
             maxElement[i] = i;
             minElement[i] = i;
         }
         setSize.assign(n, 0);
         /// initially set size will be equals to one
-        for (uint64_t i = 0; i < n; i++) {
-            setSize[i] = 1;
-        }
+        for (uint64_t i = 0; i < n; i++) { setSize[i] = 1; }
     }
 
     /**
@@ -71,11 +67,10 @@ class dsu {
      * @param i element of some set
      * @returns representative of the set to which i belongs to.
      */
-    uint64_t findSet(uint64_t i) {
+    uint64_t
+    findSet(uint64_t i) {
         /// using path compression
-        if (p[i] == i) {
-            return i;
-        }
+        if (p[i] == i) { return i; }
         return (p[i] = findSet(p[i]));
     }
     /**
@@ -85,11 +80,10 @@ class dsu {
      * @param j element of some set
      * @returns void
      */
-    void UnionSet(uint64_t i, uint64_t j) {
+    void
+    UnionSet(uint64_t i, uint64_t j) {
         /// check if both belongs to the same set or not
-        if (isSame(i, j)) {
-            return;
-        }
+        if (isSame(i, j)) { return; }
 
         // we find the representative of the i and j
         uint64_t x = findSet(i);
@@ -97,16 +91,12 @@ class dsu {
 
         /// always keeping the min as x
         /// shallow tree
-        if (depth[x] > depth[y]) {
-            std::swap(x, y);
-        }
+        if (depth[x] > depth[y]) { std::swap(x, y); }
         /// making the shallower root's parent the deeper root
         p[x] = y;
 
         /// if same depth, then increase one's depth
-        if (depth[x] == depth[y]) {
-            depth[y]++;
-        }
+        if (depth[x] == depth[y]) { depth[y]++; }
         /// total size of the resultant set
         setSize[y] += setSize[x];
         /// changing the maximum elements
@@ -121,10 +111,9 @@ class dsu {
      * @returns `true` if element `i` and `j` ARE in the same set
      * @returns `false` if element `i` and `j` are NOT in same set
      */
-    bool isSame(uint64_t i, uint64_t j) {
-        if (findSet(i) == findSet(j)) {
-            return true;
-        }
+    bool
+    isSame(uint64_t i, uint64_t j) {
+        if (findSet(i) == findSet(j)) { return true; }
         return false;
     }
     /**
@@ -133,7 +122,8 @@ class dsu {
      * @param i element of some set
      * @returns void
      */
-    vector<uint64_t> get(uint64_t i) {
+    vector<uint64_t>
+    get(uint64_t i) {
         vector<uint64_t> ans;
         ans.push_back(get_min(i));
         ans.push_back(get_max(i));
@@ -146,37 +136,48 @@ class dsu {
      * @param i element of some set
      * @returns size of the set to which i belongs to
      */
-    uint64_t size(uint64_t i) { return setSize[findSet(i)]; }
+    uint64_t
+    size(uint64_t i) {
+        return setSize[findSet(i)];
+    }
     /**
      * @brief A utility function that returns the max element of the set to
      * which i belongs to
      * @param i element of some set
      * @returns maximum of the set to which i belongs to
      */
-    uint64_t get_max(uint64_t i) { return maxElement[findSet(i)]; }
+    uint64_t
+    get_max(uint64_t i) {
+        return maxElement[findSet(i)];
+    }
     /**
      * @brief A utility function that returns the min element of the set to
      * which i belongs to
      * @param i element of some set
      * @returns minimum of the set to which i belongs to
      */
-    uint64_t get_min(uint64_t i) { return minElement[findSet(i)]; }
+    uint64_t
+    get_min(uint64_t i) {
+        return minElement[findSet(i)];
+    }
 };
 
 /**
  * @brief Self-test implementations, 1st test
  * @returns void
  */
-static void test1() {
+static
+void
+test1() {
     // the minimum, maximum, and size of the set
-    uint64_t n = 10;  ///< number of items
-    dsu d(n + 1);     ///< object of class disjoint sets
+    uint64_t n = 10;   ///< number of items
+    dsu      d(n + 1); ///< object of class disjoint sets
     // set 1
-    d.UnionSet(1, 2);  // performs union operation on 1 and 2
-    d.UnionSet(1, 4);  // performs union operation on 1 and 4
+    d.UnionSet(1, 2);                     // performs union operation on 1 and 2
+    d.UnionSet(1, 4);                     // performs union operation on 1 and 4
     vector<uint64_t> ans = {1, 4, 3};
     for (uint64_t i = 0; i < ans.size(); i++) {
-        assert(d.get(4).at(i) == ans[i]);  // makes sure algorithm works fine
+        assert(d.get(4).at(i) == ans[i]); // makes sure algorithm works fine
     }
     cout << "1st test passed!" << endl;
 }
@@ -184,17 +185,19 @@ static void test1() {
  * @brief Self-implementations, 2nd test
  * @returns void
  */
-static void test2() {
+static
+void
+test2() {
     // the minimum, maximum, and size of the set
-    uint64_t n = 10;  ///< number of items
-    dsu d(n + 1);     ///< object of class disjoint sets
+    uint64_t n = 10;   ///< number of items
+    dsu      d(n + 1); ///< object of class disjoint sets
     // set 1
     d.UnionSet(3, 5);
     d.UnionSet(5, 6);
     d.UnionSet(5, 7);
     vector<uint64_t> ans = {3, 7, 4};
     for (uint64_t i = 0; i < ans.size(); i++) {
-        assert(d.get(3).at(i) == ans[i]);  // makes sure algorithm works fine
+        assert(d.get(3).at(i) == ans[i]); // makes sure algorithm works fine
     }
     cout << "2nd test passed!" << endl;
 }
@@ -203,12 +206,13 @@ static void test2() {
  * @brief Main function
  * @returns 0 on exit
  * */
-int main() {
-    uint64_t n = 10;  ///< number of items
-    dsu d(n + 1);     ///< object of class disjoint sets
+int
+main() {
+    uint64_t n = 10;   ///< number of items
+    dsu      d(n + 1); ///< object of class disjoint sets
 
-    test1();  // run 1st test case
-    test2();  // run 2nd test case
+    test1();           // run 1st test case
+    test2();           // run 2nd test case
 
     return 0;
 }

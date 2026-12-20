@@ -37,14 +37,14 @@
 #include <vector>
 
 /** Maximum number of iterations to learn */
-constexpr int MAX_ITER = 500;  // INT_MAX
+constexpr int MAX_ITER = 500; // INT_MAX
 
 /** \namespace machine_learning
  * \brief Machine learning algorithms
  */
 namespace machine_learning {
 class adaline {
- public:
+  public:
     /**
      * Default constructor
      * \param[in] num_features number of features present
@@ -52,7 +52,8 @@ class adaline {
      * \param[in] convergence accuracy (optional,
      * default=\f$1\times10^{-5}\f$)
      */
-    explicit adaline(int num_features, const double eta = 0.01f,
+    explicit adaline(int          num_features,
+                     const double eta      = 0.01f,
                      const double accuracy = 1e-5)
         : eta(eta), accuracy(accuracy) {
         if (eta <= 0) {
@@ -63,23 +64,23 @@ class adaline {
 
         weights = std::vector<double>(
             num_features +
-            1);  // additional weight is for the constant bias term
+            1); // additional weight is for the constant bias term
 
         // initialize with random weights in the range [-50, 49]
-        for (double &weight : weights) weight = 1.f;
+        for (double& weight : weights) { weight = 1.f; }
         // weights[i] = (static_cast<double>(std::rand() % 100) - 50);
     }
 
     /**
      * Operator to print the weights of the model
      */
-    friend std::ostream &operator<<(std::ostream &out, const adaline &ada) {
+    friend
+    std::ostream&
+    operator<<(std::ostream& out, const adaline& ada) {
         out << "<";
         for (int i = 0; i < ada.weights.size(); i++) {
             out << ada.weights[i];
-            if (i < ada.weights.size() - 1) {
-                out << ", ";
-            }
+            if (i < ada.weights.size() - 1) { out << ", "; }
         }
         out << ">";
         return out;
@@ -92,21 +93,20 @@ class adaline {
      * applying activation function (optional, `nullptr` to ignore) \returns
      * model prediction output
      */
-    int predict(const std::vector<double> &x, double *out = nullptr) {
-        if (!check_size_match(x)) {
-            return 0;
-        }
+    int
+    predict(const std::vector<double>& x, double* out = nullptr) {
+        if (!check_size_match(x)) { return 0; }
 
-        double y = weights.back();  // assign bias value
+        double y = weights.back(); // assign bias value
 
         // for (int i = 0; i < x.size(); i++) y += x[i] * weights[i];
-        y = std::inner_product(x.begin(), x.end(), weights.begin(), y);
+        y        = std::inner_product(x.begin(), x.end(), weights.begin(), y);
 
-        if (out != nullptr) {  // if out variable is provided
+        if (out != nullptr) { // if out variable is provided
             *out = y;
         }
 
-        return activation(y);  // quantizer: apply ADALINE threshold function
+        return activation(y); // quantizer: apply ADALINE threshold function
     }
 
     /**
@@ -116,21 +116,20 @@ class adaline {
      * \param[in] y known output value
      * \returns correction factor
      */
-    double fit(const std::vector<double> &x, const int &y) {
-        if (!check_size_match(x)) {
-            return 0;
-        }
+    double
+    fit(const std::vector<double>& x, const int& y) {
+        if (!check_size_match(x)) { return 0; }
 
         /* output of the model with current weights */
-        int p = predict(x);
-        int prediction_error = y - p;  // error in estimation
+        int    p                 = predict(x);
+        int    prediction_error  = y - p; // error in estimation
         double correction_factor = eta * prediction_error;
 
         /* update each weight, the last weight is the bias term */
         for (int i = 0; i < x.size(); i++) {
             weights[i] += correction_factor * x[i];
         }
-        weights[x.size()] += correction_factor;  // update bias
+        weights[x.size()] += correction_factor; // update bias
 
         return correction_factor;
     }
@@ -142,11 +141,12 @@ class adaline {
      * \param[in] y known output value for each feature vector
      */
     template <size_t N>
-    void fit(std::array<std::vector<double>, N> const &X,
-             std::array<int, N> const &Y) {
+    void
+    fit(std::array<std::vector<double>, N> const& X,
+        std::array<int, N> const&                 Y) {
         double avg_pred_error = 1.f;
 
-        int iter = 0;
+        int iter              = 0;
         for (iter = 0; (iter < MAX_ITER) && (avg_pred_error > accuracy);
              iter++) {
             avg_pred_error = 0.f;
@@ -183,9 +183,12 @@ class adaline {
      * @param x input value to apply activation on
      * @return activation output
      */
-    int activation(double x) { return x > 0 ? 1 : -1; }
+    int
+    activation(double x) {
+        return x > 0 ? 1 : -1;
+    }
 
- private:
+  private:
     /**
      * convenient function to check if input feature vector size matches the
      * model weights size
@@ -193,7 +196,8 @@ class adaline {
      * \returns `true` size matches
      * \returns `false` size does not match
      */
-    bool check_size_match(const std::vector<double> &x) {
+    bool
+    check_size_match(const std::vector<double>& x) {
         if (x.size() != (weights.size() - 1)) {
             std::cerr << __func__ << ": "
                       << "Number of features in x does not match the feature "
@@ -204,12 +208,12 @@ class adaline {
         return true;
     }
 
-    const double eta;             ///< learning rate of the algorithm
-    const double accuracy;        ///< model fit convergence accuracy
+    const double        eta;      ///< learning rate of the algorithm
+    const double        accuracy; ///< model fit convergence accuracy
     std::vector<double> weights;  ///< weights of the neural network
 };
 
-}  // namespace machine_learning
+} // namespace machine_learning
 
 using machine_learning::adaline;
 
@@ -221,10 +225,11 @@ using machine_learning::adaline;
  * Note that each point is defined by 2 values or 2 features.
  * \param[in] eta learning rate (optional, default=0.01)
  */
-void test1(double eta = 0.01) {
-    adaline ada(2, eta);  // 2 features
+void
+test1(double eta = 0.01) {
+    adaline ada(2, eta);                       // 2 features
 
-    const int N = 10;  // number of sample points
+    const int N                          = 10; // number of sample points
 
     std::array<std::vector<double>, N> X = {
         std::vector<double>({0, 1}),   std::vector<double>({1, -2}),
@@ -233,7 +238,7 @@ void test1(double eta = 0.01) {
         std::vector<double>({-7, -3}), std::vector<double>({-8, 5}),
         std::vector<double>({-9, 2}),  std::vector<double>({-10, -15})};
     std::array<int, N> y = {1,  -1, 1, -1, -1,
-                            -1, 1,  1, 1,  -1};  // corresponding y-values
+                            -1, 1,  1, 1,  -1}; // corresponding y-values
 
     std::cout << "------- Test 1 -------" << std::endl;
     std::cout << "Model before fit: " << ada << std::endl;
@@ -259,23 +264,24 @@ void test1(double eta = 0.01) {
  * The function will create random sample points for training and test purposes.
  * \param[in] eta learning rate (optional, default=0.01)
  */
-void test2(double eta = 0.01) {
-    adaline ada(2, eta);  // 2 features
+void
+test2(double eta = 0.01) {
+    adaline ada(2, eta);                    // 2 features
 
-    const int N = 50;  // number of sample points
+    const int N = 50;                       // number of sample points
 
     std::array<std::vector<double>, N> X;
-    std::array<int, N> Y{};  // corresponding y-values
+    std::array<int, N>                 Y{}; // corresponding y-values
 
     // generate sample points in the interval
     // [-range2/100 , (range2-1)/100]
-    int range = 500;          // sample points full-range
-    int range2 = range >> 1;  // sample points half-range
+    int range  = 500;        // sample points full-range
+    int range2 = range >> 1; // sample points half-range
     for (int i = 0; i < N; i++) {
         double x0 = (static_cast<double>(std::rand() % range) - range2) / 100.f;
         double x1 = (static_cast<double>(std::rand() % range) - range2) / 100.f;
-        X[i] = std::vector<double>({x0, x1});
-        Y[i] = (x0 + 3. * x1) > -1 ? 1 : -1;
+        X[i]      = std::vector<double>({x0, x1});
+        Y[i]      = (x0 + 3. * x1) > -1 ? 1 : -1;
     }
 
     std::cout << "------- Test 2 -------" << std::endl;
@@ -310,18 +316,19 @@ void test2(double eta = 0.01) {
  *
  * \param[in] eta learning rate (optional, default=0.01)
  */
-void test3(double eta = 0.01) {
-    adaline ada(6, eta);  // 2 features
+void
+test3(double eta = 0.01) {
+    adaline ada(6, eta);                    // 2 features
 
-    const int N = 100;  // number of sample points
+    const int N = 100;                      // number of sample points
 
     std::array<std::vector<double>, N> X;
-    std::array<int, N> Y{};  // corresponding y-values
+    std::array<int, N>                 Y{}; // corresponding y-values
 
     // generate sample points in the interval
     // [-range2/100 , (range2-1)/100]
-    int range = 200;          // sample points full-range
-    int range2 = range >> 1;  // sample points half-range
+    int range  = 200;        // sample points full-range
+    int range2 = range >> 1; // sample points half-range
     for (int i = 0; i < N; i++) {
         double x0 = (static_cast<double>(std::rand() % range) - range2) / 100.f;
         double x1 = (static_cast<double>(std::rand() % range) - range2) / 100.f;
@@ -354,11 +361,12 @@ void test3(double eta = 0.01) {
 }
 
 /** Main function */
-int main(int argc, char **argv) {
-    std::srand(std::time(nullptr));  // initialize random number generator
+int
+main(int argc, char** argv) {
+    std::srand(std::time(nullptr)); // initialize random number generator
 
-    double eta = 0.1;  // default value of eta
-    if (argc == 2) {   // read eta value from commandline argument if present
+    double eta = 0.1;               // default value of eta
+    if (argc == 2) { // read eta value from commandline argument if present
         eta = strtof(argv[1], nullptr);
     }
 

@@ -11,9 +11,9 @@
  * @author [Akshay Gupta](https://github.com/Akshay1910)
  */
 
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for I/O operations
+#include <iostream> /// for I/O operations
 /**
  * @namespace
  * @brief Mathematical algorithms
@@ -26,22 +26,21 @@ namespace math {
  * @warning Maximum value for the parameter is 20 as 21!
  * cannot be represented in 64 bit unsigned int
  */
-uint64_t factorial(uint8_t n) {
-    if (n > 20) {
-        throw std::invalid_argument("maximum value is 20\n");
-    }
-    if (n == 0) {
-        return 1;
-    }
+uint64_t
+factorial(uint8_t n) {
+    if (n > 20) { throw std::invalid_argument("maximum value is 20\n"); }
+    if (n == 0) { return 1; }
     return n * factorial(n - 1);
 }
-}  // namespace math
+} // namespace math
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void tests() {
+static
+void
+tests() {
     assert(math::factorial(1) == 1);
     assert(math::factorial(0) == 1);
     assert(math::factorial(5) == 120);
@@ -54,7 +53,8 @@ static void tests() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    tests();  // run self-test implementations
+int
+main() {
+    tests(); // run self-test implementations
     return 0;
 }

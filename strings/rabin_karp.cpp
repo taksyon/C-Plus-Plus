@@ -8,12 +8,12 @@
 #include <cmath>
 #include <iostream>
 #ifdef _MSC_VER
-#include <string>  // use this for MS Visucal C++
+#include <string> // use this for MS Visucal C++
 #else
 #include <cstring>
 #endif
 
-#define PRIME 5  ///< Prime modulus for hash functions
+#define PRIME 5 ///< Prime modulus for hash functions
 
 namespace string_search {
 /**
@@ -22,7 +22,8 @@ namespace string_search {
  * \param[in] n length of substring to hash
  * \returns hash integer
  */
-int64_t create_hash(const std::string& s, int n) {
+int64_t
+create_hash(const std::string& s, int n) {
     int64_t result = 0;
     for (int i = 0; i < n; ++i) {
         result += (int64_t)(s[i] * (int64_t)pow(PRIME, i));
@@ -39,8 +40,12 @@ int64_t create_hash(const std::string& s, int n) {
  * \param[in] patLength length of substring to hash
  * \returns new hash integer
  */
-int64_t recalculate_hash(const std::string& s, int old_index, int new_index,
-                         int64_t old_hash, int patLength) {
+int64_t
+recalculate_hash(const std::string& s,
+                 int                old_index,
+                 int                new_index,
+                 int64_t            old_hash,
+                 int                patLength) {
     int64_t new_hash = old_hash - s[old_index];
     new_hash /= PRIME;
     new_hash += (int64_t)(s[new_index] * (int64_t)pow(PRIME, patLength - 1));
@@ -57,15 +62,16 @@ int64_t recalculate_hash(const std::string& s, int old_index, int new_index,
  * \returns `false` if pattern was not found
  * @note can this be replaced by std::string::compare?
  */
-bool check_if_equal(const std::string& str1, const std::string& str2,
-                    int start1, int end1, int start2, int end2) {
-    if (end1 - start1 != end2 - start2) {
-        return false;
-    }
+bool
+check_if_equal(const std::string& str1,
+               const std::string& str2,
+               int                start1,
+               int                end1,
+               int                start2,
+               int                end2) {
+    if (end1 - start1 != end2 - start2) { return false; }
     while (start1 <= end1 && start2 <= end2) {
-        if (str1[start1] != str2[start2]) {
-            return false;
-        }
+        if (str1[start1] != str2[start2]) { return false; }
         start1++;
         start2++;
     }
@@ -80,7 +86,8 @@ bool check_if_equal(const std::string& str1, const std::string& str2,
  *  @return -1 if pattern not found
  */
 
-int rabin_karp(const std::string& str, const std::string& pat) {
+int
+rabin_karp(const std::string& str, const std::string& pat) {
     int64_t pat_hash = create_hash(pat, pat.size());
     int64_t str_hash = create_hash(str, pat.size());
     for (int i = 0; i <= str.size() - pat.size(); ++i) {
@@ -94,15 +101,16 @@ int rabin_karp(const std::string& str, const std::string& pat) {
                 recalculate_hash(str, i, i + pat.size(), str_hash, pat.size());
         }
     }
-    return -1;  // return -1 if given pattern not found
+    return -1; // return -1 if given pattern not found
 }
 
-}  // namespace string_search
+} // namespace string_search
 
 using string_search::rabin_karp;
 
 /** Main function */
-int main(void) {
+int
+main(void) {
     assert(rabin_karp("helloWorld", "world") == -1);
     assert(rabin_karp("helloWorld", "World") == 5);
     assert(rabin_karp("this_is_c++", "c++") == 8);

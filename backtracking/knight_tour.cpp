@@ -13,8 +13,8 @@
  * @author [Nikhil Arora](https://github.com/nikhilarora068)
  * @author [David Leal](https://github.com/Panquesito7)
  */
-#include <array>     /// for std::array
-#include <iostream>  /// for IO operations
+#include <array>    /// for std::array
+#include <iostream> /// for IO operations
 
 /**
  * @namespace backtracking
@@ -37,7 +37,8 @@ namespace knight_tour {
  * @returns `false` if ....
  */
 template <size_t V>
-bool issafe(int x, int y, const std::array<std::array<int, V>, V> &sol) {
+bool
+issafe(int x, int y, const std::array<std::array<int, V>, V>& sol) {
     return (x < V && x >= 0 && y < V && y >= 0 && sol[x][y] == -1);
 }
 
@@ -54,13 +55,16 @@ bool issafe(int x, int y, const std::array<std::array<int, V>, V> &sol) {
  * @returns `false` if solution does not exist
  */
 template <size_t V>
-bool solve(int x, int y, int mov, std::array<std::array<int, V>, V> &sol,
-           const std::array<int, V> &xmov, std::array<int, V> &ymov) {
+bool
+solve(int                                x,
+      int                                y,
+      int                                mov,
+      std::array<std::array<int, V>, V>& sol,
+      const std::array<int, V>&          xmov,
+      std::array<int, V>&                ymov) {
     int k = 0, xnext = 0, ynext = 0;
 
-    if (mov == V * V) {
-        return true;
-    }
+    if (mov == V * V) { return true; }
 
     for (k = 0; k < V; k++) {
         xnext = x + xmov[k];
@@ -78,37 +82,34 @@ bool solve(int x, int y, int mov, std::array<std::array<int, V>, V> &sol,
     }
     return false;
 }
-}  // namespace knight_tour
-}  // namespace backtracking
+} // namespace knight_tour
+} // namespace backtracking
 
 /**
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    const int n = 8;
+int
+main() {
+    const int                         n   = 8;
     std::array<std::array<int, n>, n> sol = {0};
 
     int i = 0, j = 0;
     for (i = 0; i < n; i++) {
-        for (j = 0; j < n; j++) {
-            sol[i][j] = -1;
-        }
+        for (j = 0; j < n; j++) { sol[i][j] = -1; }
     }
 
     std::array<int, n> xmov = {2, 1, -1, -2, -2, -1, 1, 2};
     std::array<int, n> ymov = {1, 2, 2, 1, -1, -2, -2, -1};
 
-    sol[0][0] = 0;
+    sol[0][0]               = 0;
 
     bool flag = backtracking::knight_tour::solve<n>(0, 0, 1, sol, xmov, ymov);
     if (flag == false) {
         std::cout << "Error: Solution does not exist\n";
     } else {
         for (i = 0; i < n; i++) {
-            for (j = 0; j < n; j++) {
-                std::cout << sol[i][j] << "  ";
-            }
+            for (j = 0; j < n; j++) { std::cout << sol[i][j] << "  "; }
             std::cout << "\n";
         }
     }

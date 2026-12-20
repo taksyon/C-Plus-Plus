@@ -26,14 +26,15 @@
  */
 #define _target 10
 
-#define MAX 10000000  ///< Maximum length of array
+#define MAX 10000000 ///< Maximum length of array
 
 /**
  * get_input function is to receive input from standard IO
  * @todo @christianbender Get input from STDIO or write input to memory as done
  * above.
  */
-void get_input() {}
+void
+get_input() {}
 
 /**
  * This is the iterative method of the ternary search which returns the index of
@@ -45,13 +46,14 @@ void get_input() {}
  * \returns index where the target value was found
  * \returns -1 if target value not found
  */
-int it_ternary_search(int left, int right, int A[], int target) {
+int
+it_ternary_search(int left, int right, int A[], int target) {
     while (1) {
         if (left < right) {
             if (right - left < absolutePrecision) {
-                for (int i = left; i <= right; i++)
-                    if (A[i] == target)
-                        return i;
+                for (int i = left; i <= right; i++) {
+                    if (A[i] == target) { return i; }
+                }
 
                 return -1;
             }
@@ -59,18 +61,21 @@ int it_ternary_search(int left, int right, int A[], int target) {
             int oneThird = (left + right) / 3 + 1;
             int twoThird = (left + right) * 2 / 3 + 1;
 
-            if (A[oneThird] == target)
+            if (A[oneThird] == target) {
                 return oneThird;
-            else if (A[twoThird] == target)
+            } else if (A[twoThird] == target) {
                 return twoThird;
+            }
 
-            else if (target > A[twoThird])
+            else if (target > A[twoThird]) {
                 left = twoThird + 1;
-            else if (target < A[oneThird])
+            } else if (target < A[oneThird]) {
                 right = oneThird - 1;
+            }
 
-            else
+            else {
                 left = oneThird + 1, right = twoThird - 1;
+            }
         } else {
             return -1;
         }
@@ -87,12 +92,13 @@ int it_ternary_search(int left, int right, int A[], int target) {
  * \returns index where the target value was found
  * \returns -1 if target value not found
  */
-int rec_ternary_search(int left, int right, int A[], int target) {
+int
+rec_ternary_search(int left, int right, int A[], int target) {
     if (left < right) {
         if (right - left < absolutePrecision) {
-            for (int i = left; i <= right; i++)
-                if (A[i] == target)
-                    return i;
+            for (int i = left; i <= right; i++) {
+                if (A[i] == target) { return i; }
+            }
 
             return -1;
         }
@@ -100,15 +106,15 @@ int rec_ternary_search(int left, int right, int A[], int target) {
         int oneThird = (left + right) / 3 + 1;
         int twoThird = (left + right) * 2 / 3 + 1;
 
-        if (A[oneThird] == target)
-            return oneThird;
-        if (A[twoThird] == target)
-            return twoThird;
+        if (A[oneThird] == target) { return oneThird; }
+        if (A[twoThird] == target) { return twoThird; }
 
-        if (target < A[oneThird])
+        if (target < A[oneThird]) {
             return rec_ternary_search(left, oneThird - 1, A, target);
-        if (target > A[twoThird])
+        }
+        if (target > A[twoThird]) {
             return rec_ternary_search(twoThird + 1, right, A, target);
+        }
 
         return rec_ternary_search(oneThird + 1, twoThird - 1, A, target);
     } else {
@@ -124,15 +130,17 @@ int rec_ternary_search(int left, int right, int A[], int target) {
  * \param[in] A array to search in
  * \param[in] target value to search for
  */
-void ternary_search(int N, int A[], int target) {
+void
+ternary_search(int N, int A[], int target) {
     std::cout << it_ternary_search(0, N - 1, A, target) << '\t';
     std::cout << rec_ternary_search(0, N - 1, A, target) << '\t';
     std::cout << std::endl;
 }
 
 /** Main function */
-int main() {
-    int N = 21;
+int
+main() {
+    int N   = 21;
     int A[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 3, 4, 10};
     get_input();
     ternary_search(N, A, _target);

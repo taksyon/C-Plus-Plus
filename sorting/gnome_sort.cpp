@@ -15,10 +15,10 @@
  * can be \f$O(n)\f$.
  */
 
-#include <algorithm>  // for std::swap
-#include <array>      // for std::array
-#include <cassert>    // for assertions
-#include <iostream>   // for io operations
+#include <algorithm> // for std::swap
+#include <array>     // for std::array
+#include <cassert>   // for assertions
+#include <iostream>  // for io operations
 
 /**
  * @namespace sorting
@@ -31,19 +31,18 @@ namespace sorting {
  * @param size size of given array
  */
 template <typename T>
-void gnomeSort(T *arr, int size) {
+void
+gnomeSort(T* arr, int size) {
     // few easy cases
-    if (size <= 1) {
-        return;
-    }
+    if (size <= 1) { return; }
 
-    int index = 0;  // initialize some variables.
+    int index = 0; // initialize some variables.
     while (index < size) {
         // check for swap
         if ((index == 0) || (arr[index] >= arr[index - 1])) {
             index++;
         } else {
-            std::swap(arr[index], arr[index - 1]);  // swap
+            std::swap(arr[index], arr[index - 1]); // swap
             index--;
         }
     }
@@ -59,41 +58,40 @@ void gnomeSort(T *arr, int size) {
  * @return array with elements sorted
  */
 template <typename T, size_t size>
-std::array<T, size> gnomeSort(std::array<T, size> arr) {
+std::array<T, size>
+gnomeSort(std::array<T, size> arr) {
     // few easy cases
-    if (size <= 1) {
-        return arr;
-    }
+    if (size <= 1) { return arr; }
 
-    int index = 0;  // initialize loop index
+    int index = 0; // initialize loop index
     while (index < size) {
         // check for swap
         if ((index == 0) || (arr[index] >= arr[index - 1])) {
             index++;
         } else {
-            std::swap(arr[index], arr[index - 1]);  // swap
+            std::swap(arr[index], arr[index - 1]); // swap
             index--;
         }
     }
     return arr;
 }
-}  // namespace sorting
+} // namespace sorting
 
 /**
  * Test function
  */
-static void test() {
+static
+void
+test() {
     // Example 1. Creating array of int,
     std::cout << "Test 1 - as a C-array...";
-    const int size = 6;
-    std::array<int, size> arr = {-22, 100, 150, 35, -10, 99};
+    const int             size = 6;
+    std::array<int, size> arr  = {-22, 100, 150, 35, -10, 99};
     sorting::gnomeSort(arr.data(),
-                       size);  // pass array data as a C-style array pointer
+                       size); // pass array data as a C-style array pointer
     assert(std::is_sorted(std::begin(arr), std::end(arr)));
     std::cout << " Passed\n";
-    for (int i = 0; i < size; i++) {
-        std::cout << arr[i] << ", ";
-    }
+    for (int i = 0; i < size; i++) { std::cout << arr[i] << ", "; }
     std::cout << std::endl;
 
     // Example 2. Creating array of doubles.
@@ -102,17 +100,15 @@ static void test() {
     std::array<double, size> sorted_arr = sorting::gnomeSort(double_arr);
     assert(std::is_sorted(std::begin(sorted_arr), std::end(sorted_arr)));
     std::cout << " Passed\n";
-    for (int i = 0; i < size; i++) {
-        std::cout << double_arr[i] << ", ";
-    }
+    for (int i = 0; i < size; i++) { std::cout << double_arr[i] << ", "; }
     std::cout << std::endl;
 
     // Example 3. Creating random array of float.
     std::cout << "\nTest 3 - 200 random numbers as a std::array...";
-    const int size2 = 200;
+    const int                size2 = 200;
     std::array<float, size2> rand_arr{};
 
-    for (auto &a : rand_arr) {
+    for (auto& a : rand_arr) {
         // generate random numbers between -5.0 and 4.99
         a = float(std::rand() % 1000 - 500) / 100.f;
     }
@@ -127,7 +123,8 @@ static void test() {
 /**
  * Our main function with example of sort method.
  */
-int main() {
+int
+main() {
     test();
     return 0;
 }

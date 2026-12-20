@@ -10,9 +10,9 @@
  * @author [Tajmeet Singh](https://github.com/tjgurwara99)
  */
 
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for io operations
+#include <iostream> /// for io operations
 /**
  * @namespace math
  * @brief Mathematical algorithms
@@ -32,9 +32,10 @@ namespace math {
  * @returns ans \f$ \binom{n}{r} \f$
  */
 template <class T>
-T n_choose_r(T n, T r) {
+T
+n_choose_r(T n, T r) {
     if (r > n / 2) {
-        r = n - r;  // Because of the fact that  nCr(n, r) == nCr(n, n - r)
+        r = n - r; // Because of the fact that  nCr(n, r) == nCr(n, n - r)
     }
     T ans = 1;
     for (int i = 1; i <= r; i++) {
@@ -43,13 +44,15 @@ T n_choose_r(T n, T r) {
     }
     return ans;
 }
-}  // namespace math
+} // namespace math
 
 /**
  * @brief Test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // First test on 5 choose 2
     uint8_t t = math::n_choose_r(5, 2);
     assert(((void)"10 is the answer but function says otherwise.\n", t == 10));
@@ -75,7 +78,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // executing tests
+int
+main() {
+    test(); // executing tests
     return 0;
 }

@@ -29,14 +29,14 @@
  * some implmenetations can work on bytestream, messages of unknown length.
  */
 
-#include <algorithm>  /// For std::copy
-#include <array>      /// For std::array
-#include <cassert>    /// For assert
+#include <algorithm> /// For std::copy
+#include <array>     /// For std::array
+#include <cassert>   /// For assert
 #include <cstdint>
-#include <cstring>    /// For std::memcopy
-#include <iostream>   /// For IO operations
-#include <string>     /// For strings
-#include <vector>     /// For std::vector
+#include <cstring>   /// For std::memcopy
+#include <iostream>  /// For IO operations
+#include <string>    /// For strings
+#include <vector>    /// For std::vector
 
 /**
  * @namespace hashing
@@ -55,7 +55,8 @@ namespace sha1 {
  * @param rotate How many bits for the rotation
  * @return uint32_t The rotated integer
  */
-uint32_t leftRotate32bits(uint32_t n, std::size_t rotate) {
+uint32_t
+leftRotate32bits(uint32_t n, std::size_t rotate) {
     return (n << rotate) | (n >> (32 - rotate));
 }
 
@@ -64,10 +65,11 @@ uint32_t leftRotate32bits(uint32_t n, std::size_t rotate) {
  * @param sig The SHA-1 signature (Expected 20 bytes)
  * @return std::string The hex signature
  */
-std::string sig2hex(void* sig) {
+std::string
+sig2hex(void* sig) {
     const char* hexChars = "0123456789abcdef";
-    auto* intsig = static_cast<uint8_t*>(sig);
-    std::string hex = "";
+    auto*       intsig   = static_cast<uint8_t*>(sig);
+    std::string hex      = "";
     for (uint8_t i = 0; i < 20; i++) {
         hex.push_back(hexChars[(intsig[i] >> 4) & 0xF]);
         hex.push_back(hexChars[(intsig[i]) & 0xF]);
@@ -81,7 +83,8 @@ std::string sig2hex(void* sig) {
  * @param input_size The size (in BYTES) of the input
  * @return void* Pointer to the 160-bit signature
  */
-void* hash_bs(const void* input_bs, uint64_t input_size) {
+void*
+hash_bs(const void* input_bs, uint64_t input_size) {
     auto* input = static_cast<const uint8_t*>(input_bs);
 
     // Step 0: The initial 160-bit state
@@ -108,10 +111,10 @@ void* hash_bs(const void* input_bs, uint64_t input_size) {
     std::copy(input, input + input_size, padded_message.begin());
 
     // Afterwards comes a single 1 bit and then only zeroes
-    padded_message[input_size] = 1 << 7;  // 10000000
+    padded_message[input_size] = 1 << 7; // 10000000
     for (uint64_t i = input_size; i % 64 != 56; i++) {
         if (i == input_size) {
-            continue;  // pass first iteration
+            continue;                    // pass first iteration
         }
         padded_message[i] = 0;
     }
@@ -174,11 +177,11 @@ void* hash_bs(const void* input_bs, uint64_t input_size) {
 
             // Update the accumulators
             uint32_t temp = leftRotate32bits(a, 5) + F + e + g + blocks[i];
-            e = d;
-            d = c;
-            c = leftRotate32bits(b, 30);
-            b = a;
-            a = temp;
+            e             = d;
+            d             = c;
+            c             = leftRotate32bits(b, 30);
+            b             = a;
+            a             = temp;
         }
         // Update the state with this chunk's hash
         h0 += a;
@@ -193,9 +196,9 @@ void* hash_bs(const void* input_bs, uint64_t input_size) {
     // uint8_t was used to make the 20 bytes obvious
     auto* sig = new uint8_t[20];
     for (uint8_t i = 0; i < 4; i++) {
-        sig[i] = (h0 >> (24 - 8 * i)) & 0xFF;
-        sig[i + 4] = (h1 >> (24 - 8 * i)) & 0xFF;
-        sig[i + 8] = (h2 >> (24 - 8 * i)) & 0xFF;
+        sig[i]      = (h0 >> (24 - 8 * i)) & 0xFF;
+        sig[i + 4]  = (h1 >> (24 - 8 * i)) & 0xFF;
+        sig[i + 8]  = (h2 >> (24 - 8 * i)) & 0xFF;
         sig[i + 12] = (h3 >> (24 - 8 * i)) & 0xFF;
         sig[i + 16] = (h4 >> (24 - 8 * i)) & 0xFF;
     }
@@ -208,17 +211,20 @@ void* hash_bs(const void* input_bs, uint64_t input_size) {
  * @param message Plain character message to hash
  * @return void* Pointer to the SHA-1 signature
  */
-void* hash(const std::string& message) {
+void*
+hash(const std::string& message) {
     return hash_bs(&message[0], message.size());
 }
-}  // namespace sha1
-}  // namespace hashing
+} // namespace sha1
+} // namespace hashing
 
 /**
  * @brief Self-test implementations of well-known SHA-1 hashes
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // Hashes empty string and stores signature
     void* sig = hashing::sha1::hash("");
     std::cout << "Hashing empty string" << std::endl;
@@ -272,7 +278,9 @@ static void test() {
  * computed and printed
  * @returns void
  */
-static void interactive() {
+static
+void
+interactive() {
     while (true) {
         std::string input;
         std::cout << "Enter a message to be hashed (Ctrl-C to exit): "
@@ -297,8 +305,9 @@ static void interactive() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
 
     // Launch interactive mode where user can input messages and see
     // their hash

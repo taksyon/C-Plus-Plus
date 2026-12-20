@@ -14,8 +14,8 @@
  *
  * @author [iamnambiar](https://github.com/iamnambiar)
  */
-#include <cassert>   /// for assert
-#include <iostream>  /// for IO operations
+#include <cassert>  /// for assert
+#include <iostream> /// for IO operations
 
 /**
  * @brief Mathematical algorithms
@@ -28,7 +28,8 @@ namespace math {
  * @param num selected number.
  * @return Sum of the proper divisor of the number.
  */
-int sum_of_divisor(int num) {
+int
+sum_of_divisor(int num) {
     // Variable to store the sum of all proper divisors.
     int sum = 1;
     // Below loop condition helps to reduce Time complexity by a factor of
@@ -55,16 +56,19 @@ int sum_of_divisor(int num) {
  * @return `true` if the pair is amicable
  * @return `false` if the pair is not amicable
  */
-bool are_amicable(int x, int y) {
+bool
+are_amicable(int x, int y) {
     return (sum_of_divisor(x) == y) && (sum_of_divisor(y) == x);
 }
-}  // namespace math
+} // namespace math
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void tests() {
+static
+void
+tests() {
     assert(math::are_amicable(220, 284) == true);
     assert(math::are_amicable(6368, 6232) == true);
     assert(math::are_amicable(458, 232) == false);
@@ -78,7 +82,8 @@ static void tests() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    tests();  // perform self-tests implementations
+int
+main() {
+    tests(); // perform self-tests implementations
     return 0;
 }

@@ -19,14 +19,14 @@
  * @author [Domenic Zingsheim](https://github.com/DerAndereDomenic)
  */
 
-#include <cassert>   /// for assert
-#include <cmath>     /// for math functions
-#include <cstdint>   /// for fixed size data types
-#include <ctime>     /// for time to initialize rng
-#include <iostream>  /// for std::cout
-#include <limits>    /// for std::numeric_limits
-#include <random>    /// for random numbers
-#include <vector>    /// for std::vector
+#include <cassert>  /// for assert
+#include <cmath>    /// for math functions
+#include <cstdint>  /// for fixed size data types
+#include <ctime>    /// for time to initialize rng
+#include <iostream> /// for std::cout
+#include <limits>   /// for std::numeric_limits
+#include <random>   /// for random numbers
+#include <vector>   /// for std::vector
 
 /**
  * @namespace probability
@@ -45,7 +45,8 @@ namespace geometric_dist {
  * @returns A uniformly distributed random number between 0 (included) and 1
  * (included)
  */
-float generate_uniform() {
+float
+generate_uniform() {
     return static_cast<float>(rand()) / static_cast<float>(RAND_MAX);
 }
 
@@ -53,35 +54,45 @@ float generate_uniform() {
  * @brief A class to model the geometric distribution
  */
 class geometric_distribution {
- private:
-    float p;  ///< The succes probability p
+  private:
+    float p; ///< The succes probability p
 
- public:
+  public:
     /**
      * @brief Constructor for the geometric distribution
      * @param p The success probability
      */
-    explicit geometric_distribution(const float& p) : p(p) {}
+    explicit geometric_distribution(const float& p)
+        : p(p) {}
 
     /**
      * @brief The expected value of a geometrically distributed random variable
      * X
      * @returns E[X] = 1/p
      */
-    float expected_value() const { return 1.0f / p; }
+    float
+    expected_value() const {
+        return 1.0f / p;
+    }
 
     /**
      * @brief The variance of a geometrically distributed random variable X
      * @returns V[X] = (1 - p) / p^2
      */
-    float variance() const { return (1.0f - p) / (p * p); }
+    float
+    variance() const {
+        return (1.0f - p) / (p * p);
+    }
 
     /**
      * @brief The standard deviation of a geometrically distributed random
      * variable X
      * @returns \sigma = \sqrt{V[X]}
      */
-    float standard_deviation() const { return std::sqrt(variance()); }
+    float
+    standard_deviation() const {
+        return std::sqrt(variance());
+    }
 
     /**
      * @brief The probability density function
@@ -90,7 +101,8 @@ class geometric_distribution {
      * @param k The number of trials to observe the first success in [1,\infty)
      * @returns A number between [0,1] according to p * (1-p)^{k-1}
      */
-    float probability_density(const uint32_t& k) const {
+    float
+    probability_density(const uint32_t& k) const {
         return std::pow((1.0f - p), static_cast<float>(k - 1)) * p;
     }
 
@@ -101,7 +113,8 @@ class geometric_distribution {
      * @param k The number of trials in [1,\infty)
      * @returns The probability to have success within k trials
      */
-    float cumulative_distribution(const uint32_t& k) const {
+    float
+    cumulative_distribution(const uint32_t& k) const {
         return 1.0f - std::pow((1.0f - p), static_cast<float>(k));
     }
 
@@ -113,7 +126,8 @@ class geometric_distribution {
      * @param cdf The probability in [0,1]
      * @returns The number of (exact) trials.
      */
-    float inverse_cumulative_distribution(const float& cdf) const {
+    float
+    inverse_cumulative_distribution(const float& cdf) const {
         return std::log(1.0f - cdf) / std::log(1.0f - p);
     }
 
@@ -122,7 +136,8 @@ class geometric_distribution {
      * distribution
      * @returns A geometrically distributed number in [1,\infty)
      */
-    uint32_t draw_sample() const {
+    uint32_t
+    draw_sample() const {
         float uniform_sample = generate_uniform();
         return static_cast<uint32_t>(
                    inverse_cumulative_distribution(uniform_sample)) +
@@ -142,9 +157,10 @@ class geometric_distribution {
      * @returns The probability of having success within a range of tries
      * [min_tries, max_tries]
      */
-    float range_tries(const uint32_t& min_tries = 1,
-                      const uint32_t& max_tries =
-                          std::numeric_limits<uint32_t>::max()) const {
+    float
+    range_tries(const uint32_t& min_tries = 1,
+                const uint32_t& max_tries =
+                    std::numeric_limits<uint32_t>::max()) const {
         float cdf_lower = cumulative_distribution(min_tries - 1);
         float cdf_upper = max_tries == std::numeric_limits<uint32_t>::max()
                               ? 1.0f
@@ -152,8 +168,8 @@ class geometric_distribution {
         return cdf_upper - cdf_lower;
     }
 };
-}  // namespace geometric_dist
-}  // namespace probability
+} // namespace geometric_dist
+} // namespace probability
 
 /**
  * @brief Tests the sampling method of the geometric distribution
@@ -162,9 +178,9 @@ class geometric_distribution {
  * distribution to pass.
  * @param dist The distribution to test
  */
-void sample_test(
-    const probability::geometric_dist::geometric_distribution& dist) {
-    uint32_t n_tries = 1000000;
+void
+sample_test(const probability::geometric_dist::geometric_distribution& dist) {
+    uint32_t           n_tries = 1000000;
     std::vector<float> tries;
     tries.resize(n_tries);
 
@@ -194,7 +210,9 @@ void sample_test(
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     probability::geometric_dist::geometric_distribution dist(0.3);
 
     const float threshold = 1e-3f;
@@ -253,8 +271,9 @@ static void test() {
  * @brief Main function
  * @return 0 on exit
  */
-int main() {
+int
+main() {
     srand(time(nullptr));
-    test();  // run self-test implementations
+    test(); // run self-test implementations
     return 0;
 }

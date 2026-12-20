@@ -4,52 +4,57 @@
 #include <iostream>
 
 struct linkedlist {
-    int data;
-    linkedlist *next;
+    int         data;
+    linkedlist* next;
 };
 class stack_linkedList {
- public:
-    linkedlist *front;
-    linkedlist *rear;
+  public:
+    linkedlist* front;
+    linkedlist* rear;
 
     stack_linkedList() { front = rear = NULL; }
     void enqueue(int);
-    int dequeue();
+    int  dequeue();
     void display();
 };
-void stack_linkedList::enqueue(int ele) {
-    linkedlist *temp = new linkedlist();
-    temp->data = ele;
-    temp->next = NULL;
+void
+stack_linkedList::enqueue(int ele) {
+    linkedlist* temp = new linkedlist();
+    temp->data       = ele;
+    temp->next       = NULL;
 
-    if (front == NULL)
+    if (front == NULL) {
         front = rear = temp;
-    else {
+    } else {
         rear->next = temp;
-        rear = temp;
+        rear       = temp;
     }
 }
-int stack_linkedList::dequeue() {
-    linkedlist *temp;
-    int ele;
-    if (front == NULL)
+int
+stack_linkedList::dequeue() {
+    linkedlist* temp;
+    int         ele;
+    if (front == NULL) {
         std::cout << "\nStack is empty";
-    else {
+    } else {
         temp = front;
-        ele = temp->data;
-        if (front == rear)  // if length of queue is 1;
+        ele  = temp->data;
+        if (front == rear) { // if length of queue is 1;
             rear = rear->next;
+        }
         front = front->next;
         delete (temp);
     }
     return ele;
 }
-void stack_linkedList::display() {
-    if (front == NULL)
+void
+stack_linkedList::display() {
+    if (front == NULL) {
         std::cout << "\nStack is empty";
+    }
 
     else {
-        linkedlist *temp;
+        linkedlist* temp;
         temp = front;
         while (temp != NULL) {
             std::cout << temp->data << " ";
@@ -58,8 +63,9 @@ void stack_linkedList::display() {
     }
 }
 
-int main() {
-    int op, data;
+int
+main() {
+    int              op, data;
     stack_linkedList ob;
     std::cout << "\n1. enqueue(Insertion) ";
     std::cout << "\n2. dequeue(Deletion)";
@@ -73,14 +79,15 @@ int main() {
             std::cout << "Enter data ";
             std::cin >> data;
             ob.enqueue(data);
-        } else if (op == 2)
+        } else if (op == 2) {
             data = ob.dequeue();
-        else if (op == 3)
+        } else if (op == 3) {
             ob.display();
-        else if (op == 4)
+        } else if (op == 4) {
             exit(0);
-        else
+        } else {
             std::cout << "\nWrong choice ";
+        }
     }
     return 0;
 }

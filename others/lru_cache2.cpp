@@ -16,10 +16,10 @@
  * @author [Karan Sharma](https://github.com/deDSeC00720)
  */
 
-#include <cassert>        // for assert
-#include <cstdint>        // for std::uint32_t
-#include <iostream>       // for std::cout
-#include <unordered_map>  // for std::unordered_map
+#include <cassert>       // for assert
+#include <cstdint>       // for std::uint32_t
+#include <iostream>      // for std::cout
+#include <unordered_map> // for std::unordered_map
 
 /**
  * @namespace
@@ -38,18 +38,17 @@ namespace Cache {
  * @brief Node for a doubly linked list with data, prev and next pointers
  * @tparam T type of the data of the node
  */
-template <typename T>
-class D_Node {
- public:
-    T data;           ///< data of the node
-    D_Node<T> *prev;  ///< previous node in the doubly linked list
-    D_Node<T> *next;  ///< next node in the doubly linked list
+template <typename T> class D_Node {
+  public:
+    T          data; ///< data of the node
+    D_Node<T>* prev; ///< previous node in the doubly linked list
+    D_Node<T>* next; ///< next node in the doubly linked list
 
-    explicit D_Node(T data) : data(data), prev(nullptr), next(nullptr) {}
+    explicit D_Node(T data)
+        : data(data), prev(nullptr), next(nullptr) {}
 };
 
-template <typename K, typename V>
-using CacheNode = D_Node<std::pair<K, V>>;
+template <typename K, typename V> using CacheNode = D_Node<std::pair<K, V>>;
 
 /**
  * @class
@@ -57,16 +56,15 @@ using CacheNode = D_Node<std::pair<K, V>>;
  * @tparam K type of key in the LRU
  * @tparam V type of value in the LRU
  */
-template <typename K, typename V>
-class LRUCache {
-    CacheNode<K, V> *head;    ///< head of the doubly linked list
-    CacheNode<K, V> *tail;    ///< tail of the doubly linked list
-    std::uint32_t _capacity;  ///< maximum capacity of the cache
+template <typename K, typename V> class LRUCache {
+    CacheNode<K, V>* head;      ///< head of the doubly linked list
+    CacheNode<K, V>* tail;      ///< tail of the doubly linked list
+    std::uint32_t    _capacity; ///< maximum capacity of the cache
 
-    std::unordered_map<K, CacheNode<K, V> *>
-        node_map;  ///< maps the key to the node address
+    std::unordered_map<K, CacheNode<K, V>*>
+        node_map;               ///< maps the key to the node address
 
- public:
+  public:
     /**
      * @brief Constructor, Initialize the head and tail pointers to nullptr and
      * initialize the _capacity of the cache
@@ -75,12 +73,13 @@ class LRUCache {
     explicit LRUCache(int _capacity)
         : head(nullptr), tail(nullptr), _capacity(_capacity) {}
 
- private:
+  private:
     /**
      * @brief push the node to the front of the linked list.
      * @param node_ptr the node to be pushed
      */
-    void push_front(CacheNode<K, V> *node_ptr) {
+    void
+    push_front(CacheNode<K, V>* node_ptr) {
         if (!head) {
             head = node_ptr;
             tail = node_ptr;
@@ -88,23 +87,22 @@ class LRUCache {
         }
 
         node_ptr->next = head;
-        head->prev = node_ptr;
-        head = node_ptr;
+        head->prev     = node_ptr;
+        head           = node_ptr;
     }
 
     /**
      * @brief move the existing node in the list to the beginning of the list.
      * @param node_ptr node to be moved to the beginning.
      */
-    void make_recent(CacheNode<K, V> *node_ptr) {
-        if (head == node_ptr) {
-            return;
-        }
+    void
+    make_recent(CacheNode<K, V>* node_ptr) {
+        if (head == node_ptr) { return; }
 
-        CacheNode<K, V> *prev = node_ptr->prev;
-        CacheNode<K, V> *next = node_ptr->next;
+        CacheNode<K, V>* prev = node_ptr->prev;
+        CacheNode<K, V>* next = node_ptr->next;
 
-        prev->next = next;
+        prev->next            = next;
         if (next) {
             next->prev = prev;
         } else {
@@ -119,10 +117,9 @@ class LRUCache {
     /**
      * @brief pop the last node in the linked list.
      */
-    void pop_back() {
-        if (!head) {
-            return;
-        }
+    void
+    pop_back() {
+        if (!head) { return; }
         if (head == tail) {
             delete head;
             head = nullptr;
@@ -130,19 +127,20 @@ class LRUCache {
             return;
         }
 
-        CacheNode<K, V> *temp = tail;
-        tail = tail->prev;
-        tail->next = nullptr;
+        CacheNode<K, V>* temp = tail;
+        tail                  = tail->prev;
+        tail->next            = nullptr;
         delete temp;
     }
 
- public:
+  public:
     /**
      * @brief upsert a key-value pair
      * @param key key of the key-value pair
      * @param value value of the key-value pair
      */
-    void put(K key, V value) {
+    void
+    put(K key, V value) {
         // update the value if key already exists
         if (node_map.count(key)) {
             node_map[key]->data.second = value;
@@ -157,9 +155,9 @@ class LRUCache {
             pop_back();
         }
 
-        CacheNode<K, V> *newNode = new CacheNode<K, V>({key, value});
+        CacheNode<K, V>* newNode = new CacheNode<K, V>({key, value});
 
-        node_map[key] = newNode;
+        node_map[key]            = newNode;
         push_front(newNode);
     }
 
@@ -169,7 +167,8 @@ class LRUCache {
      * @return the value mapped to the given key
      * @exception exception is thrown if the key is not present in the cache
      */
-    V get(K key) {
+    V
+    get(K key) {
         if (!node_map.count(key)) {
             throw std::runtime_error("key is not present in the cache");
         }
@@ -184,19 +183,28 @@ class LRUCache {
      * @brief Returns the number of items present in the cache.
      * @return number of items in the cache
      */
-    int size() const { return node_map.size(); }
+    int
+    size() const {
+        return node_map.size();
+    }
 
     /**
      * @brief Returns the total capacity of the cache
      * @return Total capacity of the cache
      */
-    int capacity() const { return _capacity; }
+    int
+    capacity() const {
+        return _capacity;
+    }
 
     /**
      * @brief returns whether the cache is empty or not
      * @return true if the cache is empty, false otherwise.
      */
-    bool empty() const { return node_map.empty(); }
+    bool
+    empty() const {
+        return node_map.empty();
+    }
 
     /**
      * @brief destructs the cache, iterates on the map and deletes every node
@@ -210,14 +218,16 @@ class LRUCache {
         }
     }
 };
-}  // namespace Cache
-}  // namespace others
+} // namespace Cache
+} // namespace others
 
 /**
  * @brief self test implementations
  * @return void
  */
-static void test() {
+static
+void
+test() {
     others::Cache::LRUCache<int, int> cache(5);
 
     // test the initial state of the cache
@@ -253,7 +263,7 @@ static void test() {
     // when 6 was added
     try {
         cache.get(1);
-    } catch (const std::runtime_error &e) {
+    } catch (const std::runtime_error& e) {
         assert(std::string(e.what()) == "key is not present in the cache");
     }
 
@@ -271,7 +281,8 @@ static void test() {
  * @brief main function
  * @return 0 on exit
  */
-int main() {
-    test();  // run the self test implementation
+int
+main() {
+    test(); // run the self test implementation
     return 0;
 }

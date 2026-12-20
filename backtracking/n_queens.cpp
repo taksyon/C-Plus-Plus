@@ -35,12 +35,11 @@ namespace n_queens {
  * @param board matrix where numbers are saved
  */
 template <size_t n>
-void printSolution(const std::array<std::array<int, n>, n> &board) {
+void
+printSolution(const std::array<std::array<int, n>, n>& board) {
     std::cout << "\n";
     for (int i = 0; i < n; i++) {
-        for (int j = 0; j < n; j++) {
-            std::cout << "" << board[i][j] << " ";
-        }
+        for (int j = 0; j < n; j++) { std::cout << "" << board[i][j] << " "; }
         std::cout << "\n";
     }
 }
@@ -55,28 +54,24 @@ void printSolution(const std::array<std::array<int, n>, n> &board) {
  * @returns `false` if queen can't be placed on matrix
  */
 template <size_t n>
-bool isSafe(const std::array<std::array<int, n>, n> &board, const int &row,
-            const int &col) {
+bool
+isSafe(const std::array<std::array<int, n>, n>& board,
+       const int&                               row,
+       const int&                               col) {
     int i = 0, j = 0;
 
     // Check this row on left side
     for (i = 0; i < col; i++) {
-        if (board[row][i]) {
-            return false;
-        }
+        if (board[row][i]) { return false; }
     }
 
     // Check upper diagonal on left side
     for (i = row, j = col; i >= 0 && j >= 0; i--, j--) {
-        if (board[i][j]) {
-            return false;
-        }
+        if (board[i][j]) { return false; }
     }
     // Check lower diagonal on left side
     for (i = row, j = col; j >= 0 && i < n; i++, j--) {
-        if (board[i][j]) {
-            return false;
-        }
+        if (board[i][j]) { return false; }
     }
     return true;
 }
@@ -88,7 +83,8 @@ bool isSafe(const std::array<std::array<int, n>, n> &board, const int &row,
  * @param col current index in columns
  */
 template <size_t n>
-void solveNQ(std::array<std::array<int, n>, n> board, const int &col) {
+void
+solveNQ(std::array<std::array<int, n>, n> board, const int& col) {
     if (col >= n) {
         printSolution<n>(board);
         return;
@@ -106,19 +102,20 @@ void solveNQ(std::array<std::array<int, n>, n> board, const int &col) {
             // Recursive to place rest of the queens
             solveNQ<n>(board, col + 1);
 
-            board[i][col] = 0;  // backtrack
+            board[i][col] = 0; // backtrack
         }
     }
 }
-}  // namespace n_queens
-}  // namespace backtracking
+} // namespace n_queens
+} // namespace backtracking
 
 /**
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    const int n = 4;
+int
+main() {
+    const int                         n     = 4;
     std::array<std::array<int, n>, n> board = {
         std::array<int, n>({0, 0, 0, 0}), std::array<int, n>({0, 0, 0, 0}),
         std::array<int, n>({0, 0, 0, 0}), std::array<int, n>({0, 0, 0, 0})};

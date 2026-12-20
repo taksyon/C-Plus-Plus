@@ -19,16 +19,16 @@
  * values having minimum F(state).
  * @author [Ashish Daulatabad](https://github.com/AshishYUO)
  */
-#include <algorithm>   /// for `std::reverse` function
-#include <array>       /// for `std::array`, representing `EightPuzzle` board
-#include <cassert>     /// for `assert`
-#include <cstdint>     /// for `std::uint32_t`
-#include <functional>  /// for `std::function` STL
-#include <iostream>    /// for IO operations
-#include <map>         /// for `std::map` STL
-#include <memory>      /// for `std::shared_ptr`
-#include <set>         /// for `std::set` STL
-#include <vector>      /// for `std::vector` STL
+#include <algorithm>  /// for `std::reverse` function
+#include <array>      /// for `std::array`, representing `EightPuzzle` board
+#include <cassert>    /// for `assert`
+#include <cstdint>    /// for `std::uint32_t`
+#include <functional> /// for `std::function` STL
+#include <iostream>   /// for IO operations
+#include <map>        /// for `std::map` STL
+#include <memory>     /// for `std::shared_ptr`
+#include <set>        /// for `std::set` STL
+#include <vector>     /// for `std::vector` STL
 
 /**
  * @namespace machine_learning
@@ -58,28 +58,27 @@ namespace aystar_search {
  * @tparam N size of the square Puzzle, default is set to 3 (since it is
  * EightPuzzle)
  */
-template <size_t N = 3>
-class EightPuzzle {
+template <size_t N = 3> class EightPuzzle {
     std::array<std::array<uint32_t, N>, N>
-        board;  /// N x N array to store the current state of the Puzzle.
+        board; /// N x N array to store the current state of the Puzzle.
 
     std::vector<std::pair<int8_t, int8_t>> moves = {
-        {0, 1},
-        {1, 0},
-        {0, -1},
+        { 0,1            },
+        { 1,  0},
+        { 0, -1},
         {-1,
-         0}};  /// A helper array to evaluate the next state from current state;
+         0     }
+    }; /// A helper array to evaluate the next state from current state;
     /**
      * @brief Finds an empty space in puzzle (in this case; a zero)
      * @returns a pair indicating integer distances from top and right
      * respectively, else returns -1, -1
      */
-    std::pair<uint32_t, uint32_t> find_zero() {
+    std::pair<uint32_t, uint32_t>
+    find_zero() {
         for (size_t i = 0; i < N; ++i) {
             for (size_t j = 0; j < N; ++j) {
-                if (!board[i][j]) {
-                    return {i, j};
-                }
+                if (!board[i][j]) { return {i, j}; }
             }
         }
         return {-1, -1};
@@ -89,9 +88,13 @@ class EightPuzzle {
      * @param value index for the current board
      * @returns `true` if index is within the board, else `false`
      */
-    inline bool in_range(const uint32_t value) const { return value < N; }
+    inline
+    bool
+    in_range(const uint32_t value) const {
+        return value < N;
+    }
 
- public:
+  public:
     /**
      * @brief get the value from i units from right and j units from left side
      * of the board
@@ -101,22 +104,28 @@ class EightPuzzle {
      * column
      * @returns -1 if invalid i or j position
      */
-    uint32_t get(size_t i, size_t j) const {
-        if (in_range(i) && in_range(j)) {
-            return board[i][j];
-        }
+    uint32_t
+    get(size_t i, size_t j) const {
+        if (in_range(i) && in_range(j)) { return board[i][j]; }
         return -1;
     }
     /**
      * @brief Returns the current state of the board
      */
-    std::array<std::array<uint32_t, N>, N> get_state() { return board; }
+    std::array<std::array<uint32_t, N>, N>
+    get_state() {
+        return board;
+    }
 
     /**
      * @brief returns the size of the EightPuzzle (number of row / column)
      * @return N, the size of the puzzle.
      */
-    inline size_t get_size() const { return N; }
+    inline
+    size_t
+    get_size() const {
+        return N;
+    }
     /**
      * @brief Default constructor for EightPuzzle
      */
@@ -131,20 +140,21 @@ class EightPuzzle {
      * @brief Parameterized Constructor for EightPuzzle
      * @param init a 2-dimensional array denoting a puzzle configuration
      */
-    explicit EightPuzzle(const std::array<std::array<uint32_t, N>, N> &init)
+    explicit EightPuzzle(const std::array<std::array<uint32_t, N>, N>& init)
         : board(init) {}
 
     /**
      * @brief Copy constructor
      * @param A a reference of an EightPuzzle
      */
-    EightPuzzle(const EightPuzzle<N> &A) : board(A.board) {}
+    EightPuzzle(const EightPuzzle<N>& A)
+        : board(A.board) {}
 
     /**
      * @brief Move constructor
      * @param A a reference of an EightPuzzle
      */
-    EightPuzzle(const EightPuzzle<N> &&A) noexcept
+    EightPuzzle(const EightPuzzle<N>&& A) noexcept
         : board(std::move(A.board)) {}
     /**
      * @brief Destructor of EightPuzzle
@@ -155,7 +165,8 @@ class EightPuzzle {
      * @brief Copy assignment operator
      * @param A a reference of an EightPuzzle
      */
-    EightPuzzle &operator=(const EightPuzzle &A) {
+    EightPuzzle&
+    operator=(const EightPuzzle& A) {
         board = A.board;
         return *this;
     }
@@ -164,7 +175,8 @@ class EightPuzzle {
      * @brief Move assignment operator
      * @param A a reference of an EightPuzzle
      */
-    EightPuzzle &operator=(EightPuzzle &&A) noexcept {
+    EightPuzzle&
+    operator=(EightPuzzle&& A) noexcept {
         board = std::move(A.board);
         return *this;
     }
@@ -175,11 +187,12 @@ class EightPuzzle {
      * @returns list of vector containing all possible next moves
      * @note the implementation is compulsory to create A* search
      */
-    std::vector<EightPuzzle<N>> generate_possible_moves() {
+    std::vector<EightPuzzle<N>>
+    generate_possible_moves() {
         auto zero_pos = find_zero();
         // vector which will contain all possible state from current state
         std::vector<EightPuzzle<N>> NewStates;
-        for (auto &move : moves) {
+        for (auto& move : moves) {
             if (in_range(zero_pos.first + move.first) &&
                 in_range(zero_pos.second + move.second)) {
                 // swap with the possible moves
@@ -199,15 +212,12 @@ class EightPuzzle {
      * @returns `true` if check.state is equal to `this->state`, else
      * `false`
      */
-    bool operator==(const EightPuzzle<N> &check) const {
-        if (check.get_size() != N) {
-            return false;
-        }
+    bool
+    operator==(const EightPuzzle<N>& check) const {
+        if (check.get_size() != N) { return false; }
         for (size_t i = 0; i < N; ++i) {
             for (size_t j = 0; j < N; ++j) {
-                if (board[i][j] != check.board[i][j]) {
-                    return false;
-                }
+                if (board[i][j] != check.board[i][j]) { return false; }
             }
         }
         return true;
@@ -217,7 +227,8 @@ class EightPuzzle {
      * @returns `true` if this->state is lexicographically smaller than
      * `check.state`, else `false`
      */
-    bool operator<(const EightPuzzle<N> &check) const {
+    bool
+    operator<(const EightPuzzle<N>& check) const {
         for (size_t i = 0; i < N; ++i) {
             for (size_t j = 0; j < N; ++j) {
                 if (board[i][j] != check.board[i][j]) {
@@ -232,7 +243,8 @@ class EightPuzzle {
      * @returns `true` if this->state is lexicographically smaller than
      * `check.state` or same, else `false`
      */
-    bool operator<=(const EightPuzzle<N> &check) const {
+    bool
+    operator<=(const EightPuzzle<N>& check) const {
         for (size_t i = 0; i < N; ++i) {
             for (size_t j = 0; j < N; ++j) {
                 if (board[i][j] != check.board[i][j]) {
@@ -249,8 +261,9 @@ class EightPuzzle {
      * @param SomeState a certain state.
      * @returns ostream operator op
      */
-    friend std::ostream &operator<<(std::ostream &op,
-                                    const EightPuzzle<N> &SomeState) {
+    friend
+    std::ostream&
+    operator<<(std::ostream& op, const EightPuzzle<N>& SomeState) {
         for (size_t i = 0; i < N; ++i) {
             for (size_t j = 0; j < N; ++j) {
                 op << SomeState.board[i][j] << " ";
@@ -286,27 +299,27 @@ class EightPuzzle {
  * a. Comparison operator for template Puzzle (`<`, `==`, and `<=`)
  * b. `generate_possible_moves()`
  */
-template <typename Puzzle>
-class AyStarSearch {
+template <typename Puzzle> class AyStarSearch {
     /**
      * @brief Struct that handles all the information related to the current
      * state.
      */
     typedef struct Info {
-        std::shared_ptr<Puzzle> state;  /// Holds the current state.
-        size_t heuristic_value = 0;     /// stores h score
-        size_t depth = 0;               /// stores g score
+        std::shared_ptr<Puzzle> state; /// Holds the current state.
+        size_t                  heuristic_value = 0; /// stores h score
+        size_t                  depth           = 0; /// stores g score
 
         /**
          * @brief Default constructor
          */
-        Info() = default;
+        Info()                                  = default;
 
         /**
          * @brief constructor having Puzzle as parameter
          * @param A a puzzle object
          */
-        explicit Info(const Puzzle &A) : state(std::make_shared<Puzzle>(A)) {}
+        explicit Info(const Puzzle& A)
+            : state(std::make_shared<Puzzle>(A)) {}
 
         /**
          * @brief constructor having three parameters
@@ -314,7 +327,7 @@ class AyStarSearch {
          * @param h_value heuristic value of this puzzle object
          * @param depth the depth at which this node was found during traversal
          */
-        Info(const Puzzle &A, size_t h_value, size_t d)
+        Info(const Puzzle& A, size_t h_value, size_t d)
             : state(std::make_shared<Puzzle>(A)),
               heuristic_value(h_value),
               depth(d) {}
@@ -323,7 +336,7 @@ class AyStarSearch {
          * @brief Copy constructor
          * @param A Info object reference
          */
-        Info(const Info &A)
+        Info(const Info& A)
             : state(std::make_shared<Puzzle>(A.state)),
               heuristic_value(A.heuristic_value),
               depth(A.depth) {}
@@ -332,7 +345,7 @@ class AyStarSearch {
          * @brief Move constructor
          * @param A Info object reference
          */
-        Info(const Info &&A) noexcept
+        Info(const Info&& A) noexcept
             : state(std::make_shared<Puzzle>(std::move(A.state))),
               heuristic_value(std::move(A.heuristic_value)),
               depth(std::move(A.depth)) {}
@@ -341,10 +354,11 @@ class AyStarSearch {
          * @brief copy assignment operator
          * @param A Info object reference
          */
-        Info &operator=(const Info &A) {
-            state = A.state;
+        Info&
+        operator=(const Info& A) {
+            state           = A.state;
             heuristic_value = A.heuristic_value;
-            depth = A.depth;
+            depth           = A.depth;
             return *this;
         }
 
@@ -352,10 +366,11 @@ class AyStarSearch {
          * @brief move assignment operator
          * @param A Info object reference
          */
-        Info &operator=(Info &&A) noexcept {
-            state = std::move(A.state);
+        Info&
+        operator=(Info&& A) noexcept {
+            state           = std::move(A.state);
             heuristic_value = std::move(A.heuristic_value);
-            depth = std::move(A.depth);
+            depth           = std::move(A.depth);
             return *this;
         }
         /**
@@ -364,22 +379,22 @@ class AyStarSearch {
         ~Info() = default;
     } Info;
 
-    std::shared_ptr<Info> Initial;  // Initial state of the AyStarSearch
-    std::shared_ptr<Info> Final;    // Final state of the AyStarSearch
+    std::shared_ptr<Info> Initial; // Initial state of the AyStarSearch
+    std::shared_ptr<Info> Final;   // Final state of the AyStarSearch
     /**
      * @brief Custom comparator for open_list
      */
     struct comparison_operator {
-        bool operator()(const std::shared_ptr<Info> &a,
-                        const std::shared_ptr<Info> &b) const {
+        bool
+        operator()(const std::shared_ptr<Info>& a,
+                   const std::shared_ptr<Info>& b) const {
             return *(a->state) < *(b->state);
         }
     };
 
- public:
-    using MapOfPuzzleInfoWithPuzzleInfo =
-        std::map<std::shared_ptr<Info>, std::shared_ptr<Info>,
-                 comparison_operator>;
+  public:
+    using MapOfPuzzleInfoWithPuzzleInfo = std::
+        map<std::shared_ptr<Info>, std::shared_ptr<Info>, comparison_operator>;
 
     using MapOfPuzzleInfoWithInteger =
         std::map<std::shared_ptr<Info>, uint32_t, comparison_operator>;
@@ -391,9 +406,9 @@ class AyStarSearch {
      * @param initial denoting initial state of the puzzle
      * @param final denoting final state of the puzzle
      */
-    AyStarSearch(const Puzzle &initial, const Puzzle &final) {
+    AyStarSearch(const Puzzle& initial, const Puzzle& final) {
         Initial = std::make_shared<Info>(initial);
-        Final = std::make_shared<Info>(final);
+        Final   = std::make_shared<Info>(final);
     }
     /**
      * @brief A helper solution: launches when a solution for AyStarSearch
@@ -404,9 +419,9 @@ class AyStarSearch {
      * @returns the list of moves denoting moves from final state to initial
      * state (in reverse)
      */
-    std::vector<Puzzle> Solution(
-        std::shared_ptr<Info> FinalState,
-        const MapOfPuzzleInfoWithPuzzleInfo &parent_of) {
+    std::vector<Puzzle>
+    Solution(std::shared_ptr<Info>                FinalState,
+             const MapOfPuzzleInfoWithPuzzleInfo& parent_of) {
         //  Useful for traversing from final state to current state.
         auto current_state = FinalState;
         /*
@@ -428,31 +443,32 @@ class AyStarSearch {
      * @returns List of moves from Final state to initial state, if
      * evaluated, else returns an empty array
      */
-    std::vector<Puzzle> a_star_search(
-        const std::function<uint32_t(const Puzzle &, const Puzzle &)> &dist,
+    std::vector<Puzzle>
+    a_star_search(
+        const std::function<uint32_t(const Puzzle&, const Puzzle&)>& dist,
         const uint32_t permissible_depth = 30) {
         MapOfPuzzleInfoWithPuzzleInfo
-            parent_of;                       /// Stores the parent of the states
-        MapOfPuzzleInfoWithInteger g_score;  /// Stores the g_score
-        SetOfPuzzleInfo open_list;           /// Stores the list to explore
-        SetOfPuzzleInfo closed_list;  /// Stores the list that are explored
+            parent_of;                      /// Stores the parent of the states
+        MapOfPuzzleInfoWithInteger g_score; /// Stores the g_score
+        SetOfPuzzleInfo            open_list; /// Stores the list to explore
+        SetOfPuzzleInfo closed_list; /// Stores the list that are explored
 
         // Before starting the AyStartSearch, initialize the set and maps
         open_list.emplace(Initial);
         parent_of[Initial] = nullptr;
-        g_score[Initial] = 0;
+        g_score[Initial]   = 0;
 
         while (!open_list.empty()) {
             // Iterator for state having having lowest f_score.
             typename SetOfPuzzleInfo::iterator it_low_f_score;
-            uint32_t min_f_score = 1e9;
+            uint32_t                           min_f_score = 1e9;
             for (auto iter = open_list.begin(); iter != open_list.end();
                  ++iter) {
                 // f score here is evaluated by g score (depth) and h score
                 // (distance between current state and final state)
                 uint32_t f_score = (*iter)->heuristic_value + (*iter)->depth;
                 if (f_score < min_f_score) {
-                    min_f_score = f_score;
+                    min_f_score    = f_score;
                     it_low_f_score = iter;
                 }
             }
@@ -468,15 +484,13 @@ class AyStarSearch {
             open_list.erase(it_low_f_score);
             // if current_state has exceeded the allowed depth, skip
             // neighbor checking
-            if (current_state->depth >= permissible_depth) {
-                continue;
-            }
+            if (current_state->depth >= permissible_depth) { continue; }
             // Generate all possible moves (neighbors) given the current
             // state
             std::vector<Puzzle> total_possible_moves =
                 current_state->state->generate_possible_moves();
 
-            for (Puzzle &neighbor : total_possible_moves) {
+            for (Puzzle& neighbor : total_possible_moves) {
                 // calculate score of neighbors with respect to
                 // current_state
                 std::shared_ptr<Info> Neighbor = std::make_shared<Info>(
@@ -504,10 +518,10 @@ class AyStarSearch {
                 if (neighbor_g_score_iter != g_score.end()) {
                     if (neighbor_g_score_iter->second > temp_g_score) {
                         neighbor_g_score_iter->second = temp_g_score;
-                        parent_of[Neighbor] = current_state;
+                        parent_of[Neighbor]           = current_state;
                     }
                 } else {
-                    g_score[Neighbor] = temp_g_score;
+                    g_score[Neighbor]   = temp_g_score;
                     parent_of[Neighbor] = current_state;
                 }
                 // If this is a new state, insert into open_list
@@ -526,19 +540,21 @@ class AyStarSearch {
         return std::vector<Puzzle>(0);
     }
 };
-}  // namespace aystar_search
-}  // namespace machine_learning
+} // namespace aystar_search
+} // namespace machine_learning
 
 /**
  * @brief Self test-implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // Renaming for simplicity
     using matrix3 = std::array<std::array<uint32_t, 3>, 3>;
-    using row3 = std::array<uint32_t, 3>;
+    using row3    = std::array<uint32_t, 3>;
     using matrix4 = std::array<std::array<uint32_t, 4>, 4>;
-    using row4 = std::array<uint32_t, 4>;
+    using row4    = std::array<uint32_t, 4>;
     // 1st test: A* search for simple EightPuzzle problem
     matrix3 puzzle;
     puzzle[0] = row3({0, 2, 3});
@@ -554,13 +570,13 @@ static void test() {
      * Heuristic function: Manhattan distance
      */
     auto manhattan_distance =
-        [](const machine_learning::aystar_search::EightPuzzle<> &first,
-           const machine_learning::aystar_search::EightPuzzle<> &second) {
+        [](const machine_learning::aystar_search::EightPuzzle<>& first,
+           const machine_learning::aystar_search::EightPuzzle<>& second) {
             uint32_t ret = 0;
             for (size_t i = 0; i < first.get_size(); ++i) {
                 for (size_t j = 0; j < first.get_size(); ++j) {
                     uint32_t find = first.get(i, j);
-                    size_t m = first.get_size(), n = first.get_size();
+                    size_t   m = first.get_size(), n = first.get_size();
                     for (size_t k = 0; k < second.get_size(); ++k) {
                         for (size_t l = 0; l < second.get_size(); ++l) {
                             if (find == second.get(k, l)) {
@@ -568,9 +584,7 @@ static void test() {
                                 break;
                             }
                         }
-                        if (m != first.get_size()) {
-                            break;
-                        }
+                        if (m != first.get_size()) { break; }
                     }
                     if (m != first.get_size()) {
                         ret += (std::max(m, i) - std::min(m, i)) +
@@ -583,11 +597,11 @@ static void test() {
 
     machine_learning::aystar_search::EightPuzzle<> Puzzle(puzzle);
     machine_learning::aystar_search::EightPuzzle<> Ideal(ideal);
-    machine_learning::aystar_search::AyStarSearch<
-        machine_learning::aystar_search::EightPuzzle<3>>
-        search(Puzzle, Ideal);  /// Search object
+    machine_learning::aystar_search::
+        AyStarSearch<machine_learning::aystar_search::EightPuzzle<3>>
+            search(Puzzle, Ideal); /// Search object
 
-    std::vector<matrix3> answer;  /// Array that validates the answer
+    std::vector<matrix3> answer;   /// Array that validates the answer
 
     answer.push_back(
         matrix3({row3({0, 2, 3}), row3({1, 5, 6}), row3({4, 7, 8})}));
@@ -617,16 +631,17 @@ static void test() {
     puzzle[1] = row3({2, 0, 6});
     puzzle[2] = row3({1, 4, 8});
     // Final state
-    ideal[0] = row3({1, 2, 3});
-    ideal[1] = row3({4, 5, 6});
-    ideal[2] = row3({7, 8, 0});
+    ideal[0]  = row3({1, 2, 3});
+    ideal[1]  = row3({4, 5, 6});
+    ideal[2]  = row3({7, 8, 0});
 
-    Puzzle = machine_learning::aystar_search::EightPuzzle<>(puzzle);
-    Ideal = machine_learning::aystar_search::EightPuzzle<>(ideal);
+    Puzzle    = machine_learning::aystar_search::EightPuzzle<>(puzzle);
+    Ideal     = machine_learning::aystar_search::EightPuzzle<>(ideal);
 
     // Initialize the search object
-    search = machine_learning::aystar_search::AyStarSearch<
-        machine_learning::aystar_search::EightPuzzle<3>>(Puzzle, Ideal);
+    search    = machine_learning::aystar_search::
+        AyStarSearch<machine_learning::aystar_search::EightPuzzle<3>>(Puzzle,
+                                                                      Ideal);
 
     Solution = search.a_star_search(manhattan_distance);
     std::cout << Solution.size() << std::endl;
@@ -656,20 +671,20 @@ static void test() {
     machine_learning::aystar_search::EightPuzzle<4> Puzzle2(puzzle2),
         Ideal2(ideal2);
     // Initialize the search object
-    machine_learning::aystar_search::AyStarSearch<
-        machine_learning::aystar_search::EightPuzzle<4>>
-        search2(Puzzle2, Ideal2);
+    machine_learning::aystar_search::
+        AyStarSearch<machine_learning::aystar_search::EightPuzzle<4>>
+            search2(Puzzle2, Ideal2);
     /**
      * Heuristic function: Manhattan distance
      */
     auto manhattan_distance2 =
-        [](const machine_learning::aystar_search::EightPuzzle<4> &first,
-           const machine_learning::aystar_search::EightPuzzle<4> &second) {
+        [](const machine_learning::aystar_search::EightPuzzle<4>& first,
+           const machine_learning::aystar_search::EightPuzzle<4>& second) {
             uint32_t ret = 0;
             for (size_t i = 0; i < first.get_size(); ++i) {
                 for (size_t j = 0; j < first.get_size(); ++j) {
                     uint32_t find = first.get(i, j);
-                    size_t m = first.get_size(), n = first.get_size();
+                    size_t   m = first.get_size(), n = first.get_size();
                     for (size_t k = 0; k < second.get_size(); ++k) {
                         for (size_t l = 0; l < second.get_size(); ++l) {
                             if (find == second.get(k, l)) {
@@ -677,9 +692,7 @@ static void test() {
                                 break;
                             }
                         }
-                        if (m != first.get_size()) {
-                            break;
-                        }
+                        if (m != first.get_size()) { break; }
                     }
                     if (m != first.get_size()) {
                         ret += (std::max(m, i) - std::min(m, i)) +
@@ -706,7 +719,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

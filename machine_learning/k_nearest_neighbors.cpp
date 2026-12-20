@@ -9,13 +9,13 @@
  * the K-nearest neighbors.
  */
 
-#include <algorithm>      /// for std::transform and std::sort
-#include <cassert>        /// for assert
-#include <cmath>          /// for std::pow and std::sqrt
-#include <iostream>       /// for std::cout
-#include <numeric>        /// for std::accumulate
-#include <unordered_map>  /// for std::unordered_map
-#include <vector>         /// for std::vector
+#include <algorithm>     /// for std::transform and std::sort
+#include <cassert>       /// for assert
+#include <cmath>         /// for std::pow and std::sqrt
+#include <iostream>      /// for std::cout
+#include <numeric>       /// for std::accumulate
+#include <unordered_map> /// for std::unordered_map
+#include <vector>        /// for std::vector
 
 /**
  * @namespace machine_learning
@@ -40,7 +40,8 @@ namespace k_nearest_neighbors {
  * vectors
  */
 template <typename T>
-double euclidean_distance(const std::vector<T>& a, const std::vector<T>& b) {
+double
+euclidean_distance(const std::vector<T>& a, const std::vector<T>& b) {
     std::vector<double> aux;
     std::transform(a.begin(), a.end(), b.begin(), std::back_inserter(aux),
                    [](T x1, T x2) { return std::pow((x1 - x2), 2); });
@@ -53,11 +54,11 @@ double euclidean_distance(const std::vector<T>& a, const std::vector<T>& b) {
  * distance metric.
  */
 class Knn {
- private:
-    std::vector<std::vector<double>> X_{};  ///< attributes vector
-    std::vector<int> Y_{};                  ///< labels vector
+  private:
+    std::vector<std::vector<double>> X_{}; ///< attributes vector
+    std::vector<int>                 Y_{}; ///< labels vector
 
- public:
+  public:
     /**
      * @brief Construct a new Knn object.
      * @details Using lazy-learning approch, just holds in memory the dataset.
@@ -65,14 +66,14 @@ class Knn {
      * @param Y labels vector
      */
     explicit Knn(std::vector<std::vector<double>>& X, std::vector<int>& Y)
-        : X_(X), Y_(Y){};
+        : X_(X), Y_(Y) {};
 
     /**
      * Copy Constructor for class Knn.
      *
      * @param model instance of class to be copied
      */
-    Knn(const Knn& model) = default;
+    Knn(const Knn& model)            = default;
 
     /**
      * Copy assignment operator for class Knn
@@ -82,17 +83,17 @@ class Knn {
     /**
      * Move constructor for class Knn
      */
-    Knn(Knn&&) = default;
+    Knn(Knn&&)                       = default;
 
     /**
      * Move assignment operator for class Knn
      */
-    Knn& operator=(Knn&&) = default;
+    Knn& operator=(Knn&&)            = default;
 
     /**
      * @brief Destroy the Knn object
      */
-    ~Knn() = default;
+    ~Knn()                           = default;
 
     /**
      * @brief Classify sample.
@@ -100,12 +101,13 @@ class Knn {
      * @param k number of neighbors
      * @return int label of most frequent neighbors
      */
-    int predict(std::vector<double>& sample, int k) {
-        std::vector<int> neighbors;
+    int
+    predict(std::vector<double>& sample, int k) {
+        std::vector<int>                    neighbors;
         std::vector<std::pair<double, int>> distances;
         for (size_t i = 0; i < this->X_.size(); ++i) {
-            auto current = this->X_.at(i);
-            auto label = this->Y_.at(i);
+            auto current  = this->X_.at(i);
+            auto label    = this->Y_.at(i);
             auto distance = euclidean_distance(current, sample);
             distances.emplace_back(distance, label);
         }
@@ -115,35 +117,40 @@ class Knn {
             neighbors.push_back(label);
         }
         std::unordered_map<int, int> frequency;
-        for (auto neighbor : neighbors) {
-            ++frequency[neighbor];
-        }
+        for (auto neighbor : neighbors) { ++frequency[neighbor]; }
         std::pair<int, int> predicted;
-        predicted.first = -1;
+        predicted.first  = -1;
         predicted.second = -1;
         for (auto& kv : frequency) {
             if (kv.second > predicted.second) {
                 predicted.second = kv.second;
-                predicted.first = kv.first;
+                predicted.first  = kv.first;
             }
         }
         return predicted.first;
     }
 };
-}  // namespace k_nearest_neighbors
-}  // namespace machine_learning
+} // namespace k_nearest_neighbors
+} // namespace machine_learning
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     std::cout << "------- Test 1 -------" << std::endl;
-    std::vector<std::vector<double>> X1 = {{0.0, 0.0}, {0.25, 0.25},
-                                           {0.0, 0.5}, {0.5, 0.5},
-                                           {1.0, 0.5}, {1.0, 1.0}};
+    std::vector<std::vector<double>> X1 = {
+        { 0.0,  0.0},
+        {0.25, 0.25},
+        { 0.0,  0.5},
+        { 0.5,  0.5},
+        { 1.0,  0.5},
+        { 1.0,  1.0}
+    };
     std::vector<int> Y1 = {1, 1, 1, 1, 2, 2};
-    auto model1 = machine_learning::k_nearest_neighbors::Knn(X1, Y1);
+    auto model1         = machine_learning::k_nearest_neighbors::Knn(X1, Y1);
     std::vector<double> sample1 = {1.2, 1.2};
     std::vector<double> sample2 = {0.1, 0.1};
     std::vector<double> sample3 = {0.1, 0.5};
@@ -155,10 +162,17 @@ static void test() {
     std::cout << "... Passed" << std::endl;
     std::cout << "------- Test 2 -------" << std::endl;
     std::vector<std::vector<double>> X2 = {
-        {0.0, 0.0, 0.0}, {0.25, 0.25, 0.0}, {0.0, 0.5, 0.0}, {0.5, 0.5, 0.0},
-        {1.0, 0.5, 0.0}, {1.0, 1.0, 0.0},   {1.0, 1.0, 1.0}, {1.5, 1.5, 1.0}};
+        { 0.0,  0.0, 0.0},
+        {0.25, 0.25, 0.0},
+        { 0.0,  0.5, 0.0},
+        { 0.5,  0.5, 0.0},
+        { 1.0,  0.5, 0.0},
+        { 1.0,  1.0, 0.0},
+        { 1.0,  1.0, 1.0},
+        { 1.5,  1.5, 1.0}
+    };
     std::vector<int> Y2 = {1, 1, 1, 1, 2, 2, 3, 3};
-    auto model2 = machine_learning::k_nearest_neighbors::Knn(X2, Y2);
+    auto model2         = machine_learning::k_nearest_neighbors::Knn(X2, Y2);
     std::vector<double> sample5 = {1.2, 1.2, 0.0};
     std::vector<double> sample6 = {0.1, 0.1, 0.0};
     std::vector<double> sample7 = {0.1, 0.5, 0.0};
@@ -171,9 +185,9 @@ static void test() {
     std::cout << "------- Test 3 -------" << std::endl;
     std::vector<std::vector<double>> X3 = {{0.0}, {1.0}, {2.0}, {3.0},
                                            {4.0}, {5.0}, {6.0}, {7.0}};
-    std::vector<int> Y3 = {1, 1, 1, 1, 2, 2, 2, 2};
+    std::vector<int>                 Y3 = {1, 1, 1, 1, 2, 2, 2, 2};
     auto model3 = machine_learning::k_nearest_neighbors::Knn(X3, Y3);
-    std::vector<double> sample9 = {0.5};
+    std::vector<double> sample9  = {0.5};
     std::vector<double> sample10 = {2.9};
     std::vector<double> sample11 = {5.5};
     std::vector<double> sample12 = {7.5};
@@ -188,7 +202,8 @@ static void test() {
  * @brief Main function
  * @return int 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

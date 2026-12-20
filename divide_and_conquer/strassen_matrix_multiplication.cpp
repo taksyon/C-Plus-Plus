@@ -10,11 +10,11 @@
  *
  * @author [AshishYUO](https://github.com/AshishYUO)
  */
-#include <cassert>   /// For assert operation
-#include <chrono>    /// For std::chrono; time measurement
-#include <iostream>  /// For I/O operations
-#include <tuple>     /// For std::tuple
-#include <vector>    /// For creating dynamic arrays
+#include <cassert>  /// For assert operation
+#include <chrono>   /// For std::chrono; time measurement
+#include <iostream> /// For I/O operations
+#include <tuple>    /// For std::tuple
+#include <vector>   /// For creating dynamic arrays
 
 /**
  * @namespace divide_and_conquer
@@ -34,13 +34,14 @@ constexpr size_t MAX_SIZE = ~0ULL;
  * @brief Matrix class.
  */
 template <typename T,
-          typename = typename std::enable_if<
-              std::is_integral<T>::value || std::is_floating_point<T>::value,
-              bool>::type>
+          typename =
+              typename std::enable_if<std::is_integral<T>::value ||
+                                          std::is_floating_point<T>::value,
+                                      bool>::type>
 class Matrix {
     std::vector<std::vector<T>> _mat;
 
- public:
+  public:
     /**
      * @brief Constructor
      * @tparam Integer ensuring integers are being evaluated and not other
@@ -48,8 +49,8 @@ class Matrix {
      * @param size denoting the size of Matrix as size x size
      */
     template <typename Integer,
-              typename = typename std::enable_if<
-                  std::is_integral<Integer>::value, Integer>::type>
+              typename = typename std::
+                  enable_if<std::is_integral<Integer>::value, Integer>::type>
     explicit Matrix(const Integer size) {
         for (size_t i = 0; i < size; ++i) {
             _mat.emplace_back(std::vector<T>(size, 0));
@@ -64,8 +65,8 @@ class Matrix {
      * @param cols denoting the total elements in each row of Matrix
      */
     template <typename Integer,
-              typename = typename std::enable_if<
-                  std::is_integral<Integer>::value, Integer>::type>
+              typename = typename std::
+                  enable_if<std::is_integral<Integer>::value, Integer>::type>
     Matrix(const Integer rows, const Integer cols) {
         for (size_t i = 0; i < rows; ++i) {
             _mat.emplace_back(std::vector<T>(cols, 0));
@@ -76,7 +77,9 @@ class Matrix {
      * @brief Get the matrix shape
      * @returns pair of integer denoting total rows and columns
      */
-    inline std::pair<size_t, size_t> size() const {
+    inline
+    std::pair<size_t, size_t>
+    size() const {
         return {_mat.size(), _mat[0].size()};
     }
 
@@ -88,9 +91,11 @@ class Matrix {
      * @returns the address of the element (here ith row or array)
      */
     template <typename Integer,
-              typename = typename std::enable_if<
-                  std::is_integral<Integer>::value, Integer>::type>
-    inline std::vector<T> &operator[](const Integer index) {
+              typename = typename std::
+                  enable_if<std::is_integral<Integer>::value, Integer>::type>
+    inline
+    std::vector<T>&
+    operator[](const Integer index) {
         return _mat[index];
     }
 
@@ -103,14 +108,16 @@ class Matrix {
      * @returns A slice of (row_end - row_start) x (col_end - col_start) size of
      * array starting from row_start row and col_start column
      */
-    Matrix slice(const size_t row_start, const size_t row_end = MAX_SIZE,
-                 const size_t col_start = MAX_SIZE,
-                 const size_t col_end = MAX_SIZE) const {
+    Matrix
+    slice(const size_t row_start,
+          const size_t row_end   = MAX_SIZE,
+          const size_t col_start = MAX_SIZE,
+          const size_t col_end   = MAX_SIZE) const {
         const size_t h_size =
             (row_end != MAX_SIZE ? row_end : _mat.size()) - row_start;
         const size_t v_size = (col_end != MAX_SIZE ? col_end : _mat[0].size()) -
                               (col_start != MAX_SIZE ? col_start : 0);
-        Matrix result = Matrix<T>(h_size, v_size);
+        Matrix       result = Matrix<T>(h_size, v_size);
 
         const size_t v_start = (col_start != MAX_SIZE ? col_start : 0);
         for (size_t i = 0; i < h_size; ++i) {
@@ -127,11 +134,13 @@ class Matrix {
      * @param other the other matrix: note that this array is not modified
      * @returns void, but modifies the current array
      */
-    template <typename Number, typename = typename std::enable_if<
-                                   std::is_integral<Number>::value ||
-                                       std::is_floating_point<Number>::value,
-                                   Number>::type>
-    void h_stack(const Matrix<Number> &other) {
+    template <typename Number,
+              typename = typename std::
+                  enable_if<std::is_integral<Number>::value ||
+                                std::is_floating_point<Number>::value,
+                            Number>::type>
+    void
+    h_stack(const Matrix<Number>& other) {
         assert(_mat.size() == other._mat.size());
         for (size_t i = 0; i < other._mat.size(); ++i) {
             for (size_t j = 0; j < other._mat[i].size(); ++j) {
@@ -146,11 +155,13 @@ class Matrix {
      * @param other the other matrix: note that this array is not modified
      * @returns void, but modifies the current array
      */
-    template <typename Number, typename = typename std::enable_if<
-                                   std::is_integral<Number>::value ||
-                                       std::is_floating_point<Number>::value,
-                                   Number>::type>
-    void v_stack(const Matrix<Number> &other) {
+    template <typename Number,
+              typename = typename std::
+                  enable_if<std::is_integral<Number>::value ||
+                                std::is_floating_point<Number>::value,
+                            Number>::type>
+    void
+    v_stack(const Matrix<Number>& other) {
         assert(_mat[0].size() == other._mat[0].size());
         for (size_t i = 0; i < other._mat.size(); ++i) {
             _mat.emplace_back(std::vector<T>(other._mat[i].size()));
@@ -166,11 +177,13 @@ class Matrix {
      * @param other Other matrix to add to this
      * @returns new matrix
      */
-    template <typename Number, typename = typename std::enable_if<
-                                   std::is_integral<Number>::value ||
-                                       std::is_floating_point<Number>::value,
-                                   bool>::type>
-    Matrix operator+(const Matrix<Number> &other) const {
+    template <typename Number,
+              typename = typename std::
+                  enable_if<std::is_integral<Number>::value ||
+                                std::is_floating_point<Number>::value,
+                            bool>::type>
+    Matrix
+    operator+(const Matrix<Number>& other) const {
         assert(this->size() == other.size());
         Matrix C = Matrix<Number>(_mat.size(), _mat[0].size());
         for (size_t i = 0; i < _mat.size(); ++i) {
@@ -187,11 +200,13 @@ class Matrix {
      * @param other Other matrix to add to this
      * @returns reference of current matrix
      */
-    template <typename Number, typename = typename std::enable_if<
-                                   std::is_integral<Number>::value ||
-                                       std::is_floating_point<Number>::value,
-                                   bool>::type>
-    Matrix &operator+=(const Matrix<Number> &other) const {
+    template <typename Number,
+              typename = typename std::
+                  enable_if<std::is_integral<Number>::value ||
+                                std::is_floating_point<Number>::value,
+                            bool>::type>
+    Matrix&
+    operator+=(const Matrix<Number>& other) const {
         assert(this->size() == other.size());
         for (size_t i = 0; i < _mat.size(); ++i) {
             for (size_t j = 0; j < _mat[i].size(); ++j) {
@@ -207,11 +222,13 @@ class Matrix {
      * @param other Other matrix to subtract to this
      * @returns new matrix
      */
-    template <typename Number, typename = typename std::enable_if<
-                                   std::is_integral<Number>::value ||
-                                       std::is_floating_point<Number>::value,
-                                   bool>::type>
-    Matrix operator-(const Matrix<Number> &other) const {
+    template <typename Number,
+              typename = typename std::
+                  enable_if<std::is_integral<Number>::value ||
+                                std::is_floating_point<Number>::value,
+                            bool>::type>
+    Matrix
+    operator-(const Matrix<Number>& other) const {
         assert(this->size() == other.size());
         Matrix C = Matrix<Number>(_mat.size(), _mat[0].size());
         for (size_t i = 0; i < _mat.size(); ++i) {
@@ -228,11 +245,13 @@ class Matrix {
      * @param other Other matrix to Subtract to this
      * @returns reference of current matrix
      */
-    template <typename Number, typename = typename std::enable_if<
-                                   std::is_integral<Number>::value ||
-                                       std::is_floating_point<Number>::value,
-                                   bool>::type>
-    Matrix &operator-=(const Matrix<Number> &other) const {
+    template <typename Number,
+              typename = typename std::
+                  enable_if<std::is_integral<Number>::value ||
+                                std::is_floating_point<Number>::value,
+                            bool>::type>
+    Matrix&
+    operator-=(const Matrix<Number>& other) const {
         assert(this->size() == other.size());
         for (size_t i = 0; i < _mat.size(); ++i) {
             for (size_t j = 0; j < _mat[i].size(); ++j) {
@@ -248,13 +267,16 @@ class Matrix {
      * @param other Other matrix to multiply to this
      * @returns new matrix
      */
-    template <typename Number, typename = typename std::enable_if<
-                                   std::is_integral<Number>::value ||
-                                       std::is_floating_point<Number>::value,
-                                   bool>::type>
-    inline Matrix operator*(const Matrix<Number> &other) const {
+    template <typename Number,
+              typename = typename std::
+                  enable_if<std::is_integral<Number>::value ||
+                                std::is_floating_point<Number>::value,
+                            bool>::type>
+    inline
+    Matrix
+    operator*(const Matrix<Number>& other) const {
         assert(_mat[0].size() == other._mat.size());
-        auto size = this->size();
+        auto         size = this->size();
         const size_t row = size.first, col = size.second;
         // Main condition for applying strassen's method:
         // 1: matrix should be a square matrix
@@ -270,11 +292,14 @@ class Matrix {
      * @param other Other real number to multiply to current matrix
      * @returns new matrix
      */
-    template <typename Number, typename = typename std::enable_if<
-                                   std::is_integral<Number>::value ||
-                                       std::is_floating_point<Number>::value,
-                                   bool>::type>
-    inline Matrix operator*(const Number other) const {
+    template <typename Number,
+              typename = typename std::
+                  enable_if<std::is_integral<Number>::value ||
+                                std::is_floating_point<Number>::value,
+                            bool>::type>
+    inline
+    Matrix
+    operator*(const Number other) const {
         Matrix C = Matrix<Number>(_mat.size(), _mat[0].size());
         for (size_t i = 0; i < _mat.size(); ++i) {
             for (size_t j = 0; j < _mat[i].size(); ++j) {
@@ -290,15 +315,15 @@ class Matrix {
      * @param other Other matrix to multiply to this
      * @returns reference of current matrix
      */
-    template <typename Number, typename = typename std::enable_if<
-                                   std::is_integral<Number>::value ||
-                                       std::is_floating_point<Number>::value,
-                                   bool>::type>
-    Matrix &operator*=(const Number other) const {
+    template <typename Number,
+              typename = typename std::
+                  enable_if<std::is_integral<Number>::value ||
+                                std::is_floating_point<Number>::value,
+                            bool>::type>
+    Matrix&
+    operator*=(const Number other) const {
         for (size_t i = 0; i < _mat.size(); ++i) {
-            for (size_t j = 0; j < _mat[i].size(); ++j) {
-                _mat[i][j] *= other;
-            }
+            for (size_t j = 0; j < _mat[i].size(); ++j) { _mat[i][j] *= other; }
         }
         return this;
     }
@@ -309,11 +334,13 @@ class Matrix {
      * @param other Other matrix to multiply to this
      * @returns new matrix
      */
-    template <typename Number, typename = typename std::enable_if<
-                                   std::is_integral<Number>::value ||
-                                       std::is_floating_point<Number>::value,
-                                   bool>::type>
-    Matrix naive_multiplication(const Matrix<Number> &other) const {
+    template <typename Number,
+              typename = typename std::
+                  enable_if<std::is_integral<Number>::value ||
+                                std::is_floating_point<Number>::value,
+                            bool>::type>
+    Matrix
+    naive_multiplication(const Matrix<Number>& other) const {
         Matrix C = Matrix<Number>(_mat.size(), other._mat[0].size());
 
         for (size_t i = 0; i < _mat.size(); ++i) {
@@ -333,11 +360,13 @@ class Matrix {
      * @param other Other matrix to multiply to this
      * @returns new matrix
      */
-    template <typename Number, typename = typename std::enable_if<
-                                   std::is_integral<Number>::value ||
-                                       std::is_floating_point<Number>::value,
-                                   bool>::type>
-    Matrix strassens_multiplication(const Matrix<Number> &other) const {
+    template <typename Number,
+              typename = typename std::
+                  enable_if<std::is_integral<Number>::value ||
+                                std::is_floating_point<Number>::value,
+                            bool>::type>
+    Matrix
+    strassens_multiplication(const Matrix<Number>& other) const {
         const size_t size = _mat.size();
         // Base case: when a matrix is small enough for faster naive
         // multiplication, or the matrix is of odd size, then go with the naive
@@ -347,22 +376,22 @@ class Matrix {
             return this->naive_multiplication(other);
         } else {
             const Matrix<Number>
-                A = this->slice(0ULL, size >> 1, 0ULL, size >> 1),
-                B = this->slice(0ULL, size >> 1, size >> 1, size),
-                C = this->slice(size >> 1, size, 0ULL, size >> 1),
-                D = this->slice(size >> 1, size, size >> 1, size),
-                E = other.slice(0ULL, size >> 1, 0ULL, size >> 1),
-                F = other.slice(0ULL, size >> 1, size >> 1, size),
-                G = other.slice(size >> 1, size, 0ULL, size >> 1),
-                H = other.slice(size >> 1, size, size >> 1, size);
+                A      = this->slice(0ULL, size >> 1, 0ULL, size >> 1),
+                B      = this->slice(0ULL, size >> 1, size >> 1, size),
+                C      = this->slice(size >> 1, size, 0ULL, size >> 1),
+                D      = this->slice(size >> 1, size, size >> 1, size),
+                E      = other.slice(0ULL, size >> 1, 0ULL, size >> 1),
+                F      = other.slice(0ULL, size >> 1, size >> 1, size),
+                G      = other.slice(size >> 1, size, 0ULL, size >> 1),
+                H      = other.slice(size >> 1, size, size >> 1, size);
 
-            Matrix P1 = A.strassens_multiplication(F - H);
-            Matrix P2 = (A + B).strassens_multiplication(H);
-            Matrix P3 = (C + D).strassens_multiplication(E);
-            Matrix P4 = D.strassens_multiplication(G - E);
-            Matrix P5 = (A + D).strassens_multiplication(E + H);
-            Matrix P6 = (B - D).strassens_multiplication(G + H);
-            Matrix P7 = (A - C).strassens_multiplication(E + F);
+            Matrix P1  = A.strassens_multiplication(F - H);
+            Matrix P2  = (A + B).strassens_multiplication(H);
+            Matrix P3  = (C + D).strassens_multiplication(E);
+            Matrix P4  = D.strassens_multiplication(G - E);
+            Matrix P5  = (A + D).strassens_multiplication(E + H);
+            Matrix P6  = (B - D).strassens_multiplication(G + H);
+            Matrix P7  = (A - C).strassens_multiplication(E + F);
 
             // Building final matrix C11 would be
             //     [      |      ]
@@ -390,71 +419,68 @@ class Matrix {
      * @param other other matrix to compare
      * @returns whether they are equal or not
      */
-    bool operator==(const Matrix<T> &other) const {
+    bool
+    operator==(const Matrix<T>& other) const {
         if (_mat.size() != other._mat.size() ||
             _mat[0].size() != other._mat[0].size()) {
             return false;
         }
         for (size_t i = 0; i < _mat.size(); ++i) {
             for (size_t j = 0; j < _mat[i].size(); ++j) {
-                if (_mat[i][j] != other._mat[i][j]) {
-                    return false;
-                }
+                if (_mat[i][j] != other._mat[i][j]) { return false; }
             }
         }
         return true;
     }
 
-    friend std::ostream &operator<<(std::ostream &out, const Matrix<T> &mat) {
-        for (auto &row : mat._mat) {
-            for (auto &elem : row) {
-                out << elem << " ";
-            }
+    friend
+    std::ostream&
+    operator<<(std::ostream& out, const Matrix<T>& mat) {
+        for (auto& row : mat._mat) {
+            for (auto& elem : row) { out << elem << " "; }
             out << "\n";
         }
         return out << "\n";
     }
 };
 
-}  // namespace strassens_multiplication
+} // namespace strassens_multiplication
 
-}  // namespace divide_and_conquer
+} // namespace divide_and_conquer
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     const size_t s = 512;
-    auto matrix_demo =
+    auto         matrix_demo =
         divide_and_conquer::strassens_multiplication::Matrix<size_t>(s, s);
 
     for (size_t i = 0; i < s; ++i) {
-        for (size_t j = 0; j < s; ++j) {
-            matrix_demo[i][j] = i + j;
-        }
+        for (size_t j = 0; j < s; ++j) { matrix_demo[i][j] = i + j; }
     }
 
     auto matrix_demo2 =
         divide_and_conquer::strassens_multiplication::Matrix<size_t>(s, s);
     for (size_t i = 0; i < s; ++i) {
-        for (size_t j = 0; j < s; ++j) {
-            matrix_demo2[i][j] = 2 + i + j;
-        }
+        for (size_t j = 0; j < s; ++j) { matrix_demo2[i][j] = 2 + i + j; }
     }
 
-    auto start = std::chrono::system_clock::now();
-    auto Mat3 = matrix_demo2 * matrix_demo;
-    auto end = std::chrono::system_clock::now();
+    auto start                         = std::chrono::system_clock::now();
+    auto Mat3                          = matrix_demo2 * matrix_demo;
+    auto end                           = std::chrono::system_clock::now();
 
     std::chrono::duration<double> time = (end - start);
     std::cout << "Strassen time: " << time.count() << "s" << std::endl;
 
-    start = std::chrono::system_clock::now();
+    start     = std::chrono::system_clock::now();
     auto conf = matrix_demo2.naive_multiplication(matrix_demo);
-    end = std::chrono::system_clock::now();
+    end       = std::chrono::system_clock::now();
 
-    time = end - start;
+    time      = end - start;
     std::cout << "Normal time: " << time.count() << "s" << std::endl;
 
     // std::cout << Mat3 << conf << std::endl;
@@ -465,7 +491,8 @@ static void test() {
  * @brief main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementation
+int
+main() {
+    test(); // run self-test implementation
     return 0;
 }

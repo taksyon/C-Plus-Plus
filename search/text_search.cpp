@@ -6,7 +6,7 @@
 #include <cstdlib>
 #include <iostream>
 #ifdef _MSC_VER
-#include <string>  // required for MS Visual C++
+#include <string> // required for MS Visual C++
 #else
 #include <cstring>
 #endif
@@ -16,13 +16,12 @@
  * @param word takes an std::string as input
  * @returns std::string
  */
-std::string lower(std::string word) {
-    int length = word.length();
-    std::string lc = "";
+std::string
+lower(std::string word) {
+    int         length = word.length();
+    std::string lc     = "";
 
-    for (int i = 0; i < length; i++) {
-        lc += tolower(word[i]);
-    }
+    for (int i = 0; i < length; i++) { lc += tolower(word[i]); }
 
     return lc;
 }
@@ -31,7 +30,9 @@ std::string lower(std::string word) {
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     assert(lower("abcd").compare("abcd") == 0);
     assert(lower("abc").compare("abcd") == -1);
     assert(lower("abcd").compare("abc") == 1);
@@ -41,8 +42,9 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     std::string paragraph;
     std::cout << "Please enter your paragraph: \n";
     std::getline(std::cin, paragraph);
@@ -65,8 +67,8 @@ int main() {
                     paragraph);  // convert std::string paragraph to lowercase
                                  // and store it in std::string lowerCase
                 std::string lowerCaseWord =
-                    lower(word);  // convert std::string paragraph to lowercase
-                                  // and store it in std::string lowerCase
+                    lower(word); // convert std::string paragraph to lowercase
+                                 // and store it in std::string lowerCase
 
                 std::cout << "Hello, your word is " << word << "!\n";
                 if (lowerCase.find(lowerCaseWord) == std::string::npos) {

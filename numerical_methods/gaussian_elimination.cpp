@@ -6,7 +6,8 @@
 #include <iostream>
 
 /** Main function */
-int main() {
+int
+main() {
     int mat_size, i, j, step;
 
     std::cout << "Matrix size: ";
@@ -16,8 +17,7 @@ int main() {
     double **mat = new double *[mat_size + 1], **x = new double *[mat_size];
     for (i = 0; i <= mat_size; i++) {
         mat[i] = new double[mat_size + 1];
-        if (i < mat_size)
-            x[i] = new double[mat_size + 1];
+        if (i < mat_size) { x[i] = new double[mat_size + 1]; }
     }
 
     // get the matrix elements from user
@@ -25,7 +25,7 @@ int main() {
     for (i = 0; i < mat_size; i++) {
         for (j = 0; j <= mat_size; j++) {
             std::cin >>
-                mat[i][j];  // Enter (mat_size*mat_size) value of the matrix.
+                mat[i][j]; // Enter (mat_size*mat_size) value of the matrix.
         }
     }
 
@@ -34,8 +34,9 @@ int main() {
         for (i = step; i < mat_size - 1; i++) {
             double a = (mat[i + 1][step] / mat[step][step]);
 
-            for (j = step; j <= mat_size; j++)
+            for (j = step; j <= mat_size; j++) {
                 mat[i + 1][j] = mat[i + 1][j] - (a * mat[step][j]);
+            }
         }
     }
 
@@ -54,20 +55,20 @@ int main() {
         double sum = 0;
         for (j = mat_size - 1; j > i; j--) {
             x[i][j] = x[j][j] * x[i][j];
-            sum = x[i][j] + sum;
+            sum     = x[i][j] + sum;
         }
-        if (x[i][i] == 0)
+        if (x[i][i] == 0) {
             x[i][i] = 0;
-        else
+        } else {
             x[i][i] = (x[i][mat_size] - sum) / (x[i][i]);
+        }
 
         std::cout << "x" << i << "= " << x[i][i] << std::endl;
     }
 
     for (i = 0; i <= mat_size; i++) {
         delete[] mat[i];
-        if (i < mat_size)
-            delete[] x[i];
+        if (i < mat_size) { delete[] x[i]; }
     }
     delete[] mat;
     delete[] x;

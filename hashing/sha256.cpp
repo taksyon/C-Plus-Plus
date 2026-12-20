@@ -12,14 +12,14 @@
  * used for authenticating software packages and secure password hashing.
  */
 
-#include <array>     /// For std::array
-#include <cassert>   /// For assert
-#include <cstdint>   /// For uint8_t, uint32_t and uint64_t data types
-#include <iomanip>   /// For std::setfill and std::setw
-#include <iostream>  /// For IO operations
-#include <sstream>   /// For std::stringstream
-#include <utility>   /// For std::move
-#include <vector>    /// For std::vector
+#include <array>    /// For std::array
+#include <cassert>  /// For assert
+#include <cstdint>  /// For uint8_t, uint32_t and uint64_t data types
+#include <iomanip>  /// For std::setfill and std::setw
+#include <iostream> /// For IO operations
+#include <sstream>  /// For std::stringstream
+#include <utility>  /// For std::move
+#include <vector>   /// For std::vector
 
 /**
  * @namespace hashing
@@ -44,8 +44,8 @@ class Hash {
                                     0xA54FF53A, 0x510E527F, 0x9B05688C,
                                     0x1F83D9AB, 0x5BE0CD19};
 
- public:
-    void update(const std::array<uint32_t, 64> &blocks);
+  public:
+    void        update(const std::array<uint32_t, 64>& blocks);
     std::string to_string() const;
 };
 
@@ -55,7 +55,8 @@ class Hash {
  * @param rotate Number of bits to rotate
  * @return uint32_t The rotated integer
  */
-uint32_t right_rotate(uint32_t n, size_t rotate) {
+uint32_t
+right_rotate(uint32_t n, size_t rotate) {
     return (n >> rotate) | (n << (32 - rotate));
 }
 
@@ -64,7 +65,8 @@ uint32_t right_rotate(uint32_t n, size_t rotate) {
  * @param blocks Message schedule array
  * @return void
  */
-void Hash::update(const std::array<uint32_t, 64> &blocks) {
+void
+Hash::update(const std::array<uint32_t, 64>& blocks) {
     // Initialize array of round constants with first 32 bits of the fractional
     // parts of the cube roots of the first 64 primes 2..311
     const std::array<uint32_t, 64> round_constants = {
@@ -99,17 +101,17 @@ void Hash::update(const std::array<uint32_t, 64> &blocks) {
             h + s1 + ch + round_constants[block_num] + blocks[block_num];
         const auto s0 =
             right_rotate(a, 2) ^ right_rotate(a, 13) ^ right_rotate(a, 22);
-        const auto maj = (a & b) ^ (a & c) ^ (b & c);
+        const auto maj   = (a & b) ^ (a & c) ^ (b & c);
         const auto temp2 = s0 + maj;
 
-        h = g;
-        g = f;
-        f = e;
-        e = d + temp1;
-        d = c;
-        c = b;
-        b = a;
-        a = temp1 + temp2;
+        h                = g;
+        g                = f;
+        f                = e;
+        e                = d + temp1;
+        d                = c;
+        c                = b;
+        b                = a;
+        a                = temp1 + temp2;
     }
 
     // Update hash values
@@ -127,7 +129,8 @@ void Hash::update(const std::array<uint32_t, 64> &blocks) {
  * @brief Convert the hash to a hexadecimal string
  * @return std::string Final hash value
  */
-std::string Hash::to_string() const {
+std::string
+Hash::to_string() const {
     std::stringstream ss;
     for (size_t i = 0; i < 8; ++i) {
         ss << std::hex << std::setfill('0') << std::setw(8) << hash[i];
@@ -140,10 +143,9 @@ std::string Hash::to_string() const {
  * @param input Input string
  * @return size_t Size of the padded input
  */
-std::size_t compute_padded_size(const std::size_t input_size) {
-    if (input_size % 64 < 56) {
-        return input_size + 64 - (input_size % 64);
-    }
+std::size_t
+compute_padded_size(const std::size_t input_size) {
+    if (input_size % 64 < 56) { return input_size + 64 - (input_size % 64); }
     return input_size + 128 - (input_size % 64);
 }
 
@@ -154,7 +156,8 @@ std::size_t compute_padded_size(const std::size_t input_size) {
  * @return uint8_t Byte at position byte_num
  */
 template <typename T>
-uint8_t extract_byte(const T in_value, const std::size_t byte_num) {
+uint8_t
+extract_byte(const T in_value, const std::size_t byte_num) {
     if (sizeof(in_value) <= byte_num) {
         throw std::out_of_range("Byte at index byte_num does not exist");
     }
@@ -167,18 +170,13 @@ uint8_t extract_byte(const T in_value, const std::size_t byte_num) {
  * @param pos Position of character to be returned
  * @return char Character at the index pos in the padded string
  */
-char get_char(const std::string &input, std::size_t pos) {
+char
+get_char(const std::string& input, std::size_t pos) {
     const auto input_size = input.length();
-    if (pos < input_size) {
-        return input[pos];
-    }
-    if (pos == input_size) {
-        return '\x80';
-    }
+    if (pos < input_size) { return input[pos]; }
+    if (pos == input_size) { return '\x80'; }
     const auto padded_input_size = compute_padded_size(input_size);
-    if (pos < padded_input_size - 8) {
-        return '\x00';
-    }
+    if (pos < padded_input_size - 8) { return '\x00'; }
     if (padded_input_size <= pos) {
         throw std::out_of_range("pos is out of range");
     }
@@ -192,8 +190,8 @@ char get_char(const std::string &input, std::size_t pos) {
  * @param byte_num Position of the first byte of the chunk
  * @return std::array<uint32_t, 64> Message schedule array
  */
-std::array<uint32_t, 64> create_message_schedule_array(const std::string &input,
-                                                       const size_t byte_num) {
+std::array<uint32_t, 64>
+create_message_schedule_array(const std::string& input, const size_t byte_num) {
     std::array<uint32_t, 64> blocks{};
 
     // Copy chunk into first 16 words of the message schedule array
@@ -229,7 +227,8 @@ std::array<uint32_t, 64> create_message_schedule_array(const std::string &input,
  * @param input Input string
  * @return std::string The final hash value
  */
-std::string sha256(const std::string &input) {
+std::string
+sha256(const std::string& input) {
     Hash h;
     // Process message in successive 512-bit (64-byte) chunks
     for (size_t byte_num = 0; byte_num < compute_padded_size(input.length());
@@ -238,32 +237,36 @@ std::string sha256(const std::string &input) {
     }
     return h.to_string();
 }
-}  // namespace sha256
-}  // namespace hashing
+} // namespace sha256
+} // namespace hashing
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test_compute_padded_size() {
+static
+void
+test_compute_padded_size() {
     assert(hashing::sha256::compute_padded_size(55) == 64);
     assert(hashing::sha256::compute_padded_size(56) == 128);
     assert(hashing::sha256::compute_padded_size(130) == 192);
 }
 
-static void test_extract_byte() {
+static
+void
+test_extract_byte() {
     assert(hashing::sha256::extract_byte<uint32_t>(512, 0) == 0);
     assert(hashing::sha256::extract_byte<uint32_t>(512, 1) == 2);
     bool exception = false;
     try {
         hashing::sha256::extract_byte<uint32_t>(512, 5);
-    } catch (const std::out_of_range &) {
-        exception = true;
-    }
+    } catch (const std::out_of_range&) { exception = true; }
     assert(exception);
 }
 
-static void test_get_char() {
+static
+void
+test_get_char() {
     assert(hashing::sha256::get_char("test", 3) == 't');
     assert(hashing::sha256::get_char("test", 4) == '\x80');
     assert(hashing::sha256::get_char("test", 5) == '\x00');
@@ -271,19 +274,21 @@ static void test_get_char() {
     bool exception = false;
     try {
         hashing::sha256::get_char("test", 64);
-    } catch (const std::out_of_range &) {
-        exception = true;
-    }
+    } catch (const std::out_of_range&) { exception = true; }
     assert(exception);
 }
 
-static void test_right_rotate() {
+static
+void
+test_right_rotate() {
     assert(hashing::sha256::right_rotate(128, 3) == 16);
     assert(hashing::sha256::right_rotate(1, 30) == 4);
     assert(hashing::sha256::right_rotate(6, 30) == 24);
 }
 
-static void test_sha256() {
+static
+void
+test_sha256() {
     struct TestCase {
         const std::string input;
         const std::string expected_hash;
@@ -304,12 +309,14 @@ static void test_sha256() {
         TestCase("Hello World!",
                  "7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9"
                  "069")};
-    for (const auto &tc : test_cases) {
+    for (const auto& tc : test_cases) {
         assert(hashing::sha256::sha256(tc.input) == tc.expected_hash);
     }
 }
 
-static void test() {
+static
+void
+test() {
     test_compute_padded_size();
     test_extract_byte();
     test_get_char();
@@ -323,7 +330,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // Run self-test implementations
+int
+main() {
+    test(); // Run self-test implementations
     return 0;
 }

@@ -17,10 +17,10 @@
  * here](https://en.wikipedia.org/wiki/Exponentiation_by_squaring).
  * @author [Ashish Daulatabad](https://github.com/AshishYUO)
  */
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for IO operations
-#include <vector>    /// for std::vector STL
+#include <iostream> /// for IO operations
+#include <vector>   /// for std::vector STL
 
 /**
  * @namespace math
@@ -48,9 +48,10 @@ namespace linear_recurrence_matrix {
  * problem. We'll be multiplying the matrix with itself most of the time.
  */
 template <typename T = int64_t>
-std::vector<std::vector<T>> matrix_multiplication(
-    const std::vector<std::vector<T>>& _mat_a,
-    const std::vector<std::vector<T>>& _mat_b, const int64_t mod = 1000000007) {
+std::vector<std::vector<T>>
+matrix_multiplication(const std::vector<std::vector<T>>& _mat_a,
+                      const std::vector<std::vector<T>>& _mat_b,
+                      const int64_t                      mod = 1000000007) {
     // assert that columns in `_mat_a` and rows in `_mat_b` are equal
     assert(_mat_a[0].size() == _mat_b.size());
     std::vector<std::vector<T>> _mat_c(_mat_a.size(),
@@ -79,12 +80,11 @@ std::vector<std::vector<T>> matrix_multiplication(
  * @returns true if it is a zero matrix else false
  */
 template <typename T = int64_t>
-bool is_zero_matrix(const std::vector<std::vector<T>>& _mat) {
+bool
+is_zero_matrix(const std::vector<std::vector<T>>& _mat) {
     for (uint32_t i = 0; i < _mat.size(); ++i) {
         for (uint32_t j = 0; j < _mat[i].size(); ++j) {
-            if (_mat[i][j] != 0) {
-                return false;
-            }
+            if (_mat[i][j] != 0) { return false; }
         }
     }
     return true;
@@ -101,24 +101,21 @@ bool is_zero_matrix(const std::vector<std::vector<T>>& _mat) {
  * @returns the matrix _mat to the power `power (_mat^power)`
  */
 template <typename T = int64_t>
-std::vector<std::vector<T>> matrix_exponentiation(
-    std::vector<std::vector<T>> _mat, uint64_t power,
-    const int64_t mod = 1000000007) {
+std::vector<std::vector<T>>
+matrix_exponentiation(std::vector<std::vector<T>> _mat,
+                      uint64_t                    power,
+                      const int64_t               mod = 1000000007) {
     /**
      * Initializing answer as identity matrix. For simple binary
      * exponentiation reference, [see
      * here](https://github.com/TheAlgorithms/C-Plus-Plus/blob/master/math/modular_exponentiation.cpp)
      */
-    if (is_zero_matrix(_mat)) {
-        return _mat;
-    }
+    if (is_zero_matrix(_mat)) { return _mat; }
 
     std::vector<std::vector<T>> _mat_answer(_mat.size(),
                                             std::vector<T>(_mat.size(), 0));
 
-    for (uint32_t i = 0; i < _mat.size(); ++i) {
-        _mat_answer[i][i] = 1;
-    }
+    for (uint32_t i = 0; i < _mat.size(); ++i) { _mat_answer[i][i] = 1; }
     // exponentiation algorithm here.
     while (power > 0) {
         if (power & 1) {
@@ -152,10 +149,12 @@ std::vector<std::vector<T>> matrix_exponentiation(
  * recurrence series
  */
 template <typename T = int64_t>
-T get_nth_term_of_recurrence_series(
+T
+get_nth_term_of_recurrence_series(
     const std::vector<std::vector<T>>& _mat,
-    const std::vector<std::vector<T>>& _base_cases, uint64_t nth_term,
-    bool constant_or_sum_included = false) {
+    const std::vector<std::vector<T>>& _base_cases,
+    uint64_t                           nth_term,
+    bool                               constant_or_sum_included = false) {
     assert(_mat.size() == _base_cases.back().size());
 
     /**
@@ -183,14 +182,16 @@ T get_nth_term_of_recurrence_series(
         return _res.back().back();
     }
 }
-}  // namespace linear_recurrence_matrix
-}  // namespace math
+} // namespace linear_recurrence_matrix
+} // namespace math
 
 /**
  * @brief Self test-implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     /*
      * Example 1: [Fibonacci
      * series](https://en.wikipedia.org/wiki/Fibonacci_number);
@@ -204,7 +205,11 @@ static void test() {
      * Since, A.B....(n-1 times) = [fn-1   fn]
      * we can multiply B with itself n-1 times to obtain the required value
      */
-    std::vector<std::vector<int64_t>> fibonacci_matrix = {{0, 1}, {1, 1}},
+    std::vector<std::vector<int64_t>> fibonacci_matrix =
+                                          {
+                                              {0, 1},
+                                              {1, 1}
+    },
                                       fib_base_case = {{0, 1}};
 
     assert(math::linear_recurrence_matrix::get_nth_term_of_recurrence_series(
@@ -227,11 +232,14 @@ static void test() {
      * value ()
      */
 
-    std::vector<std::vector<int64_t>> tribonacci = {{0, 0, 1},
-                                                    {1, 0, 1},
-                                                    {0, 1, 1}},
+    std::vector<std::vector<int64_t>> tribonacci =
+                                          {
+                                              {0, 0, 1},
+                                              {1, 0, 1},
+                                              {0, 1, 1}
+    },
                                       trib_base_case = {
-                                          {0, 0, 1}};  // f0 = 0, f1 = 0, f2 = 1
+                                          {0, 0, 1}}; // f0 = 0, f1 = 0, f2 = 1
 
     assert(math::linear_recurrence_matrix::get_nth_term_of_recurrence_series(
                tribonacci, trib_base_case, 11) == 149LL);
@@ -250,9 +258,13 @@ static void test() {
      *                               [1   2]
      */
 
-    std::vector<std::vector<int64_t>> pell_recurrence = {{0, 1}, {1, 2}},
+    std::vector<std::vector<int64_t>> pell_recurrence =
+                                          {
+                                              {0, 1},
+                                              {1, 2}
+    },
                                       pell_base_case = {
-                                          {2, 2}};  // `f0 = 2, f1 = 2`
+                                          {2, 2}}; // `f0 = 2, f1 = 2`
 
     assert(math::linear_recurrence_matrix::get_nth_term_of_recurrence_series(
                pell_recurrence, pell_base_case, 15) == 551614LL);
@@ -280,9 +292,14 @@ static void test() {
      *                                    [0   1   2]
      */
 
-    std::vector<std::vector<int64_t>>
-        custom_recurrence = {{1, 0, 1}, {0, 0, 1}, {0, 1, 2}},
-        custom_base_case = {{7, 2, 2}};  // `c = 7, f0 = 2, f1 = 2`
+    std::vector<std::vector<int64_t>> custom_recurrence =
+                                          {
+                                              {1, 0, 1},
+                                              {0, 0, 1},
+                                              {0, 1, 2}
+    },
+                                      custom_base_case = {
+                                          {7, 2, 2}}; // `c = 7, f0 = 2, f1 = 2`
 
     assert(math::linear_recurrence_matrix::get_nth_term_of_recurrence_series(
                custom_recurrence, custom_base_case, 10, 1) == 18493LL);
@@ -313,11 +330,14 @@ static void test() {
      *                                [0   0   1]
      */
 
-    std::vector<std::vector<int64_t>> sum_fibo_recurrence = {{0, 1, 1},
-                                                             {1, 1, 1},
-                                                             {0, 0, 1}},
+    std::vector<std::vector<int64_t>> sum_fibo_recurrence =
+                                          {
+                                              {0, 1, 1},
+                                              {1, 1, 1},
+                                              {0, 0, 1}
+    },
                                       sum_fibo_base_case = {
-                                          {0, 1, 1}};  // `f0 = 0, f1 = 1`
+                                          {0, 1, 1}}; // `f0 = 0, f1 = 1`
 
     assert(math::linear_recurrence_matrix::get_nth_term_of_recurrence_series(
                sum_fibo_recurrence, sum_fibo_base_case, 13, 1) == 609LL);
@@ -350,10 +370,13 @@ static void test() {
      * value
      */
 
-    std::vector<std::vector<int64_t>> tribonacci_sum = {{0, 0, 1, 1},
-                                                        {1, 0, 1, 1},
-                                                        {0, 1, 1, 1},
-                                                        {0, 0, 0, 1}},
+    std::vector<std::vector<int64_t>> tribonacci_sum =
+                                          {
+                                              {0, 0, 1, 1},
+                                              {1, 0, 1, 1},
+                                              {0, 1, 1, 1},
+                                              {0, 0, 0, 1}
+    },
                                       trib_sum_base_case = {{0, 0, 1, 1}};
     // `f0 = 0, f1 = 0, f2 = 1, s = 1`
 
@@ -367,7 +390,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

@@ -37,12 +37,11 @@ namespace linked_list {
  * @returns true if there are only digits present in the string
  * @returns false if any other character is found
  */
-bool isDigit(const std::string& s) {
+bool
+isDigit(const std::string& s) {
     // function statements here
     for (char i : s) {
-        if (!isdigit(i)) {
-            return false;
-        }
+        if (!isdigit(i)) { return false; }
     }
     return true;
 }
@@ -51,38 +50,45 @@ bool isDigit(const std::string& s) {
  * A link class containing a value and pointer to another link
  */
 class link {
- private:
-    int pvalue;                   ///< value of the current link
+  private:
+    int                   pvalue; ///< value of the current link
     std::shared_ptr<link> psucc;  ///< pointer to the next value on the list
 
- public:
+  public:
     /**
      * function returns the integer value stored in the link.
      * @returns the integer value stored in the link.
      */
-    int val() { return pvalue; }
+    int
+    val() {
+        return pvalue;
+    }
 
     /**
      * function returns the pointer to next link
      * @returns the pointer to the next link
      * */
-    std::shared_ptr<link>& succ() { return psucc; }
+    std::shared_ptr<link>&
+    succ() {
+        return psucc;
+    }
 
     /**
      * Creates link with provided value and pointer to next link
      * @param value is the integer stored in the link
      */
-    explicit link(int value = 0) : pvalue(value), psucc(nullptr) {}
+    explicit link(int value = 0)
+        : pvalue(value), psucc(nullptr) {}
 };
 
 /**
  * A list class containing a sequence of links
  */
 class list {
- private:
-    std::shared_ptr<link> first;  ///< link before the actual first element
-    std::shared_ptr<link> last;   ///< last link on the list
- public:
+  private:
+    std::shared_ptr<link> first; ///< link before the actual first element
+    std::shared_ptr<link> last;  ///< last link on the list
+  public:
     /**
      * List constructor. Initializes the first and last link.
      */
@@ -90,17 +96,17 @@ class list {
         // Initialize the first link
         first = std::make_shared<link>();
         // Initialize the last link with the first link
-        last = nullptr;
+        last  = nullptr;
     }
 
     bool isEmpty();
 
-    void push_back(int new_elem);
-    void push_front(int new_elem);
-    void erase(int old_elem);
-    void display();
+    void                  push_back(int new_elem);
+    void                  push_front(int new_elem);
+    void                  erase(int old_elem);
+    void                  display();
     std::shared_ptr<link> search(int find_elem);
-    void reverse();
+    void                  reverse();
 };
 
 /**
@@ -108,7 +114,8 @@ class list {
  * @returns true if list is empty
  * @returns false if list is not empty
  */
-bool list::isEmpty() {
+bool
+list::isEmpty() {
     if (last == nullptr) {
         return true;
     } else {
@@ -120,13 +127,14 @@ bool list::isEmpty() {
  * function adds new element to the end of the list
  * @param new_elem to be added to the end of the list
  */
-void list::push_back(int new_elem) {
+void
+list::push_back(int new_elem) {
     if (isEmpty()) {
         first->succ() = std::make_shared<link>(new_elem);
-        last = first->succ();
+        last          = first->succ();
     } else {
         last->succ() = std::make_shared<link>(new_elem);
-        last = last->succ();
+        last         = last->succ();
     }
 }
 
@@ -134,14 +142,15 @@ void list::push_back(int new_elem) {
  * function adds new element to the beginning of the list
  * @param new_elem to be added to front of the list
  */
-void list::push_front(int new_elem) {
+void
+list::push_front(int new_elem) {
     if (isEmpty()) {
         first->succ() = std::make_shared<link>(new_elem);
-        last = first->succ();
+        last          = first->succ();
     } else {
         std::shared_ptr<link> t = std::make_shared<link>(new_elem);
-        t->succ() = first->succ();
-        first->succ() = t;
+        t->succ()               = first->succ();
+        first->succ()           = t;
     }
 }
 
@@ -149,36 +158,32 @@ void list::push_front(int new_elem) {
  * function erases old element from the list
  * @param old_elem to be erased from the list
  */
-void list::erase(int old_elem) {
+void
+list::erase(int old_elem) {
     if (isEmpty()) {
         std::cout << "List is Empty!";
         return;
     }
-    std::shared_ptr<link> t = first;
+    std::shared_ptr<link> t             = first;
     std::shared_ptr<link> to_be_removed = nullptr;
-    while (t != last && t->succ()->val() != old_elem) {
-        t = t->succ();
-    }
+    while (t != last && t->succ()->val() != old_elem) { t = t->succ(); }
     if (t == last) {
         std::cout << "Element not found\n";
         return;
     }
     to_be_removed = t->succ();
-    t->succ() = t->succ()->succ();
+    t->succ()     = t->succ()->succ();
     to_be_removed.reset();
-    if (t->succ() == nullptr) {
-        last = t;
-    }
-    if (first == last){
-        last = nullptr;
-    }
+    if (t->succ() == nullptr) { last = t; }
+    if (first == last) { last = nullptr; }
 }
 
 /**
  * function displays all the elements in the list
  * @returns 'void'
  */
-void list::display() {
+void
+list::display() {
     if (isEmpty()) {
         std::cout << "List is Empty!";
         return;
@@ -194,15 +199,14 @@ void list::display() {
  * function searchs for @param find_elem in the list
  * @param find_elem to be searched for in the list
  */
-std::shared_ptr<link> list::search(int find_elem) {
+std::shared_ptr<link>
+list::search(int find_elem) {
     if (isEmpty()) {
         std::cout << "List is Empty!";
         return nullptr;
     }
     std::shared_ptr<link> t = first;
-    while (t != last && t->succ()->val() != find_elem) {
-        t = t->succ();
-    }
+    while (t != last && t->succ()->val() != find_elem) { t = t->succ(); }
     if (t == last) {
         std::cout << "Element not found\n";
         return nullptr;
@@ -210,8 +214,8 @@ std::shared_ptr<link> list::search(int find_elem) {
     std::cout << "Element was found\n";
     return t->succ();
 }
-}  // namespace linked_list
-}  // namespace data_structures
+} // namespace linked_list
+} // namespace data_structures
 
 /**
  * Main function:
@@ -219,11 +223,12 @@ std::shared_ptr<link> list::search(int find_elem) {
  * Also allows user to search for and display values in the list.
  * @returns 0 on exit
  */
-int main() {
+int
+main() {
     data_structures::linked_list::list l;
-    int choice = 0;
-    int x = 0;
-    std::string s;
+    int                                choice = 0;
+    int                                x      = 0;
+    std::string                        s;
     do {
         std::cout << "\n1. Insert";
         std::cout << "\n2. Delete";
@@ -233,48 +238,44 @@ int main() {
         std::cout << "\n\nEnter you choice : ";
         std::cin >> choice;
         switch (choice) {
-            case 0:
-                std::cout << "\nQuitting the program...\n";
-                break;
-            case 1:
-                std::cout << "\nEnter the element to be inserted : ";
-                std::cin >> s;
+        case 0: std::cout << "\nQuitting the program...\n"; break;
+        case 1:
+            std::cout << "\nEnter the element to be inserted : ";
+            std::cin >> s;
 
-                if (data_structures::linked_list::isDigit(s)) {
-                    x = std::stoi(s);
-                    l.push_back(x);
-                } else {
-                    std::cout << "Wrong Input!\n";
-                }
-                break;
-            case 2:
-                std::cout << "\nEnter the element to be removed : ";
-                std::cin >> s;
-                if (data_structures::linked_list::isDigit(s)) {
-                    x = std::stoi(s);
-                    l.erase(x);
-                } else {
-                    std::cout << "Wrong Input!\n";
-                }
-                break;
-            case 3:
-                std::cout << "\nEnter the element to be searched : ";
-                std::cin >> s;
-                if (data_structures::linked_list::isDigit(s)) {
-                    x = std::stoi(s);
-                    std::shared_ptr<data_structures::linked_list::link> found =
-                        l.search(x);
-                } else {
-                    std::cout << "Wrong Input!\n";
-                }
-                break;
-            case 4:
-                l.display();
-                std::cout << "\n";
-                break;
-            default:
-                std::cout << "Invalid Input\n" << std::endl;
-                break;
+            if (data_structures::linked_list::isDigit(s)) {
+                x = std::stoi(s);
+                l.push_back(x);
+            } else {
+                std::cout << "Wrong Input!\n";
+            }
+            break;
+        case 2:
+            std::cout << "\nEnter the element to be removed : ";
+            std::cin >> s;
+            if (data_structures::linked_list::isDigit(s)) {
+                x = std::stoi(s);
+                l.erase(x);
+            } else {
+                std::cout << "Wrong Input!\n";
+            }
+            break;
+        case 3:
+            std::cout << "\nEnter the element to be searched : ";
+            std::cin >> s;
+            if (data_structures::linked_list::isDigit(s)) {
+                x = std::stoi(s);
+                std::shared_ptr<data_structures::linked_list::link> found =
+                    l.search(x);
+            } else {
+                std::cout << "Wrong Input!\n";
+            }
+            break;
+        case 4:
+            l.display();
+            std::cout << "\n";
+            break;
+        default: std::cout << "Invalid Input\n" << std::endl; break;
         }
     } while (choice != 0);
     return 0;

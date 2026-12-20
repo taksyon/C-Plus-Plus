@@ -8,11 +8,11 @@
  * @author [SOZEL](https://github.com/TruongNhanNguyen)
  */
 
-#include <algorithm>  /// For std::min and std::max
-#include <cassert>    /// For assert
-#include <cstddef>    /// For std::size_t
+#include <algorithm> /// For std::min and std::max
+#include <cassert>   /// For assert
+#include <cstddef>   /// For std::size_t
 #include <cstdint>
-#include <vector>  /// For std::vector
+#include <vector>    /// For std::vector
 
 /*
  * @namespace
@@ -24,10 +24,12 @@ namespace dynamic_programming {
  * @param heights Array representing the heights of walls
  * @return The amount of trapped rainwater
  */
-uint32_t trappedRainwater(const std::vector<uint32_t>& heights) {
+uint32_t
+trappedRainwater(const std::vector<uint32_t>& heights) {
     std::size_t n = heights.size();
-    if (n <= 2)
-        return 0;  // No water can be trapped with less than 3 walls
+    if (n <= 2) {
+        return 0; // No water can be trapped with less than 3 walls
+    }
 
     std::vector<uint32_t> leftMax(n), rightMax(n);
 
@@ -53,13 +55,15 @@ uint32_t trappedRainwater(const std::vector<uint32_t>& heights) {
     return trappedWater;
 }
 
-}  // namespace dynamic_programming
+} // namespace dynamic_programming
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     std::vector<uint32_t> test_basic = {0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1};
     assert(dynamic_programming::trappedRainwater(test_basic) == 6);
 
@@ -98,7 +102,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

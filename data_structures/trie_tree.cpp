@@ -23,11 +23,11 @@ namespace data_structures {
  * small-case English alphabets `a-z`
  */
 class trie {
- private:
-    static constexpr uint8_t NUM_CHARS = 26;  ///< Number of alphabets
+  private:
+    static constexpr uint8_t NUM_CHARS = 26; ///< Number of alphabets
     /** @brief Recursive tree nodes as an array of shared-pointers */
     std::array<std::shared_ptr<trie>, NUM_CHARS << 1> arr;
-    bool isEndofWord = false;  ///< identifier if a node is terminal node
+    bool isEndofWord = false; ///< identifier if a node is terminal node
 
     /**
      * @brief Convert a character to integer for indexing
@@ -35,7 +35,8 @@ class trie {
      * @param ch character to index
      * @return unsigned integer index
      */
-    uint8_t char_to_int(const char& ch) const {
+    uint8_t
+    char_to_int(const char& ch) const {
         if (ch >= 'A' && ch <= 'Z') {
             return ch - 'A';
         } else if (ch >= 'a' && ch <= 'z') {
@@ -53,28 +54,27 @@ class trie {
      * @returns `true` if found
      * @returns `false` if not found
      */
-    bool search(const std::shared_ptr<trie>& root, const std::string& str,
-                int index) {
+    bool
+    search(const std::shared_ptr<trie>& root,
+           const std::string&           str,
+           int                          index) {
         if (index == str.length()) {
-            if (!root->isEndofWord) {
-                return false;
-            }
+            if (!root->isEndofWord) { return false; }
             return true;
         }
         int j = char_to_int(str[index]);
-        if (!root->arr[j]) {
-            return false;
-        }
+        if (!root->arr[j]) { return false; }
         return search(root->arr[j], str, index + 1);
     }
 
- public:
-    trie() = default;  ///< Class default constructor
+  public:
+    trie() = default; ///< Class default constructor
 
     /** insert string into the trie
      * @param str String to insert in the tree
      */
-    void insert(const std::string& str) {
+    void
+    insert(const std::string& str) {
         std::shared_ptr<trie> root(nullptr);
 
         for (const char& ch : str) {
@@ -85,14 +85,14 @@ class trie {
                 } else {
                     std::shared_ptr<trie> temp(new trie());
                     root->arr[j] = temp;
-                    root = temp;
+                    root         = temp;
                 }
             } else if (arr[j]) {
                 root = arr[j];
             } else {
                 std::shared_ptr<trie> temp(new trie());
                 arr[j] = temp;
-                root = temp;
+                root   = temp;
             }
         }
         root->isEndofWord = true;
@@ -104,17 +104,14 @@ class trie {
      * @returns `true` if found
      * @returns `false` if not found
      */
-    bool search(const std::string& str, int index) {
+    bool
+    search(const std::string& str, int index) {
         if (index == str.length()) {
-            if (!isEndofWord) {
-                return false;
-            }
+            if (!isEndofWord) { return false; }
             return true;
         }
         int j = char_to_int(str[index]);
-        if (!arr[j]) {
-            return false;
-        }
+        if (!arr[j]) { return false; }
         return search(arr[j], str, index + 1);
     }
 
@@ -131,11 +128,10 @@ class trie {
      * @returns `true` if successful
      * @returns `false` if unsuccessful
      */
-    bool deleteString(const std::string& str, int index) {
+    bool
+    deleteString(const std::string& str, int index) {
         if (index == str.length()) {
-            if (!isEndofWord) {
-                return false;
-            }
+            if (!isEndofWord) { return false; }
             isEndofWord = false;
             // following lines - possible source of error?
             // for (int i = 0; i < NUM_CHARS; i++)
@@ -144,9 +140,7 @@ class trie {
             return true;
         }
         int j = char_to_int(str[index]);
-        if (!arr[j]) {
-            return false;
-        }
+        if (!arr[j]) { return false; }
         bool var = deleteString(str, index + 1);
         if (var) {
             arr[j].reset();
@@ -155,9 +149,7 @@ class trie {
             } else {
                 int i = 0;
                 for (i = 0; i < NUM_CHARS; i++) {
-                    if (arr[i]) {
-                        return false;
-                    }
+                    if (arr[i]) { return false; }
                 }
                 return true;
             }
@@ -169,13 +161,15 @@ class trie {
         return false;
     }
 };
-}  // namespace data_structures
+} // namespace data_structures
 
 /**
  * @brief Testing function
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     data_structures::trie root;
     root.insert("Hello");
     root.insert("World");
@@ -202,7 +196,8 @@ static void test() {
  * @brief Main function
  * @return 0 on exit
  */
-int main() {
+int
+main() {
     test();
 
     return 0;

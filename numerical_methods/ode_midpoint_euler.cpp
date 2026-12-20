@@ -50,11 +50,11 @@
  * @param[in,out]	y		dependent variable(s)
  * @param[in,out]	dy	    first-derivative of dependent variable(s)
  */
-void problem(const double &x, std::valarray<double> *y,
-             std::valarray<double> *dy) {
-    const double omega = 1.F;             // some const for the problem
-    dy[0][0] = y[0][1];                   // x dot
-    dy[0][1] = -omega * omega * y[0][0];  // y dot
+void
+problem(const double& x, std::valarray<double>* y, std::valarray<double>* dy) {
+    const double omega = 1.F;                      // some const for the problem
+    dy[0][0]           = y[0][1];                  // x dot
+    dy[0][1]           = -omega * omega * y[0][0]; // y dot
 }
 
 /**
@@ -63,7 +63,8 @@ void problem(const double &x, std::valarray<double> *y,
  * @param[in] 		x 		independent variable
  * @param[in,out]	y		dependent variable
  */
-void exact_solution(const double &x, std::valarray<double> *y) {
+void
+exact_solution(const double& x, std::valarray<double>* y) {
     y[0][0] = std::cos(x);
     y[0][1] = -std::sin(x);
 }
@@ -82,10 +83,13 @@ void exact_solution(const double &x, std::valarray<double> *y) {
  * @param[in,out] 	y	take \f$y_n\f$ and compute \f$y_{n+1}\f$
  * @param[in,out]	dy	compute \f$f\left(x_n,y_n\right)\f$
  */
-void midpoint_euler_step(const double dx, const double &x,
-                         std::valarray<double> *y, std::valarray<double> *dy) {
+void
+midpoint_euler_step(const double           dx,
+                    const double&          x,
+                    std::valarray<double>* y,
+                    std::valarray<double>* dy) {
     problem(x, y, dy);
-    double tmp_x = x + 0.5 * dx;
+    double tmp_x                = x + 0.5 * dx;
 
     std::valarray<double> tmp_y = y[0] + dy[0] * (0.5 * dx);
 
@@ -104,41 +108,40 @@ void midpoint_euler_step(const double dx, const double &x,
  * @param[in] save_to_file	flag to save results to a CSV file (1) or not (0)
  * @returns time taken for computation in seconds
  */
-double midpoint_euler(double dx, double x0, double x_max,
-                      std::valarray<double> *y, bool save_to_file = false) {
+double
+midpoint_euler(double                 dx,
+               double                 x0,
+               double                 x_max,
+               std::valarray<double>* y,
+               bool                   save_to_file = false) {
     std::valarray<double> dy = y[0];
 
     std::ofstream fp;
     if (save_to_file) {
         fp.open("midpoint_euler.csv", std::ofstream::out);
-        if (!fp.is_open()) {
-            std::perror("Error! ");
-        }
+        if (!fp.is_open()) { std::perror("Error! "); }
     }
 
-    std::size_t L = y->size();
+    std::size_t L   = y->size();
 
     /* start integration */
     std::clock_t t1 = std::clock();
-    double x = x0;
-    do {  // iterate for each step of independent variable
+    double       x  = x0;
+    do { // iterate for each step of independent variable
         if (save_to_file && fp.is_open()) {
             // write to file
             fp << x << ",";
-            for (int i = 0; i < L - 1; i++) {
-                fp << y[0][i] << ",";
-            }
+            for (int i = 0; i < L - 1; i++) { fp << y[0][i] << ","; }
             fp << y[0][L - 1] << "\n";
         }
 
-        midpoint_euler_step(dx, x, y, &dy);  // perform integration
-        x += dx;                             // update step
-    } while (x <= x_max);  // till upper limit of independent variable
+        midpoint_euler_step(dx, x, y, &dy); // perform integration
+        x += dx;                            // update step
+    } while (x <= x_max); // till upper limit of independent variable
     /* end of integration */
     std::clock_t t2 = std::clock();
 
-    if (fp.is_open())
-        fp.close();
+    if (fp.is_open()) { fp.close(); }
 
     return static_cast<double>(t2 - t1) / CLOCKS_PER_SEC;
 }
@@ -153,10 +156,12 @@ double midpoint_euler(double dx, double x0, double x_max,
  * \param [in] 	  step_size	independent variable step size
  * \param [in]    Y0	    initial values of dependent variables
  */
-void save_exact_solution(const double &X0, const double &X_MAX,
-                         const double &step_size,
-                         const std::valarray<double> &Y0) {
-    double x = X0;
+void
+save_exact_solution(const double&                X0,
+                    const double&                X_MAX,
+                    const double&                step_size,
+                    const std::valarray<double>& Y0) {
+    double                x = X0;
     std::valarray<double> y = Y0;
 
     std::ofstream fp("exact.csv", std::ostream::out);
@@ -169,9 +174,7 @@ void save_exact_solution(const double &X0, const double &X_MAX,
     std::clock_t t1 = std::clock();
     do {
         fp << x << ",";
-        for (int i = 0; i < y.size() - 1; i++) {
-            fp << y[i] << ",";
-        }
+        for (int i = 0; i < y.size() - 1; i++) { fp << y[i] << ","; }
         fp << y[y.size() - 1] << "\n";
 
         exact_solution(x, &y);
@@ -179,8 +182,8 @@ void save_exact_solution(const double &X0, const double &X_MAX,
         x += step_size;
     } while (x <= X_MAX);
 
-    std::clock_t t2 = std::clock();
-    double total_time = static_cast<double>(t2 - t1) / CLOCKS_PER_SEC;
+    std::clock_t t2         = std::clock();
+    double       total_time = static_cast<double>(t2 - t1) / CLOCKS_PER_SEC;
     std::cout << "\tTime = " << total_time << " ms\n";
 
     fp.close();
@@ -189,11 +192,12 @@ void save_exact_solution(const double &X0, const double &X_MAX,
 /**
  * Main Function
  */
-int main(int argc, char *argv[]) {
-    double X0 = 0.f;                       /* initial value of x0 */
-    double X_MAX = 10.F;                   /* upper limit of integration */
-    std::valarray<double> Y0 = {1.f, 0.f}; /* initial value Y = y(x = x_0) */
-    double step_size;
+int
+main(int argc, char* argv[]) {
+    double                X0    = 0.f;        /* initial value of x0 */
+    double                X_MAX = 10.F;       /* upper limit of integration */
+    std::valarray<double> Y0    = {1.f, 0.f}; /* initial value Y = y(x = x_0) */
+    double                step_size;
 
     if (argc == 1) {
         std::cout << "\nEnter the step size: ";

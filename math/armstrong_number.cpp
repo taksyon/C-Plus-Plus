@@ -16,16 +16,17 @@
  *
  * @author [Neeraj Cherkara](https://github.com/iamnambiar)
  */
-#include <cassert>   /// for assert
-#include <cmath>     /// for std::pow
-#include <iostream>  /// for IO operations
+#include <cassert>  /// for assert
+#include <cmath>    /// for std::pow
+#include <iostream> /// for IO operations
 
 /**
  * @brief Function to calculate the total number of digits in the number.
  * @param num Number
  * @return Total number of digits.
  */
-int number_of_digits(int num) {
+int
+number_of_digits(int num) {
     int total_digits = 0;
     while (num > 0) {
         num = num / 10;
@@ -40,14 +41,13 @@ int number_of_digits(int num) {
  * @return `true` if the number is armstrong.
  * @return `false` if the number is not armstrong.
  */
-bool is_armstrong(int number) {
+bool
+is_armstrong(int number) {
     // If the number is less than 0, then it is not an armstrong number.
-    if (number < 0) {
-        return false;
-    }
+    if (number < 0) { return false; }
 
-    int sum = 0;
-    int temp = number;
+    int sum          = 0;
+    int temp         = number;
     // Finding the total number of digits in the number
     int total_digits = number_of_digits(number);
     while (temp > 0) {
@@ -64,7 +64,9 @@ bool is_armstrong(int number) {
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // is_armstrong(370) returns true.
     assert(is_armstrong(370) == true);
     // is_armstrong(225) returns false.
@@ -85,7 +87,8 @@ static void test() {
  * @brief Main Function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

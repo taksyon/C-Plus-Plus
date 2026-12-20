@@ -1,21 +1,22 @@
 #include <algorithm>
 #include <iostream>
 
-void librarySort(int *index, int n) {
+void
+librarySort(int* index, int n) {
     int lib_size, index_pos,
-        *gaps,        // gaps
-        *library[2];  // libraries
+        *gaps,       // gaps
+        *library[2]; // libraries
 
     bool target_lib, *numbered;
 
-    for (int i = 0; i < 2; i++) library[i] = new int[n];
+    for (int i = 0; i < 2; i++) { library[i] = new int[n]; }
 
-    gaps = new int[n + 1];
-    numbered = new bool[n + 1];
+    gaps                   = new int[n + 1];
+    numbered               = new bool[n + 1];
 
-    lib_size = 1;
-    index_pos = 1;
-    target_lib = 0;
+    lib_size               = 1;
+    index_pos              = 1;
+    target_lib             = 0;
     library[target_lib][0] = index[0];
 
     while (index_pos < n) {
@@ -47,10 +48,10 @@ void librarySort(int *index, int n) {
             }
 
             target_lib = next_target_lib;
-            lib_size = prov_size - 1;
+            lib_size   = prov_size - 1;
         } else {
             numbered[insert] = true;
-            gaps[insert] = index[index_pos];
+            gaps[insert]     = index[index_pos];
             index_pos++;
         }
     }
@@ -71,19 +72,18 @@ void librarySort(int *index, int n) {
     }
     delete[] numbered;
     delete[] gaps;
-    for (int i = 0; i < 2; ++i) {
-        delete[] library[i];
-    }
+    for (int i = 0; i < 2; ++i) { delete[] library[i]; }
 }
 
-int main() {
+int
+main() {
     // ---example--
     int index_ex[] = {-6, 5, 9, 1, 9, 1, 0, 1, -8, 4, -12};
-    int n_ex = sizeof(index_ex) / sizeof(index_ex[0]);
+    int n_ex       = sizeof(index_ex) / sizeof(index_ex[0]);
 
     librarySort(index_ex, n_ex);
     std::cout << "sorted array :" << std::endl;
-    for (int i = 0; i < n_ex; i++) std::cout << index_ex[i] << " ";
+    for (int i = 0; i < n_ex; i++) { std::cout << index_ex[i] << " "; }
     std::cout << std::endl;
 
     /* --output--

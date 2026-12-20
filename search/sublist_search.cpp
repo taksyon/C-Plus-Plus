@@ -25,10 +25,10 @@
  * @author [Nitin Sharma](https://github.com/foo290)
  */
 
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for IO operations
-#include <vector>    /// for std::vector
+#include <iostream> /// for IO operations
+#include <vector>   /// for std::vector
 
 /**
  * @namespace search
@@ -46,8 +46,8 @@ namespace sublist_search {
  * @brief A Node structure representing a single link Node in a linked list
  */
 struct Node {
-    uint32_t data = 0;  ///< the key/value of the node
-    Node *next{};       ///< pointer to the next node
+    uint32_t data = 0; ///< the key/value of the node
+    Node*    next{};   ///< pointer to the next node
 };
 
 /**
@@ -55,7 +55,8 @@ struct Node {
  * @param start The head of the linked list
  * @returns void
  */
-void printLinkedList(Node *start) {
+void
+printLinkedList(Node* start) {
     while (start != nullptr) {
         std::cout << "->" << start->data;
         start = start->next;
@@ -71,13 +72,14 @@ void printLinkedList(Node *start) {
  * stored in nodes of linked list.
  * @returns Node* A head pointer to the linked list.
  */
-Node *makeLinkedList(const std::vector<uint64_t> &data) {
+Node*
+makeLinkedList(const std::vector<uint64_t>& data) {
     /// This is used in test cases for rapidly creating linked list with 100+
     /// elements, instead of hard-coding 100 elements in test cases.
-    Node *head = nullptr;
-    Node *tail = nullptr;
+    Node* head = nullptr;
+    Node* tail = nullptr;
     for (int i : data) {
-        Node *node = new Node;
+        Node* node = new Node;
         node->data = i;
         node->next = nullptr;
         if (head == nullptr) {
@@ -85,7 +87,7 @@ Node *makeLinkedList(const std::vector<uint64_t> &data) {
             tail = node;
         } else {
             tail->next = node;
-            tail = tail->next;
+            tail       = tail->next;
         }
     }
     return head;
@@ -98,7 +100,8 @@ Node *makeLinkedList(const std::vector<uint64_t> &data) {
  * @warning Plese note that the memory for each node has to be alocated using
  * new.
  */
-void deleteList(Node *const root) {
+void
+deleteList(Node* const root) {
     if (root != NULL) {
         deleteList(root->next);
         delete root;
@@ -112,17 +115,16 @@ void deleteList(Node *const root) {
  * @returns true if the sublist is found
  * @returns false if the sublist is NOT found
  */
-bool sublistSearch(Node *sublist, Node *mainList) {
-    if (sublist == nullptr || mainList == nullptr) {
-        return false;
-    }
+bool
+sublistSearch(Node* sublist, Node* mainList) {
+    if (sublist == nullptr || mainList == nullptr) { return false; }
 
     /// Initialize target pointer to the head node of sublist.
-    Node *target_ptr = sublist;
+    Node* target_ptr = sublist;
 
     while (mainList != nullptr) {
         /// Initialize main pointer to the current node of main list.
-        Node *main_ptr = mainList;
+        Node* main_ptr = mainList;
 
         while (target_ptr != nullptr) {
             if (main_ptr == nullptr) {
@@ -132,7 +134,7 @@ bool sublistSearch(Node *sublist, Node *mainList) {
                 /// If the data of target node and main node is equal then move
                 /// to the next node of both lists.
                 target_ptr = target_ptr->next;
-                main_ptr = main_ptr->next;
+                main_ptr   = main_ptr->next;
 
             } else {
                 break;
@@ -151,7 +153,7 @@ bool sublistSearch(Node *sublist, Node *mainList) {
 
         /// set the main pointer to the next element of the main list and repeat
         /// the algo.
-        mainList = mainList->next;
+        mainList   = mainList->next;
     }
 
     /// If the main list is exhausted, means sublist does not found, return
@@ -159,31 +161,33 @@ bool sublistSearch(Node *sublist, Node *mainList) {
     return false;
 }
 
-}  // namespace sublist_search
-}  // namespace search
+} // namespace sublist_search
+} // namespace search
 
 /**
  * @brief class encapsulating the necessary test cases
  */
 class TestCases {
- private:
+  private:
     /**
      * @brief A function to print given message on console.
      * @tparam T Type of the given message.
      * @returns void
      * */
     template <typename T>
-    void log(T msg) {
+    void
+    log(T msg) {
         // It's just to avoid writing cout and endl
         std::cout << "[TESTS] : ---> " << msg << std::endl;
     }
 
- public:
+  public:
     /**
      * @brief Executes test cases
      * @returns void
      * */
-    void runTests() {
+    void
+    runTests() {
         log("Running Tests...");
 
         testCase_1();
@@ -198,8 +202,9 @@ class TestCases {
      * @brief A test case contains edge case, Only contains one element.
      * @returns void
      * */
-    void testCase_1() {
-        const bool expectedOutput = true;  ///< Expected output of this test
+    void
+    testCase_1() {
+        const bool expectedOutput = true; ///< Expected output of this test
 
         log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
             "~");
@@ -208,21 +213,21 @@ class TestCases {
         log("   EDGE CASE : Only contains one element");
 
         std::vector<uint64_t> sublistData = {
-            6};  ///< Data to make linked list which will be the sublist
+            6}; ///< Data to make linked list which will be the sublist
         std::vector<uint64_t> mainlistData = {
             2, 5, 6, 7,
-            8};  ///< Data to make linked list which will be the main list
+            8}; ///< Data to make linked list which will be the main list
 
-        search::sublist_search::Node *sublistLL =
+        search::sublist_search::Node* sublistLL =
             search::sublist_search::makeLinkedList(
-                sublistData);  ///< Sublist to be searched
-        search::sublist_search::Node *mainlistLL =
+                sublistData);       ///< Sublist to be searched
+        search::sublist_search::Node* mainlistLL =
             search::sublist_search::makeLinkedList(
-                mainlistData);  ///< Main list in which sublist is to be
-                                ///< searched
+                mainlistData);      ///< Main list in which sublist is to be
+                                    ///< searched
 
         bool exists = search::sublist_search::sublistSearch(
-            sublistLL, mainlistLL);  ///< boolean, if sublist exist or not
+            sublistLL, mainlistLL); ///< boolean, if sublist exist or not
 
         log("Checking assert expression...");
         assert(exists == expectedOutput);
@@ -241,8 +246,9 @@ class TestCases {
      * of 20.
      * @returns void
      * */
-    void testCase_2() {
-        const bool expectedOutput = true;  /// Expected output of this test
+    void
+    testCase_2() {
+        const bool expectedOutput = true; /// Expected output of this test
 
         log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
             "~");
@@ -253,7 +259,7 @@ class TestCases {
         std::vector<uint64_t> sublistData(
             20);  ///< Data to make linked list which will be the sublist
         std::vector<uint64_t> mainlistData(
-            100);  ///< Main list in which sublist is to be searched
+            100); ///< Main list in which sublist is to be searched
 
         for (int i = 0; i < 100; i++) {
             /// Inserts 100 elements in main list
@@ -267,16 +273,16 @@ class TestCases {
             temp++;
         }
 
-        search::sublist_search::Node *sublistLL =
+        search::sublist_search::Node* sublistLL =
             search::sublist_search::makeLinkedList(
-                sublistData);  ///< Sublist to be searched
-        search::sublist_search::Node *mainlistLL =
+                sublistData);       ///< Sublist to be searched
+        search::sublist_search::Node* mainlistLL =
             search::sublist_search::makeLinkedList(
-                mainlistData);  ///< Main list in which sublist is to be
-                                ///< searched
+                mainlistData);      ///< Main list in which sublist is to be
+                                    ///< searched
 
         bool exists = search::sublist_search::sublistSearch(
-            sublistLL, mainlistLL);  ///< boolean, if sublist exist or not
+            sublistLL, mainlistLL); ///< boolean, if sublist exist or not
 
         log("Checking assert expression...");
         assert(exists == expectedOutput);
@@ -295,8 +301,9 @@ class TestCases {
      * of 20.
      * @returns void
      * */
-    void testCase_3() {
-        const bool expectedOutput = false;  ///< Expected output of this test
+    void
+    testCase_3() {
+        const bool expectedOutput = false; ///< Expected output of this test
 
         log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
             "~");
@@ -304,9 +311,9 @@ class TestCases {
         log("Description:");
         log("   contains main list of 50 elements and sublist of 20");
 
-        std::vector<uint64_t> sublistData(20);  ///< Sublist to be searched
+        std::vector<uint64_t> sublistData(20); ///< Sublist to be searched
         std::vector<uint64_t> mainlistData(
-            50);  ///< Main list in which sublist is to be searched
+            50); ///< Main list in which sublist is to be searched
 
         for (int i = 0; i < 50; i++) {
             /// Inserts 100 elements in main list
@@ -318,16 +325,16 @@ class TestCases {
             sublistData.push_back(i + 1);
         }
 
-        search::sublist_search::Node *sublistLL =
+        search::sublist_search::Node* sublistLL =
             search::sublist_search::makeLinkedList(
-                sublistData);  ///< Sublist to be searched
-        search::sublist_search::Node *mainlistLL =
+                sublistData);       ///< Sublist to be searched
+        search::sublist_search::Node* mainlistLL =
             search::sublist_search::makeLinkedList(
-                mainlistData);  ///< Main list in which sublist is to be
-                                ///< searched
+                mainlistData);      ///< Main list in which sublist is to be
+                                    ///< searched
 
         bool exists = search::sublist_search::sublistSearch(
-            sublistLL, mainlistLL);  ///< boolean, if sublist exist or not
+            sublistLL, mainlistLL); ///< boolean, if sublist exist or not
 
         log("Checking assert expression...");
         assert(exists == expectedOutput);
@@ -346,7 +353,9 @@ class TestCases {
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     TestCases tc;
     tc.runTests();
 }
@@ -355,23 +364,24 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test();             // run self-test implementations
 
     std::vector<uint64_t> mainlistData = {
-        2, 5, 6, 7, 8};  ///< Main list in which sublist is to be searched
-    std::vector<uint64_t> sublistData = {6, 8};  ///< Sublist to be searched
+        2, 5, 6, 7, 8}; ///< Main list in which sublist is to be searched
+    std::vector<uint64_t> sublistData = {6, 8}; ///< Sublist to be searched
 
-    search::sublist_search::Node *mainlistLL =
+    search::sublist_search::Node* mainlistLL =
         search::sublist_search::makeLinkedList(mainlistData);
-    search::sublist_search::Node *sublistLL =
+    search::sublist_search::Node* sublistLL =
         search::sublist_search::makeLinkedList(
-            sublistData);  ///< Main list in which sublist is to be
-                           ///< searched
+            sublistData); ///< Main list in which sublist is to be
+                          ///< searched
 
     bool exists = search::sublist_search::sublistSearch(
         sublistLL,
-        mainlistLL);  ///< boolean to check if the sublist exists or not
+        mainlistLL); ///< boolean to check if the sublist exists or not
 
     std::cout << "Sublist: " << std::endl;
     search::sublist_search::printLinkedList(sublistLL);

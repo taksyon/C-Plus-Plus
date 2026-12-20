@@ -13,7 +13,7 @@
  *
  * \author [Krishna Vedala](https://github.com/kvedala)
  */
-#define _USE_MATH_DEFINES  ///< required for MS Visual C++
+#define _USE_MATH_DEFINES ///< required for MS Visual C++
 #include <cassert>
 #include <cmath>
 #include <cstdint>
@@ -21,9 +21,8 @@
 #include <iostream>
 #include <limits>
 
-#define EPSILON \
-    std::sqrt(  \
-        std::numeric_limits<double>::epsilon())  ///< system accuracy limit
+#define EPSILON                                                                \
+    std::sqrt(std::numeric_limits<double>::epsilon()) ///< system accuracy limit
 
 /**
  * @brief Get the real root of a function in the given interval.
@@ -33,8 +32,8 @@
  * @param lim_b upper limit of search window
  * @return root found in the interval
  */
-double get_minima(const std::function<double(double)> &f, double lim_a,
-                  double lim_b) {
+double
+get_minima(const std::function<double(double)>& f, double lim_a, double lim_b) {
     uint32_t iters = 0;
 
     if (lim_a > lim_b) {
@@ -47,7 +46,7 @@ double get_minima(const std::function<double(double)> &f, double lim_a,
     // golden ratio value
     const double M_GOLDEN_RATIO = (3.f - std::sqrt(5.f)) / 2.f;
 
-    double v = lim_a + M_GOLDEN_RATIO * (lim_b - lim_a);
+    double v                    = lim_a + M_GOLDEN_RATIO * (lim_b - lim_a);
     double u, w = v, x = v;
     double fu, fv = f(v);
     double fw = fv, fx = fv;
@@ -59,8 +58,8 @@ double get_minima(const std::function<double(double)> &f, double lim_a,
     double tolerance, tolerance2;
 
     do {
-        mid_point = (lim_a + lim_b) / 2.f;
-        tolerance = EPSILON * std::abs(x);
+        mid_point  = (lim_a + lim_b) / 2.f;
+        tolerance  = EPSILON * std::abs(x);
         tolerance2 = 2 * tolerance;
 
         if (std::abs(e) > tolerance2) {
@@ -69,10 +68,11 @@ double get_minima(const std::function<double(double)> &f, double lim_a,
             q = (x - v) * (fx - fw);
             p = (x - v) * q - (x - w) * r;
             q = 2.f * (q - r);
-            if (q > 0)
+            if (q > 0) {
                 p = -p;
-            else
+            } else {
                 q = -q;
+            }
             r = e;
             e = d;
         }
@@ -81,8 +81,9 @@ double get_minima(const std::function<double(double)> &f, double lim_a,
             // parabolic interpolation step
             d = p / q;
             u = x + d;
-            if (u - lim_a < tolerance2 || lim_b - u < tolerance2)
+            if (u - lim_a < tolerance2 || lim_b - u < tolerance2) {
                 d = x < mid_point ? tolerance : -tolerance;
+            }
         } else {
             // golden section interpolation step
             e = (x < mid_point ? lim_b : lim_a) - x;
@@ -90,39 +91,42 @@ double get_minima(const std::function<double(double)> &f, double lim_a,
         }
 
         // evaluate not too close to x
-        if (std::abs(d) >= tolerance)
+        if (std::abs(d) >= tolerance) {
             u = d;
-        else if (d > 0)
+        } else if (d > 0) {
             u = tolerance;
-        else
+        } else {
             u = -tolerance;
+        }
         u += x;
         fu = f(u);
 
         // update variables
         if (fu <= fx) {
-            if (u < x)
+            if (u < x) {
                 lim_b = x;
-            else
+            } else {
                 lim_a = x;
-            v = w;
+            }
+            v  = w;
             fv = fw;
-            w = x;
+            w  = x;
             fw = fx;
-            x = u;
+            x  = u;
             fx = fu;
         } else {
-            if (u < x)
+            if (u < x) {
                 lim_a = u;
-            else
+            } else {
                 lim_b = u;
+            }
             if (fu <= fw || x == w) {
-                v = w;
+                v  = w;
                 fv = fw;
-                w = u;
+                w  = u;
                 fw = fu;
             } else if (fu <= fv || v == x || v == w) {
-                v = u;
+                v  = u;
                 fv = fu;
             }
         }
@@ -141,7 +145,8 @@ double get_minima(const std::function<double(double)> &f, double lim_a,
  * in the interval \f$[1,5]\f$
  * \n Expected result = 2
  */
-void test1() {
+void
+test1() {
     // define the function to minimize as a lambda function
     std::function<double(double)> f1 = [](double x) {
         return (x - 2) * (x - 2);
@@ -163,7 +168,8 @@ void test1() {
  * in the interval \f$[-2,10]\f$
  * \n Expected result: \f$e\approx 2.71828182845904509\f$
  */
-void test2() {
+void
+test2() {
     // define the function to maximize as a lambda function
     // since we are maximixing, we negated the function return value
     std::function<double(double)> func = [](double x) {
@@ -186,7 +192,8 @@ void test2() {
  * in the interval \f$[0,12]\f$
  * \n Expected result: \f$\pi\approx 3.14159265358979312\f$
  */
-void test3() {
+void
+test3() {
     // define the function to maximize as a lambda function
     // since we are maximixing, we negated the function return value
     std::function<double(double)> func = [](double x) { return std::cos(x); };
@@ -202,7 +209,8 @@ void test3() {
 }
 
 /** Main function */
-int main() {
+int
+main() {
     std::cout.precision(18);
 
     std::cout << "Computations performed with machine epsilon: " << EPSILON

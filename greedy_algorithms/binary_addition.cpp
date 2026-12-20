@@ -15,10 +15,10 @@
  * @author [Muhammad Junaid Khalid](https://github.com/mjk22071998)
  */
 
-#include <algorithm>  /// for reverse function
-#include <cassert>    /// for tests
-#include <iostream>   /// for input and outputs
-#include <string>     /// for string class
+#include <algorithm> /// for reverse function
+#include <cassert>   /// for tests
+#include <iostream>  /// for input and outputs
+#include <string>    /// for string class
 
 /**
  * @namespace
@@ -29,7 +29,7 @@ namespace greedy_algorithms {
  * @brief A class to perform binary addition of two binary strings.
  */
 class BinaryAddition {
- public:
+  public:
     /**
      * @brief Adds two binary strings and returns the result as a binary string.
      * @param a The first binary string.
@@ -37,15 +37,16 @@ class BinaryAddition {
      * @return The sum of the two binary strings as a binary string, or an empty
      * string if either input string contains non-binary characters.
      */
-    std::string addBinary(const std::string& a, const std::string& b) {
+    std::string
+    addBinary(const std::string& a, const std::string& b) {
         if (!isValidBinaryString(a) || !isValidBinaryString(b)) {
-            return "";  // Return empty string if input contains non-binary
-                        // characters
+            return ""; // Return empty string if input contains non-binary
+                       // characters
         }
 
         std::string result;
-        int carry = 0;
-        int maxLength = std::max(a.size(), b.size());
+        int         carry     = 0;
+        int         maxLength = std::max(a.size(), b.size());
 
         // Traverse both strings from the end to the beginning
         for (int i = 0; i < maxLength; ++i) {
@@ -54,36 +55,38 @@ class BinaryAddition {
             int bitB = (i < b.size()) ? (b[b.size() - 1 - i] - '0') : 0;
 
             // Calculate the sum of bits and carry
-            int sum = bitA + bitB + carry;
-            carry = sum / 2;  // Determine the carry for the next bit
+            int sum  = bitA + bitB + carry;
+            carry    = sum / 2;    // Determine the carry for the next bit
             result.push_back((sum % 2) +
-                             '0');  // Append the sum's current bit to result
+                             '0'); // Append the sum's current bit to result
         }
-        if (carry) {
-            result.push_back('1');
-        }
+        if (carry) { result.push_back('1'); }
         std::reverse(result.begin(), result.end());
         return result;
     }
 
- private:
+  private:
     /**
-     * @brief Validates whether a string contains only binary characters (0 or 1).
+     * @brief Validates whether a string contains only binary characters (0 or
+     * 1).
      * @param str The string to validate.
      * @return true if the string is binary, false otherwise.
      */
-    bool isValidBinaryString(const std::string& str) const {
+    bool
+    isValidBinaryString(const std::string& str) const {
         return std::all_of(str.begin(), str.end(),
                            [](char c) { return c == '0' || c == '1'; });
     }
 };
-}  // namespace greedy_algorithms
+} // namespace greedy_algorithms
 
 /**
  * @brief run self test implementation.
  * @returns void
  */
-static void tests() {
+static
+void
+tests() {
     greedy_algorithms::BinaryAddition binaryAddition;
 
     // Valid binary string tests
@@ -113,7 +116,8 @@ static void tests() {
  * @brief main function
  * @returns 0 on successful exit
  */
-int main() {
+int
+main() {
     tests(); /// To execute tests
     return 0;
 }

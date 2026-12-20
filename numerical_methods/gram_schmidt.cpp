@@ -28,12 +28,12 @@
  * @author [Akanksha Gupta](https://github.com/Akanksha-Gupta920)
  */
 
-#include <array>     /// for std::array
-#include <cassert>   /// for assert
-#include <cmath>     /// for fabs
-#include <iostream>  /// for io operations
-
 #include "math.h"
+
+#include <array>    /// for std::array
+#include <cassert>  /// for assert
+#include <cmath>    /// for fabs
+#include <iostream> /// for io operations
 
 /**
  * @namespace numerical_methods
@@ -56,12 +56,12 @@ namespace gram_schmidt {
  *
  * @returns sum
  */
-double dot_product(const std::array<double, 10>& x,
-                   const std::array<double, 10>& y, const int& c) {
+double
+dot_product(const std::array<double, 10>& x,
+            const std::array<double, 10>& y,
+            const int&                    c) {
     double sum = 0;
-    for (int i = 0; i < c; ++i) {
-        sum += x[i] * y[i];
-    }
+    for (int i = 0; i < c; ++i) { sum += x[i] * y[i]; }
     return sum;
 }
 
@@ -76,16 +76,18 @@ double dot_product(const std::array<double, 10>& x,
  *
  * @returns factor
  */
-double projection(const std::array<double, 10>& x,
-                  const std::array<double, 10>& y, const int& c) {
+double
+projection(const std::array<double, 10>& x,
+           const std::array<double, 10>& y,
+           const int&                    c) {
     double dot =
-        dot_product(x, y, c);  /// The dot product of two vectors is taken
+        dot_product(x, y, c); /// The dot product of two vectors is taken
     double anorm =
-        dot_product(y, y, c);  /// The norm of the second vector is taken.
+        dot_product(y, y, c); /// The norm of the second vector is taken.
     double factor =
         dot /
-        anorm;  /// multiply that factor with every element in a 3rd vector,
-                /// whose initial values are same as the 2nd vector.
+        anorm; /// multiply that factor with every element in a 3rd vector,
+               /// whose initial values are same as the 2nd vector.
     return factor;
 }
 
@@ -98,13 +100,13 @@ double projection(const std::array<double, 10>& x,
  *
  * @returns void
  */
-void display(const int& r, const int& c,
-             const std::array<std::array<double, 10>, 20>& B) {
+void
+display(const int&                                    r,
+        const int&                                    c,
+        const std::array<std::array<double, 10>, 20>& B) {
     for (int i = 0; i < r; ++i) {
         std::cout << "Vector " << i + 1 << ": ";
-        for (int j = 0; j < c; ++j) {
-            std::cout << B[i][j] << " ";
-        }
+        for (int j = 0; j < c; ++j) { std::cout << B[i][j] << " "; }
         std::cout << '\n';
     }
 }
@@ -118,10 +120,12 @@ void display(const int& r, const int& c,
  *
  * @returns void
  */
-void gram_schmidt(int r, const int& c,
-                  const std::array<std::array<double, 10>, 20>& A,
-                  std::array<std::array<double, 10>, 20> B) {
-    if (c < r) {  /// we check whether appropriate dimensions are given or not.
+void
+gram_schmidt(int                                           r,
+             const int&                                    c,
+             const std::array<std::array<double, 10>, 20>& A,
+             std::array<std::array<double, 10>, 20>        B) {
+    if (c < r) { /// we check whether appropriate dimensions are given or not.
         std::cout << "Dimension of vector is less than number of vector, hence "
                      "\n first "
                   << c << " vectors are orthogonalised\n";
@@ -132,57 +136,61 @@ void gram_schmidt(int r, const int& c,
 
     while (k <= r) {
         if (k == 1) {
-            for (int j = 0; j < c; j++)
-                B[0][j] = A[0][j];  /// First vector is copied as it is.
+            for (int j = 0; j < c; j++) {
+                B[0][j] = A[0][j]; /// First vector is copied as it is.
+            }
         }
 
         else {
             std::array<double, 10>
-                all_projection{};  /// array to store projections
+                all_projection{};      /// array to store projections
             for (int i = 0; i < c; ++i) {
-                all_projection[i] = 0;  /// First initialised to zero
+                all_projection[i] = 0; /// First initialised to zero
             }
 
             int l = 1;
             while (l < k) {
                 std::array<double, 10>
-                    temp{};           /// to store previous projected array
-                double factor = NAN;  /// to store the factor by which the
-                                      /// previous array will change
-                factor = projection(A[k - 1], B[l - 1], c);
+                       temp{};       /// to store previous projected array
+                double factor = NAN; /// to store the factor by which the
+                                     /// previous array will change
+                factor        = projection(A[k - 1], B[l - 1], c);
                 for (int i = 0; i < c; ++i) {
-                    temp[i] = B[l - 1][i] * factor;  /// projected array created
+                    temp[i] = B[l - 1][i] * factor; /// projected array created
                 }
                 for (int j = 0; j < c; ++j) {
                     all_projection[j] =
                         all_projection[j] +
-                        temp[j];  /// we take the projection with all the
-                                  /// previous vector and add them.
+                        temp[j]; /// we take the projection with all the
+                                 /// previous vector and add them.
                 }
                 l++;
             }
             for (int i = 0; i < c; ++i) {
                 B[k - 1][i] =
                     A[k - 1][i] -
-                    all_projection[i];  /// subtract total projection vector
-                                        /// from the input vector
+                    all_projection[i]; /// subtract total projection vector
+                                       /// from the input vector
             }
         }
         k++;
     }
-    display(r, c, B);  // for displaying orthogoanlised vectors
+    display(r, c, B); // for displaying orthogoanlised vectors
 }
-}  // namespace gram_schmidt
-}  // namespace numerical_methods
+} // namespace gram_schmidt
+} // namespace numerical_methods
 /**
  * Test Function. Process has been tested for 3 Sample Inputs
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     std::array<std::array<double, 10>, 20> a1 = {
-        {{1, 0, 1, 0}, {1, 1, 1, 1}, {0, 1, 2, 1}}};
-    std::array<std::array<double, 10>, 20> b1 = {{0}};
-    double dot1 = 0;
+        {{1, 0, 1, 0}, {1, 1, 1, 1}, {0, 1, 2, 1}}
+    };
+    std::array<std::array<double, 10>, 20> b1   = {{0}};
+    double                                 dot1 = 0;
     numerical_methods::gram_schmidt::gram_schmidt(3, 4, a1, b1);
     int flag = 1;
     for (int i = 0; i < 2; ++i) {
@@ -195,14 +203,15 @@ static void test() {
             }
         }
     }
-    if (flag == 0)
-        std::cout << "Vectors are linearly dependent\n";
+    if (flag == 0) { std::cout << "Vectors are linearly dependent\n"; }
     assert(flag == 1);
     std::cout << "Passed Test Case 1\n ";
 
-    std::array<std::array<double, 10>, 20> a2 = {{{3, 1}, {2, 2}}};
-    std::array<std::array<double, 10>, 20> b2 = {{0}};
-    double dot2 = 0;
+    std::array<std::array<double, 10>, 20> a2 = {
+        {{3, 1}, {2, 2}}
+    };
+    std::array<std::array<double, 10>, 20> b2   = {{0}};
+    double                                 dot2 = 0;
     numerical_methods::gram_schmidt::gram_schmidt(2, 2, a2, b2);
     flag = 1;
     for (int i = 0; i < 1; ++i) {
@@ -215,14 +224,15 @@ static void test() {
             }
         }
     }
-    if (flag == 0)
-        std::cout << "Vectors are linearly dependent\n";
+    if (flag == 0) { std::cout << "Vectors are linearly dependent\n"; }
     assert(flag == 1);
     std::cout << "Passed Test Case 2\n";
 
-    std::array<std::array<double, 10>, 20> a3 = {{{1, 2, 2}, {-4, 3, 2}}};
-    std::array<std::array<double, 10>, 20> b3 = {{0}};
-    double dot3 = 0;
+    std::array<std::array<double, 10>, 20> a3 = {
+        {{1, 2, 2}, {-4, 3, 2}}
+    };
+    std::array<std::array<double, 10>, 20> b3   = {{0}};
+    double                                 dot3 = 0;
     numerical_methods::gram_schmidt::gram_schmidt(2, 3, a3, b3);
     flag = 1;
     for (int i = 0; i < 1; ++i) {
@@ -235,8 +245,7 @@ static void test() {
             }
         }
     }
-    if (flag == 0)
-        std::cout << "Vectors are linearly dependent\n";
+    if (flag == 0) { std::cout << "Vectors are linearly dependent\n"; }
     assert(flag == 1);
     std::cout << "Passed Test Case 3\n";
 }
@@ -245,9 +254,10 @@ static void test() {
  * @brief Main Function
  * @return 0 on exit
  */
-int main() {
+int
+main() {
     int r = 0, c = 0;
-    test();  // perform self tests
+    test(); // perform self tests
     std::cout << "Enter the dimension of your vectors\n";
     std::cin >> c;
     std::cout << "Enter the number of vectors you will enter\n";
@@ -256,11 +266,11 @@ int main() {
     std::array<std::array<double, 10>, 20>
         A{};  /// a 2-D array for storing all vectors
     std::array<std::array<double, 10>, 20> B = {
-        {0}};  /// a 2-D array for storing orthogonalised vectors
+        {0}}; /// a 2-D array for storing orthogonalised vectors
     /// storing vectors in array A
     for (int i = 0; i < r; ++i) {
         std::cout << "Enter vector " << i + 1
-                  << '\n';  /// Input of vectors is taken
+                  << '\n'; /// Input of vectors is taken
         for (int j = 0; j < c; ++j) {
             std::cout << "Value " << j + 1 << "th of vector: ";
             std::cin >> A[i][j];
@@ -270,21 +280,20 @@ int main() {
 
     numerical_methods::gram_schmidt::gram_schmidt(r, c, A, B);
 
-    double dot = 0;
-    int flag = 1;  /// To check whether vectors are orthogonal or  not
+    double dot  = 0;
+    int    flag = 1; /// To check whether vectors are orthogonal or  not
     for (int i = 0; i < r - 1; ++i) {
         for (int j = i + 1; j < r; ++j) {
             dot = fabs(
                 numerical_methods::gram_schmidt::dot_product(B[i], B[j], c));
-            if (dot > 0.1)  /// take make the process numerically stable, upper
-                            /// bound for the dot product take 0.1
+            if (dot > 0.1) /// take make the process numerically stable, upper
+                           /// bound for the dot product take 0.1
             {
                 flag = 0;
                 break;
             }
         }
     }
-    if (flag == 0)
-        std::cout << "Vectors are linearly dependent\n";
+    if (flag == 0) { std::cout << "Vectors are linearly dependent\n"; }
     return 0;
 }

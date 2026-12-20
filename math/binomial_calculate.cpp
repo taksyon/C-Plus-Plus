@@ -6,10 +6,10 @@
  * @author [astronmax](https://github.com/astronmax)
  */
 
-#include <cassert>   /// for assert
-#include <cstdint>   /// for int32_t type
-#include <cstdlib>   /// for atoi
-#include <iostream>  /// for IO operations
+#include <cassert>  /// for assert
+#include <cstdint>  /// for int32_t type
+#include <cstdlib>  /// for atoi
+#include <iostream> /// for IO operations
 
 /**
  * @namespace math
@@ -29,14 +29,12 @@ namespace binomial {
  * @param k second value
  * @return binomial coefficient for n and k
  */
-size_t calculate(int32_t n, int32_t k) {
+size_t
+calculate(int32_t n, int32_t k) {
     // basic cases
-    if (k > (n / 2))
-        k = n - k;
-    if (k == 1)
-        return n;
-    if (k == 0)
-        return 1;
+    if (k > (n / 2)) { k = n - k; }
+    if (k == 1) { return n; }
+    if (k == 0) { return 1; }
 
     size_t result = 1;
     for (int32_t i = 1; i <= k; ++i) {
@@ -46,14 +44,16 @@ size_t calculate(int32_t n, int32_t k) {
 
     return result;
 }
-}  // namespace binomial
-}  // namespace math
+} // namespace binomial
+} // namespace math
 
 /**
  * @brief Test implementations
  * @returns void
  */
-static void tests() {
+static
+void
+tests() {
     // tests for calculate function
     assert(math::binomial::calculate(1, 1) == 1);
     assert(math::binomial::calculate(57, 57) == 1);
@@ -76,8 +76,9 @@ static void tests() {
  * @param argv commandline array of arguments
  * @returns 0 on exit
  */
-int main(int argc, const char* argv[]) {
-    tests();  // run self-test implementations
+int
+main(int argc, const char* argv[]) {
+    tests(); // run self-test implementations
 
     if (argc < 3) {
         std::cout << "Usage ./binomial_calculate {n} {k}" << std::endl;

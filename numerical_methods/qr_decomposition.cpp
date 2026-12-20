@@ -6,13 +6,13 @@
  * \author [Krishna Vedala](https://github.com/kvedala)
  */
 
+#include "./qr_decompose.h"
+
 #include <array>
 #include <cmath>
 #include <cstdlib>
 #include <ctime>
 #include <iostream>
-
-#include "./qr_decompose.h"
 
 using qr_algorithm::qr_decompose;
 using qr_algorithm::operator<<;
@@ -20,7 +20,8 @@ using qr_algorithm::operator<<;
 /**
  * main function
  */
-int main(void) {
+int
+main(void) {
     unsigned int ROWS, COLUMNS;
 
     std::cout << "Enter the number of rows and columns: ";
@@ -36,13 +37,12 @@ int main(void) {
             A[i] = std::valarray<double>(COLUMNS);
             Q[i] = std::valarray<double>(COLUMNS);
         }
-        if (i < COLUMNS) {
-            R[i] = std::valarray<double>(COLUMNS);
-        }
+        if (i < COLUMNS) { R[i] = std::valarray<double>(COLUMNS); }
     }
 
-    for (int i = 0; i < ROWS; i++)
-        for (int j = 0; j < COLUMNS; j++) std::cin >> A[i][j];
+    for (int i = 0; i < ROWS; i++) {
+        for (int j = 0; j < COLUMNS; j++) { std::cin >> A[i][j]; }
+    }
 
     std::cout << A << "\n";
 

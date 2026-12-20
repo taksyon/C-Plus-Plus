@@ -6,13 +6,14 @@
 
 // Function returns the minimum number of swaps
 // required to sort the array
-int minSwaps(int arr[], int n) {
+int
+minSwaps(int arr[], int n) {
     // Create an array of pairs where first
     // element is array element and second element
     // is position of first element
-    std::pair<int, int> *arrPos = new std::pair<int, int>[n];
+    std::pair<int, int>* arrPos = new std::pair<int, int>[n];
     for (int i = 0; i < n; i++) {
-        arrPos[i].first = arr[i];
+        arrPos[i].first  = arr[i];
         arrPos[i].second = i;
     }
 
@@ -32,25 +33,22 @@ int minSwaps(int arr[], int n) {
     for (int i = 0; i < n; i++) {
         // already swapped and corrected or
         // already present at correct pos
-        if (vis[i] || arrPos[i].second == i)
-            continue;
+        if (vis[i] || arrPos[i].second == i) { continue; }
 
         // find out the number of node in
         // this cycle and add in ans
         int cycle_size = 0;
-        int j = i;
+        int j          = i;
         while (!vis[j]) {
             vis[j] = 1;
 
             // move to next node
-            j = arrPos[j].second;
+            j      = arrPos[j].second;
             cycle_size++;
         }
 
         // Update answer by adding current cycle.
-        if (cycle_size > 0) {
-            ans += (cycle_size - 1);
-        }
+        if (cycle_size > 0) { ans += (cycle_size - 1); }
     }
 
     delete[] arrPos;
@@ -60,9 +58,10 @@ int minSwaps(int arr[], int n) {
 }
 
 // program to test
-int main() {
+int
+main() {
     int arr[] = {6, 7, 8, 1, 2, 3, 9, 12};
-    int n = (sizeof(arr) / sizeof(int));
+    int n     = (sizeof(arr) / sizeof(int));
     std::cout << minSwaps(arr, n);
     return 0;
 }

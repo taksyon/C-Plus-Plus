@@ -49,15 +49,15 @@ namespace is_graph_bipartite {
  * @brief Class for representing graph as an adjacency list.
  */
 class Graph {
- private:
-    int n;  ///< size of the graph
+  private:
+    int n;                 ///< size of the graph
 
-    std::vector<std::vector<int> >
-        adj;  ///< adj stores the graph as an adjacency list
+    std::vector<std::vector<int>>
+        adj;               ///< adj stores the graph as an adjacency list
 
-    std::vector<int> side;  ///< stores the side of the vertex
+    std::vector<int> side; ///< stores the side of the vertex
 
- public:
+  public:
     /**
      * @brief Constructor that initializes the graph on creation
      * @param size number of vertices of the graph
@@ -68,10 +68,10 @@ class Graph {
         side.resize(n, -1);
     }
 
-    void addEdge(int u, int v);  /// function to add edges to our graph
+    void addEdge(int u, int v); /// function to add edges to our graph
 
     bool
-    is_bipartite();  /// function to check whether the graph is bipartite or not
+    is_bipartite(); /// function to check whether the graph is bipartite or not
 };
 
 /**
@@ -80,7 +80,8 @@ class Graph {
  * @param u is a node or vertex of graph
  * @param v is a node or vertex of graph
  */
-void Graph::addEdge(int u, int v) {
+void
+Graph::addEdge(int u, int v) {
     adj[u - 1].push_back(v - 1);
     adj[v - 1].push_back(u - 1);
 }
@@ -103,8 +104,9 @@ void Graph::addEdge(int u, int v) {
  * @returns `true` if th graph is bipartite
  * @returns `false` otherwise
  */
-bool Graph::is_bipartite() {
-    bool check = true;
+bool
+Graph::is_bipartite() {
+    bool            check = true;
     std::queue<int> q;
     for (int current_edge = 0; current_edge < n; ++current_edge) {
         if (side[current_edge] == -1) {
@@ -126,16 +128,18 @@ bool Graph::is_bipartite() {
     }
     return check;
 }
-}  // namespace is_graph_bipartite
-}  // namespace graph
+} // namespace is_graph_bipartite
+} // namespace graph
 
 /**
  * Function to test the above algorithm
  * @returns none
  */
-static void test() {
+static
+void
+test() {
     graph::is_graph_bipartite::Graph G1(
-        5);  /// creating graph G1 with 5 vertices
+        5); /// creating graph G1 with 5 vertices
     /// adding edges to the graphs as per the illustrated example
     G1.addEdge(1, 2);
     G1.addEdge(1, 3);
@@ -143,7 +147,7 @@ static void test() {
     G1.addEdge(4, 5);
 
     graph::is_graph_bipartite::Graph G2(
-        3);  /// creating graph G2 with 3 vertices
+        3); /// creating graph G2 with 3 vertices
     /// adding edges to the graphs as per the illustrated example
     G2.addEdge(1, 2);
     G2.addEdge(1, 3);
@@ -165,7 +169,8 @@ static void test() {
 /**
  * Main function
  */
-int main() {
-    test();  /// Testing
+int
+main() {
+    test(); /// Testing
     return 0;
 }

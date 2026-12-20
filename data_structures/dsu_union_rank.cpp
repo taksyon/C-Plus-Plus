@@ -19,10 +19,10 @@
  * @see dsu_path_compression.cpp
  */
 
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for IO operations
-#include <vector>    /// for std::vector
+#include <iostream> /// for IO operations
+#include <vector>   /// for std::vector
 
 using std::cout;
 using std::endl;
@@ -33,11 +33,11 @@ using std::vector;
  * @param n number of elements
  */
 class dsu {
- private:
-    vector<uint64_t> p;        ///< keeps track of the parent of ith element
-    vector<uint64_t> depth;    ///< tracks the depth(rank) of i in the tree
-    vector<uint64_t> setSize;  ///< size of each chunk(set)
- public:
+  private:
+    vector<uint64_t> p;       ///< keeps track of the parent of ith element
+    vector<uint64_t> depth;   ///< tracks the depth(rank) of i in the tree
+    vector<uint64_t> setSize; ///< size of each chunk(set)
+  public:
     /**
      * @brief constructor for initialising all data members
      * @param n number of elements
@@ -48,8 +48,8 @@ class dsu {
         depth.assign(n, 0);
         setSize.assign(n, 0);
         for (uint64_t i = 0; i < n; i++) {
-            p[i] = i;
-            depth[i] = 0;
+            p[i]       = i;
+            depth[i]   = 0;
             setSize[i] = 1;
         }
     }
@@ -59,11 +59,10 @@ class dsu {
      * @param i element of some set
      * @returns representative of the set to which i belongs to
      */
-    uint64_t findSet(uint64_t i) {
+    uint64_t
+    findSet(uint64_t i) {
         /// using union-rank
-        while (i != p[i]) {
-            i = p[i];
-        }
+        while (i != p[i]) { i = p[i]; }
         return i;
     }
     /**
@@ -73,27 +72,22 @@ class dsu {
      * @param j element of some set
      * @returns void
      */
-    void unionSet(uint64_t i, uint64_t j) {
+    void
+    unionSet(uint64_t i, uint64_t j) {
         /// checks if both belongs to same set or not
-        if (isSame(i, j)) {
-            return;
-        }
+        if (isSame(i, j)) { return; }
         /// we find representative of the i and j
         uint64_t x = findSet(i);
         uint64_t y = findSet(j);
 
         /// always keeping the min as x
         /// in order to create a shallow tree
-        if (depth[x] > depth[y]) {
-            std::swap(x, y);
-        }
+        if (depth[x] > depth[y]) { std::swap(x, y); }
         /// making the shallower tree, root parent of the deeper root
         p[x] = y;
 
         /// if same depth, then increase one's depth
-        if (depth[x] == depth[y]) {
-            depth[y]++;
-        }
+        if (depth[x] == depth[y]) { depth[y]++; }
         /// total size of the resultant set
         setSize[y] += setSize[x];
     }
@@ -105,10 +99,9 @@ class dsu {
      * @returns `true` if element i and j are in same set
      * @returns `false` if element i and j are not in same set
      */
-    bool isSame(uint64_t i, uint64_t j) {
-        if (findSet(i) == findSet(j)) {
-            return true;
-        }
+    bool
+    isSame(uint64_t i, uint64_t j) {
+        if (findSet(i) == findSet(j)) { return true; }
         return false;
     }
     /**
@@ -117,7 +110,8 @@ class dsu {
      * @param i element of some set
      * @returns void
      */
-    vector<uint64_t> getParents(uint64_t i) {
+    vector<uint64_t>
+    getParents(uint64_t i) {
         vector<uint64_t> ans;
         while (p[i] != i) {
             ans.push_back(i);
@@ -131,10 +125,12 @@ class dsu {
  * @brief Self-implementations, 1st test
  * @returns void
  */
-static void test1() {
+static
+void
+test1() {
     /* checks the parents in the resultant structures */
     uint64_t n = 10;   ///< number of elements
-    dsu d(n + 1);      ///< object of class disjoint sets
+    dsu      d(n + 1); ///< object of class disjoint sets
     d.unionSet(2, 1);  ///< performs union operation on 1 and 2
     d.unionSet(1, 4);
     d.unionSet(8, 1);
@@ -147,7 +143,7 @@ static void test1() {
     vector<uint64_t> ans = {7, 5};
     for (uint64_t i = 0; i < ans.size(); i++) {
         assert(d.getParents(7).at(i) ==
-               ans[i]);  // makes sure algorithm works fine
+               ans[i]); // makes sure algorithm works fine
     }
     cout << "1st test passed!" << endl;
 }
@@ -155,10 +151,12 @@ static void test1() {
  * @brief Self-implementations, 2nd test
  * @returns void
  */
-static void test2() {
+static
+void
+test2() {
     // checks the parents in the resultant structures
     uint64_t n = 10;   ///< number of elements
-    dsu d(n + 1);      ///< object of class disjoint sets
+    dsu      d(n + 1); ///< object of class disjoint sets
     d.unionSet(2, 1);  /// performs union operation on 1 and 2
     d.unionSet(1, 4);
     d.unionSet(8, 1);
@@ -172,7 +170,7 @@ static void test2() {
     vector<uint64_t> ans = {2, 1, 10};
     for (uint64_t i = 0; i < ans.size(); i++) {
         assert(d.getParents(2).at(i) ==
-               ans[i]);  /// makes sure algorithm works fine
+               ans[i]); /// makes sure algorithm works fine
     }
     cout << "2nd test passed!" << endl;
 }
@@ -180,9 +178,10 @@ static void test2() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test1();  // run 1st test case
-    test2();  // run 2nd test case
+int
+main() {
+    test1(); // run 1st test case
+    test2(); // run 2nd test case
 
     return 0;
 }

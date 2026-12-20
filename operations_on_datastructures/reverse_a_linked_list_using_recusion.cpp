@@ -2,35 +2,35 @@
 using namespace std;
 
 struct node {
-    int val;
-    node *next;
+    int   val;
+    node* next;
 };
 
-node *start;
+node* start;
 
-void insert(int x) {
-    node *t = start;
+void
+insert(int x) {
+    node* t = start;
     if (start != NULL) {
-        while (t->next != NULL) {
-            t = t->next;
-        }
-        node *n = new node;
+        while (t->next != NULL) { t = t->next; }
+        node* n = new node;
         t->next = n;
-        n->val = x;
+        n->val  = x;
         n->next = NULL;
     } else {
-        node *n = new node;
-        n->val = x;
+        node* n = new node;
+        n->val  = x;
         n->next = NULL;
-        start = n;
+        start   = n;
     }
 }
 
-void reverse(node *p, node *q) {
+void
+reverse(node* p, node* q) {
     if (q->next == NULL) {
         q->next = p;
         p->next = NULL;
-        start = q;
+        start   = q;
         return;
     } else {
         reverse(q, q->next);
@@ -39,15 +39,17 @@ void reverse(node *p, node *q) {
     }
 }
 
-void show() {
-    node *t = start;
+void
+show() {
+    node* t = start;
     while (t != NULL) {
         cout << t->val << "\t";
         t = t->next;
     }
 }
 
-int main() {
+int
+main() {
     insert(1);
     insert(2);
     insert(3);

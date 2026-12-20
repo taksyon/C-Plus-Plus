@@ -34,13 +34,15 @@ namespace merge_insertion {
  * @param end end index of sorting window
  */
 template <typename T, size_t N>
-static void InsertionSort(std::array<T, N> *A, size_t start, size_t end) {
+static
+void
+InsertionSort(std::array<T, N>* A, size_t start, size_t end) {
     size_t i = 0, j = 0;
-    T *ptr = A->data();
+    T*     ptr = A->data();
 
     for (i = start; i < end; i++) {
         T temp = ptr[i];
-        j = i;
+        j      = i;
         while (j > start && temp < ptr[j - 1]) {
             ptr[j] = ptr[j - 1];
             j--;
@@ -64,11 +66,13 @@ static void InsertionSort(std::array<T, N> *A, size_t start, size_t end) {
  * @param mid mid-point of window
  */
 template <typename T, size_t N>
-static void merge(std::array<T, N> *array, size_t min, size_t max, size_t mid) {
-    size_t firstIndex = min;
-    size_t secondIndex = mid + 1;
+static
+void
+merge(std::array<T, N>* array, size_t min, size_t max, size_t mid) {
+    size_t firstIndex        = min;
+    size_t secondIndex       = mid + 1;
 
-    auto ptr = array->data();
+    auto                 ptr = array->data();
     std::array<T, N + 1> tempArray{0};
 
     // While there are elements in the left or right runs
@@ -104,8 +108,8 @@ static void merge(std::array<T, N> *array, size_t min, size_t max, size_t mid) {
  * @param threshold window length threshold
  */
 template <typename T, size_t N>
-void mergeSort(std::array<T, N> *array, size_t min, size_t max,
-               size_t threshold) {
+void
+mergeSort(std::array<T, N>* array, size_t min, size_t max, size_t threshold) {
     // prerequisite
     if ((max - min) <= threshold) {
         InsertionSort(array, min, max);
@@ -122,15 +126,17 @@ void mergeSort(std::array<T, N> *array, size_t min, size_t max,
     }
 }
 
-}  // namespace merge_insertion
-}  // namespace sorting
+} // namespace merge_insertion
+} // namespace sorting
 
 /**
  * @brief Function to test code using random arrays
  * @returns none
  */
-static void test() {
-    constexpr size_t size = 30;
+static
+void
+test() {
+    constexpr size_t      size = 30;
     std::array<int, size> array{0};
     // input
     for (int i = 0; i < size; i++) {
@@ -143,9 +149,7 @@ static void test() {
     //  sorting::merge_insertion::mergeSort(&array, 0, size, 10);
 
     // output
-    for (int i = 0; i < size; ++i) {
-        std::cout << array[i] << " ";
-    }
+    for (int i = 0; i < size; ++i) { std::cout << array[i] << " "; }
     std::cout << std::endl;
 
     assert(std::is_sorted(std::begin(array), std::end(array)));
@@ -156,7 +160,8 @@ static void test() {
  * @brief Main function
  * @return 0 on exit
  */
-int main() {
+int
+main() {
     std::srand(std::time(nullptr));
     test();
     return 0;

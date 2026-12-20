@@ -39,10 +39,10 @@
  * \f{bmatrix}{10 &20 &30 &40 &50\f}
  */
 
-#include <algorithm>  /// for algorithm functions
-#include <cassert>    /// for assert
-#include <iostream>   /// for IO operations
-#include <vector>     /// for working with vectors
+#include <algorithm> /// for algorithm functions
+#include <cassert>   /// for assert
+#include <iostream>  /// for IO operations
+#include <vector>    /// for working with vectors
 
 /**
  * \namespace sorting
@@ -60,10 +60,9 @@ namespace sorting {
  * \returns the index of most suitable position of val.
  */
 template <class T>
-int64_t binary_search(std::vector<T> &arr, T val, int64_t low, int64_t high) {
-    if (high <= low) {
-        return (val > arr[low]) ? (low + 1) : low;
-    }
+int64_t
+binary_search(std::vector<T>& arr, T val, int64_t low, int64_t high) {
+    if (high <= low) { return (val > arr[low]) ? (low + 1) : low; }
     int64_t mid = low + (high - low) / 2;
     if (arr[mid] > val) {
         return binary_search(arr, val, low, mid - 1);
@@ -81,12 +80,13 @@ int64_t binary_search(std::vector<T> &arr, T val, int64_t low, int64_t high) {
  * \returns Void.
  */
 template <typename T>
-void insertionSort_binsrch(std::vector<T> &arr) {
+void
+insertionSort_binsrch(std::vector<T>& arr) {
     int64_t n = arr.size();
 
     for (int64_t i = 1; i < n; i++) {
-        T key = arr[i];
-        int64_t j = i - 1;
+        T       key = arr[i];
+        int64_t j   = i - 1;
         int64_t loc = sorting::binary_search(arr, key, 0, j);
         while (j >= loc) {
             arr[j + 1] = arr[j];
@@ -95,13 +95,15 @@ void insertionSort_binsrch(std::vector<T> &arr) {
         arr[j + 1] = key;
     }
 }
-}  // namespace sorting
+} // namespace sorting
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     /* descriptions of the following test */
     /* 1st test:
        [5, -3, -1, -2, 7] returns [-3, -2, -1, 5, 7] */
@@ -140,7 +142,8 @@ static void test() {
  * @brief Main function
  * @return 0 on exit.
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

@@ -16,9 +16,10 @@
  * @return result vector of the number input in reverse binary
  */
 template <typename T>
-std::vector<T> reverse_binary(T num) {
+std::vector<T>
+reverse_binary(T num) {
     std::vector<T> result;
-    T temp = num;
+    T              temp = num;
     while (temp > 0) {
         result.push_back(temp % 2);
         temp = temp / 2;
@@ -40,23 +41,21 @@ std::vector<T> reverse_binary(T num) {
  * \f$ parameter.
  */
 template <typename T>
-T modular_exponentiation(T base, const std::vector<T> &rev_binary_exponent,
-                         T mod) {
-    if (mod == 1)
-        return 0;
+T
+modular_exponentiation(T                     base,
+                       const std::vector<T>& rev_binary_exponent,
+                       T                     mod) {
+    if (mod == 1) { return 0; }
     T b = 1;
-    if (rev_binary_exponent.size() == 0)
-        return b;
+    if (rev_binary_exponent.size() == 0) { return b; }
     T A = base;
-    if (rev_binary_exponent[0] == 1)
-        b = base;
+    if (rev_binary_exponent[0] == 1) { b = base; }
 
     for (typename std::vector<T>::const_iterator it =
              rev_binary_exponent.cbegin() + 1;
          it != rev_binary_exponent.cend(); ++it) {
         A = A * A % mod;
-        if (*it == 1)
-            b = A * b % mod;
+        if (*it == 1) { b = A * b % mod; }
     }
     return b;
 }
@@ -70,7 +69,8 @@ T modular_exponentiation(T base, const std::vector<T> &rev_binary_exponent,
  * 	@return 'true' if n is (probably) prime.
  */
 template <typename T>
-bool miller_test(T d, T num) {
+bool
+miller_test(T d, T num) {
     // random number seed
     std::random_device rd_seed;
     // random number generator
@@ -78,25 +78,19 @@ bool miller_test(T d, T num) {
     // Uniformly distributed range [2, num - 2] for random numbers
     std::uniform_int_distribution<> distribution(2, num - 2);
     // Random number generated in the range [2, num -2].
-    T random = distribution(gen);
+    T random             = distribution(gen);
     // vector for reverse binary of the power
     std::vector<T> power = reverse_binary(d);
     // x = random ^ d % num
-    T x = modular_exponentiation(random, power, num);
+    T x                  = modular_exponentiation(random, power, num);
     // miller conditions
-    if (x == 1 || x == num - 1) {
-        return true;
-    }
+    if (x == 1 || x == num - 1) { return true; }
 
     while (d != num - 1) {
         x = (x * x) % num;
         d *= 2;
-        if (x == 1) {
-            return false;
-        }
-        if (x == num - 1) {
-            return true;
-        }
+        if (x == 1) { return false; }
+        if (x == num - 1) { return true; }
     }
     return false;
 }
@@ -122,7 +116,8 @@ bool miller_test(T d, T num) {
  * conclude that this number is probably prime.
  */
 template <typename T>
-bool miller_rabin_primality_test(T num, T repeats) {
+bool
+miller_rabin_primality_test(T num, T repeats) {
     if (num <= 4) {
         // If num == 2 or num == 3 then prime
         if (num == 2 || num == 3) {
@@ -132,9 +127,7 @@ bool miller_rabin_primality_test(T num, T repeats) {
         }
     }
     // If num is even then not prime
-    if (num % 2 == 0) {
-        return false;
-    }
+    if (num % 2 == 0) { return false; }
     // Finding d and r in num = 2^r * d + 1
     T d = num - 1, r = 0;
     while (d % 2 == 0) {
@@ -143,9 +136,7 @@ bool miller_rabin_primality_test(T num, T repeats) {
     }
 
     for (T i = 0; i < repeats; ++i) {
-        if (!miller_test(d, num)) {
-            return false;
-        }
+        if (!miller_test(d, num)) { return false; }
     }
     return true;
 }
@@ -154,7 +145,8 @@ bool miller_rabin_primality_test(T num, T repeats) {
  * Functions for testing the miller_rabin_primality_test() function with some
  * assert statements.
  */
-void tests() {
+void
+tests() {
     // First test on 2
     assert(((void)"2 is prime but function says otherwise.\n",
             miller_rabin_primality_test(2, 1) == true));
@@ -180,7 +172,8 @@ void tests() {
 /**
  * Main function
  */
-int main() {
+int
+main() {
     tests();
     return 0;
 }

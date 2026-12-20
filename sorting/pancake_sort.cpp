@@ -16,10 +16,10 @@
  * [Leetcode](https://leetcode.com/problems/pancake-sorting/)
  */
 
-#include <algorithm>  // for std::is_sorted
-#include <cassert>    // for std::assert
-#include <iostream>   // for io operations
-#include <vector>     // for std::vector
+#include <algorithm> // for std::is_sorted
+#include <cassert>   // for std::assert
+#include <iostream>  // for io operations
+#include <vector>    // for std::vector
 
 /**
  * @namespace sorting
@@ -40,12 +40,13 @@ namespace pancake_sort {
  * @returns void
  */
 template <typename T>
-void reverse(std::vector<T> &arr, int start, int end) {
-    T temp;  // Temporary variable
+void
+reverse(std::vector<T>& arr, int start, int end) {
+    T temp; // Temporary variable
     while (start <= end) {
-        temp = arr[start];
+        temp       = arr[start];
         arr[start] = arr[end];
-        arr[end] = temp;
+        arr[end]   = temp;
         start++;
         end--;
     }
@@ -58,17 +59,18 @@ void reverse(std::vector<T> &arr, int start, int end) {
  * @returns 0 on exit
  */
 template <typename T>
-int pancakeSort(std::vector<T> &arr, int size) {
+int
+pancakeSort(std::vector<T>& arr, int size) {
     for (int i = size; i > 1; --i) {
-        int max_index = 0, j = 0;  // intialize some variables.
-        T max_value = 0;
+        int max_index = 0, j = 0; // intialize some variables.
+        T   max_value = 0;
         for (j = 0; j < i; j++) {
             if (arr[j] >= max_value) {
                 max_value = arr[j];
                 max_index = j;
             }
         }
-        if (max_index != i - 1)  // check for reversing
+        if (max_index != i - 1) // check for reversing
         {
             reverse(arr, 0, max_index);
             reverse(arr, 0, i - 1);
@@ -76,14 +78,16 @@ int pancakeSort(std::vector<T> &arr, int size) {
     }
     return 0;
 }
-}  // namespace pancake_sort
-}  // namespace sorting
+} // namespace pancake_sort
+} // namespace sorting
 
 /**
  * @brief Test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // example 1: vector of int
     const int size1 = 7;
     std::cout << "\nTest 1- as std::vector<int>...";
@@ -91,9 +95,7 @@ static void test() {
     sorting::pancake_sort::pancakeSort(arr1, size1);
     assert(std::is_sorted(arr1.begin(), arr1.end()));
     std::cout << "Passed\n";
-    for (int i = 0; i < size1; i++) {
-        std::cout << arr1[i] << " ,";
-    }
+    for (int i = 0; i < size1; i++) { std::cout << arr1[i] << " ,"; }
     std::cout << std::endl;
 
     // example 2: vector of double
@@ -104,9 +106,7 @@ static void test() {
     sorting::pancake_sort::pancakeSort(arr2, size2);
     assert(std::is_sorted(arr2.begin(), arr2.end()));
     std::cout << "Passed\n";
-    for (int i = 0; i < size2; i++) {
-        std::cout << arr2[i] << ", ";
-    }
+    for (int i = 0; i < size2; i++) { std::cout << arr2[i] << ", "; }
     std::cout << std::endl;
 
     // example 3:vector of float
@@ -116,16 +116,15 @@ static void test() {
     sorting::pancake_sort::pancakeSort(arr3, size3);
     assert(std::is_sorted(arr3.begin(), arr3.end()));
     std::cout << "Passed\n";
-    for (int i = 0; i < size3; i++) {
-        std::cout << arr3[i] << ", ";
-    }
+    for (int i = 0; i < size3; i++) { std::cout << arr3[i] << ", "; }
     std::cout << std::endl;
 }
 /**
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
+int
+main() {
     test();
     return 0;
 }

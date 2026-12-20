@@ -9,18 +9,18 @@
  * cannot be stored in a single long long variable, we can only use it till 92nd
  * fibonacci we can use it for 10000th fibonacci etc, if we implement
  * bigintegers. This algorithm works with the fact that nth fibonacci can easily
- * found if we have already found \f$n/2\f$th or \f$(n+1)/2\f$th fibonacci. It is a property
- * of fibonacci similar to matrix exponentiation.
+ * found if we have already found \f$n/2\f$th or \f$(n+1)/2\f$th fibonacci. It
+ * is a property of fibonacci similar to matrix exponentiation.
  *
  * @author [Krishna Vedala](https://github.com/kvedala)
  * @see fibonacci_large.cpp, fibonacci.cpp, string_fibonacci.cpp
  */
-#include <cinttypes>  /// for uint64_t
-#include <cstdio>     /// for standard IO
-#include <iostream>   /// for IO operations
-#include <cassert>    /// for assert
-#include <string>     /// for std::to_string
-#include <stdexcept>  /// for std::invalid_argument
+#include <cassert>   /// for assert
+#include <cinttypes> /// for uint64_t
+#include <cstdio>    /// for standard IO
+#include <iostream>  /// for IO operations
+#include <stdexcept> /// for std::invalid_argument
+#include <string>    /// for std::to_string
 
 /**
  * @brief Maximum Fibonacci number that can be computed
@@ -35,21 +35,22 @@ constexpr uint64_t MAX = 93;
  * @param n The index of the Fibonacci number to compute
  * @return uint64_t The nth Fibonacci number
  */
-uint64_t fib(uint64_t n) {
+uint64_t
+fib(uint64_t n) {
     // Using static keyword will retain the values of
     // f1 and f2 for the next function call.
     static uint64_t f1 = 1, f2 = 1;
 
-    if (n <= 2) {
-        return f2;
-    } if (n >= MAX) {
-        throw std::invalid_argument("Cannot compute for n>=" + std::to_string(MAX) +
-                                    " due to limit of 64-bit integers");
+    if (n <= 2) { return f2; }
+    if (n >= MAX) {
+        throw std::invalid_argument(
+            "Cannot compute for n>=" + std::to_string(MAX) +
+            " due to limit of 64-bit integers");
         return 0;
     }
-    
+
     // We do not need temp to be static.
-    uint64_t temp = f2;  
+    uint64_t temp = f2;
     f2 += f1;
     f1 = temp;
 
@@ -60,7 +61,9 @@ uint64_t fib(uint64_t n) {
  * @brief Function to test the Fibonacci computation
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // Test for valid Fibonacci numbers
     assert(fib(1) == 1);
     assert(fib(2) == 1);
@@ -160,8 +163,9 @@ static void test() {
         fib(MAX + 1);
         assert(false && "Expected an invalid_argument exception to be thrown");
     } catch (const std::invalid_argument& e) {
-        const std::string expected_message = "Cannot compute for n>=" + std::to_string(MAX) +
-                                             " due to limit of 64-bit integers";
+        const std::string expected_message =
+            "Cannot compute for n>=" + std::to_string(MAX) +
+            " due to limit of 64-bit integers";
         assert(e.what() == expected_message);
     }
 
@@ -172,7 +176,8 @@ static void test() {
  * @brief Main Function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

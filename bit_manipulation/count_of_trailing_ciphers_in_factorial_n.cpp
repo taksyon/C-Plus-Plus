@@ -17,9 +17,9 @@
  * @author [Swastika Gupta](https://github.com/Swastyy)
  */
 
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for IO operations
+#include <iostream> /// for IO operations
 
 /**
  * @namespace bit_manipulation
@@ -38,7 +38,8 @@ namespace count_of_trailing_ciphers_in_factorial_n {
  * @param n number for which `n!` ciphers are returned
  * @return count, Number of ciphers in `n!`.
  */
-uint64_t numberOfCiphersInFactorialN(uint64_t n) {
+uint64_t
+numberOfCiphersInFactorialN(uint64_t n) {
     // count is to store the number of 5's in factorial(n)
     uint64_t count = 0;
 
@@ -50,14 +51,16 @@ uint64_t numberOfCiphersInFactorialN(uint64_t n) {
 
     return count;
 }
-}  // namespace count_of_trailing_ciphers_in_factorial_n
-}  // namespace bit_manipulation
+} // namespace count_of_trailing_ciphers_in_factorial_n
+} // namespace bit_manipulation
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // 1st test
     std::cout << "1st test ";
     assert(bit_manipulation::count_of_trailing_ciphers_in_factorial_n::
@@ -93,7 +96,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

@@ -25,12 +25,13 @@
 // no of nodes max limit.
 const int MAX = 1e5;
 // adjacency list
-std::vector<int> adj[MAX];
+std::vector<int>  adj[MAX];
 std::vector<bool> visited;
-std::vector<int> dp;
+std::vector<int>  dp;
 
-void depth_first_search(int u) {
-    visited[u] = true;
+void
+depth_first_search(int u) {
+    visited[u]       = true;
     int child_height = 1;
     for (int v : adj[u]) {
         if (!visited[v]) {
@@ -44,7 +45,8 @@ void depth_first_search(int u) {
     dp[u] = child_height;
 }
 
-int main() {
+int
+main() {
     // number of nodes
     int number_of_nodes;
     std::cout << "Enter number of nodes of the tree : " << std::endl;

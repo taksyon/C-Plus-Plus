@@ -3,16 +3,15 @@
 #include <cstring>
 #include <iostream>
 
-void radixsort(int a[], int n) {
-    int count[10];
+void
+radixsort(int a[], int n) {
+    int  count[10];
     int* output = new int[n];
     memset(output, 0, n * sizeof(*output));
     memset(count, 0, sizeof(count));
     int max = 0;
     for (int i = 0; i < n; ++i) {
-        if (a[i] > max) {
-            max = a[i];
-        }
+        if (a[i] > max) { max = a[i]; }
     }
     int maxdigits = 0;
     while (max) {
@@ -35,23 +34,21 @@ void radixsort(int a[], int n) {
             }
         }
         memset(count, 0, sizeof(count));
-        for (int i = 0; i < n; ++i) {
-            a[i] = output[i];
-        }
+        for (int i = 0; i < n; ++i) { a[i] = output[i]; }
     }
     delete[] output;
 }
 
-void print(int a[], int n) {
-    for (int i = 0; i < n; ++i) {
-        std::cout << a[i] << " ";
-    }
+void
+print(int a[], int n) {
+    for (int i = 0; i < n; ++i) { std::cout << a[i] << " "; }
     std::cout << std::endl;
 }
 
-int main() {
+int
+main() {
     int a[] = {170, 45, 75, 90, 802, 24, 2, 66};
-    int n = sizeof(a) / sizeof(a[0]);
+    int n   = sizeof(a) / sizeof(a[0]);
     radixsort(a, n);
     print(a, n);
     return 0;

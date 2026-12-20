@@ -11,9 +11,9 @@
 
  */
 
-#include <cassert>   /// for assert
-#include <iostream>  /// for I/O operation
-#include <vector>    /// for vector container
+#include <cassert>  /// for assert
+#include <iostream> /// for I/O operation
+#include <vector>   /// for vector container
 
 /**
  * @brief Backtracking algorithms
@@ -24,12 +24,12 @@ namespace backtracking {
  * @brief generate_parentheses class
  */
 class generate_parentheses {
- private:
-    std::vector<std::string> res;  ///< Contains all possible valid patterns
+  private:
+    std::vector<std::string> res; ///< Contains all possible valid patterns
 
     void makeStrings(std::string str, int n, int closed, int open);
 
- public:
+  public:
     std::vector<std::string> generate(int n);
 };
 
@@ -42,13 +42,17 @@ class generate_parentheses {
  * @param open number of open parentheses
  */
 
-void generate_parentheses::makeStrings(std::string str, int n,
-                                                     int closed, int open) {
-    if (closed > open)  // We can never have more closed than open
+void
+generate_parentheses::makeStrings(std::string str,
+                                  int         n,
+                                  int         closed,
+                                  int         open) {
+    if (closed > open) { // We can never have more closed than open
         return;
+    }
 
     if ((str.length() == 2 * n) &&
-        (closed != open)) {  // closed and open must be the same
+        (closed != open)) { // closed and open must be the same
         return;
     }
 
@@ -67,33 +71,36 @@ void generate_parentheses::makeStrings(std::string str, int n,
  * @param n number of pairs of parentheses
  * @return all well-formed pattern of parentheses
  */
-std::vector<std::string> generate_parentheses::generate(int n) {
+std::vector<std::string>
+generate_parentheses::generate(int n) {
     backtracking::generate_parentheses::res.clear();
     std::string str = "(";
     generate_parentheses::makeStrings(str, n, 0, 1);
     return res;
 }
-}  // namespace backtracking
+} // namespace backtracking
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
-    int n = 0;
-    std::vector<std::string> patterns;
+static
+void
+test() {
+    int                                n = 0;
+    std::vector<std::string>           patterns;
     backtracking::generate_parentheses p;
 
-    n = 1;
+    n        = 1;
     patterns = {{"()"}};
     assert(p.generate(n) == patterns);
 
-    n = 3;
+    n        = 3;
     patterns = {{"()()()"}, {"()(())"}, {"(())()"}, {"(()())"}, {"((()))"}};
 
     assert(p.generate(n) == patterns);
 
-    n = 4;
+    n        = 4;
     patterns = {{"()()()()"}, {"()()(())"}, {"()(())()"}, {"()(()())"},
                 {"()((()))"}, {"(())()()"}, {"(())(())"}, {"(()())()"},
                 {"(()()())"}, {"(()(()))"}, {"((()))()"}, {"((())())"},
@@ -107,7 +114,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

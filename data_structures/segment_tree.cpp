@@ -1,6 +1,7 @@
 /**
  * @file
- * @brief A data structure to quickly do operations on ranges: the [Segment Tree](https://en.wikipedia.org/wiki/Segment_tree) algorithm implementation
+ * @brief A data structure to quickly do operations on ranges: the [Segment
+ * Tree](https://en.wikipedia.org/wiki/Segment_tree) algorithm implementation
  * @details
  * Implementation of the segment tree data structre
  *
@@ -12,10 +13,10 @@
  * @author [Nishant Chatterjee](https://github.com/nishantc1527)
  */
 
-#include <iostream>     /// For IO operations
-#include <vector>       /// For std::vector
-#include <algorithm>    /// For std::min and std::max
-#include <cassert>      /// For assert
+#include <algorithm> /// For std::min and std::max
+#include <cassert>   /// For assert
+#include <iostream>  /// For IO operations
+#include <vector>    /// For std::vector
 
 /*
  * @namespace
@@ -26,20 +27,21 @@ namespace data_structures {
  * @brief class representation of the segment tree
  * @tparam T The type of the class that goes in the datastructure
  */
-template <class T>
-class SegmentTree {
-private:
-    const T ID = 0;   ///< Comb(ID, x) = x
-    std::vector<T> t; ///< Vector to represent the tree
-    int size = 0;     ///< Number of elements available for querying in the tree
-private:
+template <class T> class SegmentTree {
+  private:
+    const T        ID = 0; ///< Comb(ID, x) = x
+    std::vector<T> t;      ///< Vector to represent the tree
+    int size = 0; ///< Number of elements available for querying in the tree
+  private:
     /**
      * @brief Any associative function that combines x and y
      * @param x The first operand
      * @param y The second operand
-     * @return Some associative operation applied to these two values. In this case, I used addition
+     * @return Some associative operation applied to these two values. In this
+     * case, I used addition
      */
-    T comb(T x, T y) {
+    T
+    comb(T x, T y) {
         return x + y;
     }
     /**
@@ -48,7 +50,8 @@ private:
      * @param r The right endpoint
      * @return the middle point between them
      */
-    int mid(int l, int r) {
+    int
+    mid(int l, int r) {
         return l + (r - l) / 2;
     }
     /**
@@ -59,12 +62,17 @@ private:
      * @param pos The position to update
      * @param val The value to update it to
      */
-    void update(int i, int l, int r, int pos, T val) {
-        if(l == r) t[i] = val;
-        else {
+    void
+    update(int i, int l, int r, int pos, T val) {
+        if (l == r) {
+            t[i] = val;
+        } else {
             int m = mid(l, r);
-            if(pos <= m) update(i * 2, l, m, pos, val);
-            else update(i * 2 + 1, m + 1, r, pos, val);
+            if (pos <= m) {
+                update(i * 2, l, m, pos, val);
+            } else {
+                update(i * 2 + 1, m + 1, r, pos, val);
+            }
             t[i] = comb(t[i * 2], t[i * 2 + 1]);
         }
     }
@@ -77,20 +85,25 @@ private:
      * @param tr The right endpoint of the range
      * @return The comb operation applied to all values between tl and tr
      */
-    T range_comb(int i, int l, int r, int tl, int tr) {
-        if(l == tl && r == tr) return t[i];
-        if(tl > tr) return 0;
+    T
+    range_comb(int i, int l, int r, int tl, int tr) {
+        if (l == tl && r == tr) { return t[i]; }
+        if (tl > tr) { return 0; }
         int m = mid(l, r);
-        return comb(range_comb(i * 2, l, m, tl, std::min(tr, m)), range_comb(i * 2 + 1, m + 1, r, std::max(tl, m + 1), tr));
+        return comb(range_comb(i * 2, l, m, tl, std::min(tr, m)),
+                    range_comb(i * 2 + 1, m + 1, r, std::max(tl, m + 1), tr));
     }
-public:
-    SegmentTree(int n) : t(n * 4, ID), size(n) {}
-    /** 
+
+  public:
+    SegmentTree(int n)
+        : t(n * 4, ID), size(n) {}
+    /**
      * @brief Updates a value at a certain position
      * @param pos The position to update
      * @param val The value to update it to
      */
-    void update(int pos, T val) {
+    void
+    update(int pos, T val) {
         update(1, 1, size, pos, val);
     }
     /**
@@ -99,7 +112,8 @@ public:
      * @param r The right endpoint of the range
      * @return The value of the comb operations
      */
-    T range_comb(int l, int r) {
+    T
+    range_comb(int l, int r) {
         return range_comb(1, 1, size, l, r);
     }
 };
@@ -109,7 +123,9 @@ public:
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     data_structures::SegmentTree<int> t(5);
     t.update(1, 1);
     t.update(2, 2);
@@ -127,7 +143,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

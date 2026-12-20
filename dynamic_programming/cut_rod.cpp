@@ -42,11 +42,12 @@ namespace cut_rod {
  * @return maximum profit obtainable for @param n inch rod.
  */
 template <size_t T>
-int maxProfitByCuttingRod(const std::array<int, T> &price, const uint64_t &n) {
-    int *profit =
-        new int[n + 1];  // profit[i] will hold maximum profit for i inch rod
+int
+maxProfitByCuttingRod(const std::array<int, T>& price, const uint64_t& n) {
+    int* profit =
+        new int[n + 1]; // profit[i] will hold maximum profit for i inch rod
 
-    profit[0] = 0;  // if length of rod is zero, then no profit
+    profit[0] = 0;      // if length of rod is zero, then no profit
 
     // outer loop will select size of rod, starting from 1 inch to n inch rod.
     // inner loop will evaluate the maximum profit we can get for i inch rod by
@@ -60,20 +61,22 @@ int maxProfitByCuttingRod(const std::array<int, T> &price, const uint64_t &n) {
     }
     const int16_t ans = profit[n];
     delete[] profit;
-    return ans;  // returning maximum profit
+    return ans; // returning maximum profit
 }
-}  // namespace cut_rod
-}  // namespace dynamic_programming
+} // namespace cut_rod
+} // namespace dynamic_programming
 
 /**
  * @brief Function to test above algorithm
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // Test 1
-    const int16_t n1 = 8;                                         // size of rod
-    std::array<int32_t, n1> price1 = {1, 2, 4, 6, 8, 45, 21, 9};  // price array
-    const int64_t max_profit1 =
+    const int16_t           n1     = 8;                          // size of rod
+    std::array<int32_t, n1> price1 = {1, 2, 4, 6, 8, 45, 21, 9}; // price array
+    const int64_t           max_profit1 =
         dynamic_programming::cut_rod::maxProfitByCuttingRod(price1, n1);
     const int64_t expected_max_profit1 = 47;
     assert(max_profit1 == expected_max_profit1);
@@ -81,9 +84,9 @@ static void test() {
               << std::endl;
 
     // Test 2
-    const int16_t n2 = 30;  // size of rod
+    const int16_t           n2     = 30;        // size of rod
     std::array<int32_t, n2> price2 = {
-        1,  5,  8,  9,  10, 17, 17, 20, 24, 30,  // price array
+        1,  5,  8,  9,  10, 17, 17, 20, 24, 30, // price array
         31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
         41, 42, 43, 44, 45, 46, 47, 48, 49, 50};
 
@@ -94,9 +97,9 @@ static void test() {
     std::cout << "Maximum profit with " << n2 << " inch road is " << max_profit2
               << std::endl;
     // Test 3
-    const int16_t n3 = 5;                                 // size of rod
-    std::array<int32_t, n3> price3 = {2, 9, 17, 23, 45};  // price array
-    const int64_t max_profit3 =
+    const int16_t           n3     = 5;                  // size of rod
+    std::array<int32_t, n3> price3 = {2, 9, 17, 23, 45}; // price array
+    const int64_t           max_profit3 =
         dynamic_programming::cut_rod::maxProfitByCuttingRod(price3, n3);
     const int64_t expected_max_profit3 = 45;
     assert(max_profit3 == expected_max_profit3);
@@ -108,7 +111,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
+int
+main() {
     // Testing
     test();
     return 0;

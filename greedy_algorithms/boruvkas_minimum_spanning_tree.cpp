@@ -22,10 +22,10 @@
  *
  */
 
-#include <cassert>   /// for assert
-#include <climits>   /// for INT_MAX
-#include <iostream>  /// for IO operations
-#include <vector>    /// for std::vector
+#include <cassert>  /// for assert
+#include <climits>  /// for INT_MAX
+#include <iostream> /// for IO operations
+#include <vector>   /// for std::vector
 
 /**
  * @namespace greedy_algorithms
@@ -44,7 +44,8 @@ namespace boruvkas_minimum_spanning_tree {
  * @param v vertex to find parent of
  * @returns the parent of the vertex
  */
-int findParent(std::vector<std::pair<int, int>> parent, const int v) {
+int
+findParent(std::vector<std::pair<int, int>> parent, const int v) {
     if (parent[v].first != v) {
         parent[v].first = findParent(parent, parent[v].first);
     }
@@ -57,20 +58,17 @@ int findParent(std::vector<std::pair<int, int>> parent, const int v) {
  * @param adj a graph adjancency matrix stored as 2d vectors.
  * @returns the MST as 2d vectors
  */
-std::vector<std::vector<int>> boruvkas(std::vector<std::vector<int>> adj) {
-    size_t size = adj.size();
+std::vector<std::vector<int>>
+boruvkas(std::vector<std::vector<int>> adj) {
+    size_t size         = adj.size();
     size_t total_groups = size;
 
-    if (size <= 1) {
-        return adj;
-    }
+    if (size <= 1) { return adj; }
 
     // Stores the current Minimum Spanning Tree. As groups are combined, they
     // are added to the MST
     std::vector<std::vector<int>> MST(size, std::vector<int>(size, INT_MAX));
-    for (int i = 0; i < size; i++) {
-        MST[i][i] = 0;
-    }
+    for (int i = 0; i < size; i++) { MST[i][i] = 0; }
 
     // Step 1: Create a group for each vertex
 
@@ -80,19 +78,19 @@ std::vector<std::vector<int>> boruvkas(std::vector<std::vector<int>> adj) {
 
     for (int i = 0; i < size; i++) {
         parent[i].first =
-            i;  // Sets parent of each vertex to itself, depth remains 0
+            i; // Sets parent of each vertex to itself, depth remains 0
     }
 
     // Repeat until all are in a single group
     while (total_groups > 1) {
         std::vector<std::pair<int, int>> smallest_edge(
-            size, std::make_pair(-1, -1));  // Pairing: start node, end node
+            size, std::make_pair(-1, -1)); // Pairing: start node, end node
 
         // Step 2: Look throught each vertex for its smallest edge, only using
         // the right half of the adj matrix
         for (int i = 0; i < size; i++) {
             for (int j = i + 1; j < size; j++) {
-                if (adj[i][j] == INT_MAX || adj[i][j] == 0) {  // No connection
+                if (adj[i][j] == INT_MAX || adj[i][j] == 0) { // No connection
                     continue;
                 }
 
@@ -105,21 +103,21 @@ std::vector<std::vector<int>> boruvkas(std::vector<std::vector<int>> adj) {
                     // Grabs the start and end points for the first groups
                     // current smallest edge
                     int start = smallest_edge[parentA].first;
-                    int end = smallest_edge[parentA].second;
+                    int end   = smallest_edge[parentA].second;
 
                     // If there is no current smallest edge, or the new edge is
                     // smaller, records the new smallest
                     if (start == -1 || adj[i][j] < adj[start][end]) {
-                        smallest_edge[parentA].first = i;
+                        smallest_edge[parentA].first  = i;
                         smallest_edge[parentA].second = j;
                     }
 
                     // Does the same for the second group
                     start = smallest_edge[parentB].first;
-                    end = smallest_edge[parentB].second;
+                    end   = smallest_edge[parentB].second;
 
                     if (start == -1 || adj[j][i] < adj[start][end]) {
-                        smallest_edge[parentB].first = j;
+                        smallest_edge[parentB].first  = j;
                         smallest_edge[parentB].second = i;
                     }
                 }
@@ -132,8 +130,8 @@ std::vector<std::vector<int>> boruvkas(std::vector<std::vector<int>> adj) {
             // Makes sure the smallest edge exists
             if (smallest_edge[i].first != -1) {
                 // Start and end points for the groups smallest edge
-                int start = smallest_edge[i].first;
-                int end = smallest_edge[i].second;
+                int start   = smallest_edge[i].first;
+                int end     = smallest_edge[i].second;
 
                 // Parents of the two groups - A is always itself
                 int parentA = i;
@@ -142,16 +140,14 @@ std::vector<std::vector<int>> boruvkas(std::vector<std::vector<int>> adj) {
                 // Makes sure the two nodes dont share the same parent. Would
                 // happen if the two groups have been
                 // merged previously through a common shortest edge
-                if (parentA == parentB) {
-                    continue;
-                }
+                if (parentA == parentB) { continue; }
 
                 // Tries to balance the trees as much as possible as they are
                 // merged. The parent of the shallower
                 // tree will be pointed to the parent of the deeper tree.
                 if (parent[parentA].second < parent[parentB].second) {
-                    parent[parentB].first = parentA;  // New parent
-                    parent[parentB].second++;         // Increase depth
+                    parent[parentB].first = parentA; // New parent
+                    parent[parentB].second++;        // Increase depth
                 } else {
                     parent[parentA].first = parentB;
                     parent[parentA].second++;
@@ -160,7 +156,7 @@ std::vector<std::vector<int>> boruvkas(std::vector<std::vector<int>> adj) {
                 // matrix
                 MST[start][end] = adj[start][end];
                 MST[end][start] = adj[end][start];
-                total_groups--;  // one fewer group
+                total_groups--; // one fewer group
             }
         }
     }
@@ -172,33 +168,36 @@ std::vector<std::vector<int>> boruvkas(std::vector<std::vector<int>> adj) {
  * @param adj 2D vector adjacency matrix
  * @returns the int size of the tree
  */
-int test_findGraphSum(std::vector<std::vector<int>> adj) {
+int
+test_findGraphSum(std::vector<std::vector<int>> adj) {
     size_t size = adj.size();
-    int sum = 0;
+    int    sum  = 0;
 
     // Moves through one side of the adj matrix, counting the sums of each edge
     for (int i = 0; i < size; i++) {
         for (int j = i + 1; j < size; j++) {
-            if (adj[i][j] < INT_MAX) {
-                sum += adj[i][j];
-            }
+            if (adj[i][j] < INT_MAX) { sum += adj[i][j]; }
         }
     }
     return sum;
 }
-}  // namespace boruvkas_minimum_spanning_tree
-}  // namespace greedy_algorithms
+} // namespace boruvkas_minimum_spanning_tree
+} // namespace greedy_algorithms
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void tests() {
+static
+void
+tests() {
     std::cout << "Starting tests...\n\n";
     std::vector<std::vector<int>> graph = {
-        {0, 5, INT_MAX, 3, INT_MAX}, {5, 0, 2, INT_MAX, 5},
-        {INT_MAX, 2, 0, INT_MAX, 3}, {3, INT_MAX, INT_MAX, 0, INT_MAX},
-        {INT_MAX, 5, 3, INT_MAX, 0},
+        {      0,       5, INT_MAX,       3, INT_MAX},
+        {      5,       0,       2, INT_MAX,       5},
+        {INT_MAX,       2,       0, INT_MAX,       3},
+        {      3, INT_MAX, INT_MAX,       0, INT_MAX},
+        {INT_MAX,       5,       3, INT_MAX,       0},
     };
     std::vector<std::vector<int>> MST =
         greedy_algorithms::boruvkas_minimum_spanning_tree::boruvkas(graph);
@@ -206,11 +205,13 @@ static void tests() {
                MST) == 13);
     std::cout << "1st test passed!" << std::endl;
 
-    graph = {{0, 2, 0, 6, 0},
-             {2, 0, 3, 8, 5},
-             {0, 3, 0, 0, 7},
-             {6, 8, 0, 0, 9},
-             {0, 5, 7, 9, 0}};
+    graph = {
+        {0, 2, 0, 6, 0},
+        {2, 0, 3, 8, 5},
+        {0, 3, 0, 0, 7},
+        {6, 8, 0, 0, 9},
+        {0, 5, 7, 9, 0}
+    };
     MST = greedy_algorithms::boruvkas_minimum_spanning_tree::boruvkas(graph);
     assert(greedy_algorithms::boruvkas_minimum_spanning_tree::test_findGraphSum(
                MST) == 16);
@@ -221,7 +222,8 @@ static void tests() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    tests();  // run self-test implementations
+int
+main() {
+    tests(); // run self-test implementations
     return 0;
 }

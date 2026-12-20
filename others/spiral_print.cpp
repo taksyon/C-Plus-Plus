@@ -9,7 +9,8 @@
  * \param [in] r number of rows
  * \param [in] c number of columns
  */
-void genArray(int **a, int r, int c) {
+void
+genArray(int** a, int r, int c) {
     int value = 1;
     for (int i = 0; i < r; i++) {
         for (int j = 0; j < c; j++) {
@@ -26,7 +27,8 @@ void genArray(int **a, int r, int c) {
  * \param [in] r number of rows
  * \param [in] c number of columns
  */
-void spiralPrint(int **a, int r, int c) {
+void
+spiralPrint(int** a, int r, int c) {
     int startRow = 0, endRow = r - 1;
     int startCol = 0, endCol = c - 1;
     int cnt = 0;
@@ -45,9 +47,7 @@ void spiralPrint(int **a, int r, int c) {
         endCol--;
 
         /// Print the end row
-        if (cnt == r * c) {
-            break;
-        }
+        if (cnt == r * c) { break; }
 
         for (int i = endCol; i >= startCol; i--, cnt++) {
             std::cout << a[endRow][i] << " ";
@@ -55,9 +55,7 @@ void spiralPrint(int **a, int r, int c) {
         endRow--;
 
         /// Print the start Col
-        if (cnt == r * c) {
-            break;
-        }
+        if (cnt == r * c) { break; }
         for (int i = endRow; i >= startRow; i--, cnt++) {
             std::cout << a[i][startCol] << " ";
         }
@@ -66,16 +64,17 @@ void spiralPrint(int **a, int r, int c) {
 }
 
 /** main function */
-int main() {
+int
+main() {
     int r, c;
     std::cin >> r >> c;
-    int **a = new int *[r];
-    for (int i = 0; i < r; i++) a[i] = new int[c];
+    int** a = new int*[r];
+    for (int i = 0; i < r; i++) { a[i] = new int[c]; }
 
     genArray(a, r, c);
     spiralPrint(a, r, c);
 
-    for (int i = 0; i < r; i++) delete[] a[i];
+    for (int i = 0; i < r; i++) { delete[] a[i]; }
     delete[] a;
     return 0;
 }

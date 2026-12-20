@@ -34,7 +34,8 @@ struct Point {
  * \param [in] B point B
  * \return ditance
  */
-double LenghtLine(const Point &A, const Point &B) {
+double
+LenghtLine(const Point& A, const Point& B) {
     double dx = B.x - A.x;
     double dy = B.y - A.y;
     return std::sqrt((dx * dx) + (dy * dy));
@@ -51,7 +52,8 @@ double LenghtLine(const Point &A, const Point &B) {
  * \param [in] C vertex C
  * \returns area of triangle
  */
-double TriangleArea(const Point &A, const Point &B, const Point &C) {
+double
+TriangleArea(const Point& A, const Point& B, const Point& C) {
     double a = LenghtLine(A, B);
     double b = LenghtLine(B, C);
     double c = LenghtLine(C, A);
@@ -69,10 +71,10 @@ double TriangleArea(const Point &A, const Point &B, const Point &C) {
  * \returns True if P lies on or within the circle
  * \returns False if P lies outside the circle
  */
-bool PointInCircle(const std::vector<Point> &P, const Point &Center, double R) {
+bool
+PointInCircle(const std::vector<Point>& P, const Point& Center, double R) {
     for (size_t i = 0; i < P.size(); i++) {
-        if (LenghtLine(P[i], Center) > R)
-            return false;
+        if (LenghtLine(P[i], Center) > R) { return false; }
     }
     return true;
 }
@@ -84,17 +86,18 @@ bool PointInCircle(const std::vector<Point> &P, const Point &Center, double R) {
  * \param [in] P vector of points
  * \returns radius of the circle
  */
-double circle(const std::vector<Point> &P) {
+double
+circle(const std::vector<Point>& P) {
     double minR = INFINITY;
     double R;
-    Point C;
-    Point minC;
+    Point  C;
+    Point  minC;
 
     /* This code is invalid and does not give correct result for TEST 3 */
     // for each point in the list
-    for (size_t i = 0; i < P.size() - 2; i++)
+    for (size_t i = 0; i < P.size() - 2; i++) {
         // for every subsequent point in the list
-        for (size_t j = i + 1; j < P.size(); j++)
+        for (size_t j = i + 1; j < P.size(); j++) {
             // for every subsequent point in the list
             for (size_t k = j + 1; k < P.size(); k++) {
                 // here, we now have picked three points from the given set of
@@ -118,34 +121,33 @@ double circle(const std::vector<Point> &P) {
                              (P[i].x * (P[j].y - P[k].y) +
                               P[j].x * (P[k].y - P[i].y) +
                               P[k].x * (P[i].y - P[j].y)));
-                R = (LenghtLine(P[i], P[j]) * LenghtLine(P[j], P[k]) *
-                     LenghtLine(P[k], P[i])) /
-                    (4 * TriangleArea(P[i], P[j], P[k]));
-                if (!PointInCircle(P, C, R)) {
-                    continue;
-                }
+                R   = (LenghtLine(P[i], P[j]) * LenghtLine(P[j], P[k]) *
+                       LenghtLine(P[k], P[i])) /
+                      (4 * TriangleArea(P[i], P[j], P[k]));
+                if (!PointInCircle(P, C, R)) { continue; }
                 if (R <= minR) {
                     minR = R;
                     minC = C;
                 }
             }
+        }
+    }
 
     // for each point in the list
-    for (size_t i = 0; i < P.size() - 1; i++)
+    for (size_t i = 0; i < P.size() - 1; i++) {
         // for every subsequent point in the list
         for (size_t j = i + 1; j < P.size(); j++) {
             // check for diameterically opposite points
             C.x = (P[i].x + P[j].x) / 2;
             C.y = (P[i].y + P[j].y) / 2;
-            R = LenghtLine(C, P[i]);
-            if (!PointInCircle(P, C, R)) {
-                continue;
-            }
+            R   = LenghtLine(C, P[i]);
+            if (!PointInCircle(P, C, R)) { continue; }
             if (R <= minR) {
                 minR = R;
                 minC = C;
             }
         }
+    }
     std::cout << minC.x << " " << minC.y << std::endl;
     return minR;
 }
@@ -155,7 +157,8 @@ double circle(const std::vector<Point> &P) {
  * \n radius 3.318493136080724
  * \n centre at (3.0454545454545454, 1.3181818181818181)
  */
-void test() {
+void
+test() {
     std::vector<Point> Pv;
     Pv.push_back(Point(0, 0));
     Pv.push_back(Point(5, 4));
@@ -170,7 +173,8 @@ void test() {
  * \n radius 1.4142135623730951
  * \n centre at (1.0, 1.0)
  */
-void test2() {
+void
+test2() {
     std::vector<Point> Pv;
     Pv.push_back(Point(0, 0));
     Pv.push_back(Point(0, 2));
@@ -185,7 +189,8 @@ void test2() {
  * \n centre at (2.142857142857143, 1.7857142857142856)
  * @todo This test fails
  */
-void test3() {
+void
+test3() {
     std::vector<Point> Pv;
     Pv.push_back(Point(0.5, 1));
     Pv.push_back(Point(3.5, 3));
@@ -195,7 +200,8 @@ void test3() {
 }
 
 /** Main program */
-int main() {
+int
+main() {
     test();
     std::cout << std::endl;
     test2();

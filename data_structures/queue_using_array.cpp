@@ -17,11 +17,11 @@
  * @author [Pooja](https://github.com/pooja-git11)
  * @author [Farbod Ahmadian](https://github.com/farbodahm)
  */
-#include <array>     /// for std::array
+#include <array>                 /// for std::array
 #include <cstdint>
-#include <iostream>  /// for io operations
+#include <iostream>              /// for io operations
 
-constexpr uint16_t max_size{10};  ///< Maximum size of the queue
+constexpr uint16_t max_size{10}; ///< Maximum size of the queue
 
 /**
  * @namespace data_structures
@@ -42,26 +42,27 @@ namespace queue_using_array {
  * tail of the array.
  */
 class Queue_Array {
- public:
-    void enqueue(const int16_t&);  ///< Add element to the first of the queue
-    int dequeue();                 ///< Delete element from back of the queue
-    void display() const;          ///< Show all saved data
- private:
-    int8_t front{-1};                     ///< Index of head of the array
-    int8_t rear{-1};                      ///< Index of tail of the array
-    std::array<int16_t, max_size> arr{};  ///< All stored data
+  public:
+    void enqueue(const int16_t&); ///< Add element to the first of the queue
+    int  dequeue();               ///< Delete element from back of the queue
+    void display() const;         ///< Show all saved data
+  private:
+    int8_t                        front{-1}; ///< Index of head of the array
+    int8_t                        rear{-1};  ///< Index of tail of the array
+    std::array<int16_t, max_size> arr{};     ///< All stored data
 };
 
 /**
  * @brief Adds new element to the end of the queue
  * @param ele to be added to the end of the queue
  */
-void Queue_Array::enqueue(const int16_t& ele) {
+void
+Queue_Array::enqueue(const int16_t& ele) {
     if (rear == arr.size() - 1) {
         std::cout << "\nStack is full";
     } else if (front == -1 && rear == -1) {
-        front = 0;
-        rear = 0;
+        front     = 0;
+        rear      = 0;
         arr[rear] = ele;
     } else if (rear < arr.size()) {
         ++rear;
@@ -73,13 +74,14 @@ void Queue_Array::enqueue(const int16_t& ele) {
  * @brief Remove element that is located at the first of the queue
  * @returns data that is deleted if queue is not empty
  */
-int Queue_Array::dequeue() {
+int
+Queue_Array::dequeue() {
     int8_t d{0};
     if (front == -1) {
         std::cout << "\nstack is empty ";
         return 0;
     } else if (front == rear) {
-        d = arr.at(front);
+        d     = arr.at(front);
         front = rear = -1;
     } else {
         d = arr.at(front++);
@@ -91,16 +93,19 @@ int Queue_Array::dequeue() {
 /**
  * @brief Utility function to show all elements in the queue
  */
-void Queue_Array::display() const {
+void
+Queue_Array::display() const {
     if (front == -1) {
         std::cout << "\nStack is empty";
     } else {
-        for (int16_t i{front}; i <= rear; ++i) std::cout << arr.at(i) << " ";
+        for (int16_t i{front}; i <= rear; ++i) {
+            std::cout << arr.at(i) << " ";
+        }
     }
 }
 
-}  // namespace queue_using_array
-}  // namespace data_structures
+} // namespace queue_using_array
+} // namespace data_structures
 
 /**
  * @brief Main function
@@ -109,8 +114,9 @@ void Queue_Array::display() const {
  * Also allows user to display values in the queue.
  * @returns 0 on exit
  */
-int main() {
-    int op{0}, data{0};
+int
+main() {
+    int                                             op{0}, data{0};
     data_structures::queue_using_array::Queue_Array ob;
 
     std::cout << "\n1. enqueue(Insertion) ";

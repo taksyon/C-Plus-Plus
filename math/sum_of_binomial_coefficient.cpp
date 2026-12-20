@@ -9,9 +9,9 @@
  * https://en.wikipedia.org/wiki/Binomial_coefficient#Sums_of_the_binomial_coefficients
  * @author [muskan0719](https://github.com/muskan0719)
  */
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for std::cin and std::cout
+#include <iostream> /// for std::cin and std::cout
 
 /**
  * @namespace math
@@ -24,18 +24,21 @@ namespace math {
  * @param n number
  * @return Sum of binomial coefficients of number
  */
-uint64_t binomialCoeffSum(uint64_t n) {
+uint64_t
+binomialCoeffSum(uint64_t n) {
     // Calculating 2^n
     return (1 << n);
 }
-}  // namespace math
+} // namespace math
 
 /**
  * Function for testing binomialCoeffSum function.
  * test cases and assert statement.
  * @returns `void`
  */
-static void test() {
+static
+void
+test() {
     int test_case_1 = math::binomialCoeffSum(2);
     assert(test_case_1 == 4);
     std::cout << "Test_case_1 Passed!" << std::endl;
@@ -61,7 +64,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // execute the tests
+int
+main() {
+    test(); // execute the tests
     return 0;
 }

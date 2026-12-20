@@ -11,17 +11,18 @@
  * @see fibonacci.cpp, fibonacci_fast.cpp, string_fibonacci.cpp
  */
 
+#include "./large_number.h"
+
 #include <cinttypes>
 #include <ctime>
 #include <iostream>
-
-#include "./large_number.h"
 
 /** Compute fibonacci numbers using the relation
  * \f[f(n)=f(n-1)+f(n-2)\f]
  * and returns the result as a large_number type.
  */
-large_number fib(uint64_t n) {
+large_number
+fib(uint64_t n) {
     large_number f0(1);
     large_number f1(1);
 
@@ -30,12 +31,13 @@ large_number fib(uint64_t n) {
         f1 += f0;
         f0 = f2;
         n--;
-    } while (n > 2);  // since we start from 2
+    } while (n > 2); // since we start from 2
 
     return f1;
 }
 
-int main(int argc, char *argv[]) {
+int
+main(int argc, char* argv[]) {
     uint64_t N;
     if (argc == 2) {
         N = strtoull(argv[1], NULL, 10);
@@ -44,11 +46,11 @@ int main(int argc, char *argv[]) {
         std::cin >> N;
     }
 
-    clock_t start_time = std::clock();
-    large_number result = fib(N);
-    clock_t end_time = std::clock();
-    double time_taken = static_cast<double>(end_time - start_time) /
-                        static_cast<double>(CLOCKS_PER_SEC);
+    clock_t      start_time = std::clock();
+    large_number result     = fib(N);
+    clock_t      end_time   = std::clock();
+    double       time_taken = static_cast<double>(end_time - start_time) /
+                              static_cast<double>(CLOCKS_PER_SEC);
 
     std::cout << std::endl
               << N << "^th Fibonacci number: " << result << std::endl
@@ -74,12 +76,13 @@ int main(int argc, char *argv[]) {
             "898415520985443248659407979357131684169286803954530954538869811466"
             "508206686289742063932343848846524098874239587380197699382031717420"
             "893226546887936400263079778005875912967138963421425257911687275560"
-            "0360311370547754724604639987588046985178408674382863125"))
+            "0360311370547754724604639987588046985178408674382863125")) {
         std::cout << "Test for " << N << "^th Fibonacci number passed!"
                   << std::endl;
-    else
+    } else {
         std::cerr << "Test for " << N << "^th Fibonacci number failed!"
                   << std::endl;
+    }
 
     return 0;
 }

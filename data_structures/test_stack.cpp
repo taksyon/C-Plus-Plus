@@ -1,17 +1,19 @@
-#include <cassert>    /// for assert
-#include <iostream>   /// for std::cout
-#include <stdexcept>  /// std::invalid_argument
-#include <vector>     /// for std::vector
-
 #include "./stack.hpp"
 
+#include <cassert>   /// for assert
+#include <iostream>  /// for std::cout
+#include <stdexcept> /// std::invalid_argument
+#include <vector>    /// for std::vector
+
 template <typename T>
-void testConstructedStackIsEmpty() {
+void
+testConstructedStackIsEmpty() {
     const stack<T> curStack;
     assert(curStack.isEmptyStack());
 }
 
-void testPush() {
+void
+testPush() {
     using valueType = int;
     stack<valueType> curStack;
     curStack.push(10);
@@ -22,7 +24,8 @@ void testPush() {
     assert(curStack.toVector() == expectedData);
 }
 
-void testTop() {
+void
+testTop() {
     using valueType = unsigned;
     stack<valueType> curStack;
     curStack.push(1);
@@ -32,7 +35,8 @@ void testTop() {
     assert(curStack.top() == static_cast<valueType>(4));
 }
 
-void testPop() {
+void
+testPop() {
     using valueType = int;
     stack<valueType> curStack;
     curStack.push(100);
@@ -48,7 +52,8 @@ void testPop() {
     assert(curStack.isEmptyStack());
 }
 
-void testClear() {
+void
+testClear() {
     stack<int> curStack;
     curStack.push(1000);
     curStack.push(2000);
@@ -56,7 +61,8 @@ void testClear() {
     assert(curStack.isEmptyStack());
 }
 
-void testCopyOfStackHasSameData() {
+void
+testCopyOfStackHasSameData() {
     stack<int> stackA;
     stackA.push(10);
     stackA.push(200);
@@ -65,7 +71,8 @@ void testCopyOfStackHasSameData() {
     assert(stackA.toVector() == stackB.toVector());
 }
 
-void testPushingToCopyDoesNotChangeOriginal() {
+void
+testPushingToCopyDoesNotChangeOriginal() {
     using valueType = int;
     stack<valueType> stackA;
     stackA.push(10);
@@ -81,7 +88,8 @@ void testPushingToCopyDoesNotChangeOriginal() {
     assert(stackB.toVector() == expectedDataB);
 }
 
-void testPoppingFromCopyDoesNotChangeOriginal() {
+void
+testPoppingFromCopyDoesNotChangeOriginal() {
     using valueType = int;
     stack<valueType> stackA;
     stackA.push(10);
@@ -97,7 +105,8 @@ void testPoppingFromCopyDoesNotChangeOriginal() {
     assert(stackB.toVector() == expectedDataB);
 }
 
-void testPushingToOrginalDoesNotChangeCopy() {
+void
+testPushingToOrginalDoesNotChangeCopy() {
     using valueType = int;
     stack<valueType> stackA;
     stackA.push(10);
@@ -113,7 +122,8 @@ void testPushingToOrginalDoesNotChangeCopy() {
     assert(stackB.toVector() == expectedDataB);
 }
 
-void testPoppingFromOrginalDoesNotChangeCopy() {
+void
+testPoppingFromOrginalDoesNotChangeCopy() {
     using valueType = int;
     stack<valueType> stackA;
     stackA.push(10);
@@ -129,7 +139,8 @@ void testPoppingFromOrginalDoesNotChangeCopy() {
     assert(stackB.toVector() == expectedDataB);
 }
 
-void testAssign() {
+void
+testAssign() {
     using valueType = int;
     stack<valueType> stackA;
     stackA.push(10);
@@ -157,29 +168,28 @@ void testAssign() {
     assert(stackB.toVector() == otherExpectedDataB);
 }
 
-void testTopThrowsAnInvalidArgumentWhenStackEmpty() {
+void
+testTopThrowsAnInvalidArgumentWhenStackEmpty() {
     const stack<long double> curStack;
-    bool wasException = false;
+    bool                     wasException = false;
     try {
         curStack.top();
-    } catch (const std::invalid_argument&) {
-        wasException = true;
-    }
+    } catch (const std::invalid_argument&) { wasException = true; }
     assert(wasException);
 }
 
-void testPopThrowsAnInvalidArgumentWhenStackEmpty() {
+void
+testPopThrowsAnInvalidArgumentWhenStackEmpty() {
     stack<bool> curStack;
-    bool wasException = false;
+    bool        wasException = false;
     try {
         curStack.pop();
-    } catch (const std::invalid_argument&) {
-        wasException = true;
-    }
+    } catch (const std::invalid_argument&) { wasException = true; }
     assert(wasException);
 }
 
-int main() {
+int
+main() {
     testConstructedStackIsEmpty<int>();
     testConstructedStackIsEmpty<char>();
 

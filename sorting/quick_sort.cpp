@@ -24,12 +24,12 @@
  * @author [popoapp](https://github.com/popoapp)
  */
 
-#include <algorithm>  /// for std::is_sorted
-#include <cassert>    /// for std::assert
+#include <algorithm> /// for std::is_sorted
+#include <cassert>   /// for std::assert
 #include <cstdint>
-#include <ctime>      /// for std::time
-#include <iostream>   /// for IO operations
-#include <vector>     /// for std::vector
+#include <ctime>     /// for std::time
+#include <iostream>  /// for IO operations
+#include <vector>    /// for std::vector
 
 /**
  * @brief Sorting algorithms
@@ -54,28 +54,30 @@ namespace quick_sort {
  * @param low first point of the array (starting index)
  * @param high last point of the array (ending index)
  * @returns index of the smaller element
- *  
+ *
  *  ### Time Complexity
  *  best case, average Case: O(nlog(n))
- *  Worst Case: O(n^2)  (Worst case occur when the partition 
+ *  Worst Case: O(n^2)  (Worst case occur when the partition
  *  is consistently unbalanced.)
- 
+
  *  ### Space Complexity
  *  average Case: O(log(n))
- *  Worst Case: O(n)  
- *  It's space complexity is due to the recursive function calls and partitioning process. 
- */ 
+ *  Worst Case: O(n)
+ *  It's space complexity is due to the recursive function calls and
+ partitioning process.
+ */
 
 template <typename T>
-int partition(std::vector<T> *arr, const int &low, const int &high) {
-    T pivot = (*arr)[high];  // taking the last element as pivot
-    int i = (low - 1);       // Index of smaller element
+int
+partition(std::vector<T>* arr, const int& low, const int& high) {
+    T   pivot = (*arr)[high]; // taking the last element as pivot
+    int i     = (low - 1);    // Index of smaller element
 
     for (int j = low; j < high; j++) {
         // If current element is smaller than or
         // equal to pivot
         if ((*arr)[j] <= pivot) {
-            i++;  // increment index of smaller element
+            i++; // increment index of smaller element
             std::swap((*arr)[i], (*arr)[j]);
         }
     }
@@ -95,7 +97,8 @@ int partition(std::vector<T> *arr, const int &low, const int &high) {
  * @param high ending index
  */
 template <typename T>
-void quick_sort(std::vector<T> *arr, const int &low, const int &high) {
+void
+quick_sort(std::vector<T>* arr, const int& low, const int& high) {
     if (low < high) {
         int p = partition(arr, low, high);
 
@@ -115,7 +118,8 @@ void quick_sort(std::vector<T> *arr, const int &low, const int &high) {
  * @param high ending index
  */
 template <typename T>
-std::vector<T> quick_sort(std::vector<T> arr, const int &low, const int &high) {
+std::vector<T>
+quick_sort(std::vector<T> arr, const int& low, const int& high) {
     if (low < high) {
         int p = partition(&arr, low, high);
 
@@ -132,21 +136,24 @@ std::vector<T> quick_sort(std::vector<T> arr, const int &low, const int &high) {
  * @returns void
  */
 template <typename T>
-void show(const std::vector<T> &arr, const int &size) {
-    for (int i = 0; i < size; i++) std::cout << arr[i] << " ";
+void
+show(const std::vector<T>& arr, const int& size) {
+    for (int i = 0; i < size; i++) { std::cout << arr[i] << " "; }
     std::cout << "\n";
 }
 
-}  // namespace quick_sort
-}  // namespace sorting
+} // namespace quick_sort
+} // namespace sorting
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void tests() {
+static
+void
+tests() {
     // 1st test (normal numbers)
-    std::vector<uint64_t> arr = {5, 3, 8, 12, 14, 16, 28, 96, 2, 5977};
+    std::vector<uint64_t> arr        = {5, 3, 8, 12, 14, 16, 28, 96, 2, 5977};
     std::vector<uint64_t> arr_sorted = sorting::quick_sort::quick_sort(
         arr, 0, int(std::end(arr) - std::begin(arr)) - 1);
 
@@ -154,8 +161,8 @@ static void tests() {
     std::cout << "\n1st test: passed!\n";
 
     // 2nd test (normal and negative numbers)
-    std::vector<int64_t> arr2 = {9,    15,   28,   96,  500, -4, -58,
-                                 -977, -238, -800, -21, -53, -55};
+    std::vector<int64_t> arr2        = {9,    15,   28,   96,  500, -4, -58,
+                                        -977, -238, -800, -21, -53, -55};
     std::vector<int64_t> arr_sorted2 = sorting::quick_sort::quick_sort(
         arr2, 0, std::end(arr2) - std::begin(arr2));
 
@@ -163,8 +170,8 @@ static void tests() {
     std::cout << "2nd test: passed!\n";
 
     // 3rd test (decimal and normal numbers)
-    std::vector<double> arr3 = {29,  36,   1100, 0,      77,     1,
-                                6.7, 8.97, 1.74, 950.10, -329.65};
+    std::vector<double> arr3        = {29,  36,   1100, 0,      77,     1,
+                                       6.7, 8.97, 1.74, 950.10, -329.65};
     std::vector<double> arr_sorted3 = sorting::quick_sort::quick_sort(
         arr3, 0, int(std::end(arr3) - std::begin(arr3)) - 1);
 
@@ -210,7 +217,8 @@ static void tests() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
+int
+main() {
     int choice = 0;
 
     std::cout << "\tAvailable modes\t\n\n";
@@ -227,7 +235,7 @@ int main() {
 
     if (choice == 1) {
         std::srand(std::time(nullptr));
-        tests();  // run self-test implementations
+        tests(); // run self-test implementations
     } else if (choice == 2) {
         int size = 0;
         std::cout << "\nEnter the number of elements: ";

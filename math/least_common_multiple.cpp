@@ -13,16 +13,11 @@
  * @params two integers x and y whose gcd we want to find.
  * @return greatest common divisor of x and y.
  */
-unsigned int gcd(unsigned int x, unsigned int y) {
-    if (x == 0) {
-        return y;
-    }
-    if (y == 0) {
-        return x;
-    }
-    if (x == y) {
-        return x;
-    }
+unsigned int
+gcd(unsigned int x, unsigned int y) {
+    if (x == 0) { return y; }
+    if (y == 0) { return x; }
+    if (x == y) { return x; }
     if (x > y) {
         // The following is valid because we have checked whether y == 0
 
@@ -40,14 +35,16 @@ unsigned int gcd(unsigned int x, unsigned int y) {
  * @params integer x and y whose lcm we want to find.
  * @return lcm of x and y using the relation x * y = gcd(x, y) * lcm(x, y)
  */
-unsigned int lcm(unsigned int x, unsigned int y) {
-  return x / gcd(x, y) * y;
+unsigned int
+lcm(unsigned int x, unsigned int y) {
+    return x / gcd(x, y) * y;
 }
 
 /**
  * Function for testing the lcm() functions with some assert statements.
  */
-void tests() {
+void
+tests() {
     // First test on lcm(5,10) == 10
     assert(((void)"LCM of 5 and 10 is 10 but lcm function gives a different "
                   "result.\n",
@@ -68,14 +65,14 @@ void tests() {
                   " gives a different result.\n",
             lcm(987654321, 987654321) == 987654321));
     std::cout << "Third assertion passes: LCM of 987654321 and 987654321 is "
-              << lcm(987654321, 987654321)
-              << std::endl;
+              << lcm(987654321, 987654321) << std::endl;
 }
 
 /**
  * Main function
  */
-int main() {
+int
+main() {
     tests();
     return 0;
 }

@@ -3,13 +3,13 @@
 #include <iostream>
 
 struct node {
-    int val;
-    node *prev;
-    node *next;
-} * start;
+    int   val;
+    node* prev;
+    node* next;
+}* start;
 
 class double_linked_list {
- public:
+  public:
     double_linked_list() { start = NULL; }
     void insert(int x);
     void remove(int x);
@@ -18,39 +18,35 @@ class double_linked_list {
     void reverseShow();
 };
 
-void double_linked_list::insert(int x) {
-    node *t = start;
+void
+double_linked_list::insert(int x) {
+    node* t = start;
     if (start != NULL) {
-        while (t->next != NULL) {
-            t = t->next;
-        }
-        node *n = new node;
+        while (t->next != NULL) { t = t->next; }
+        node* n = new node;
         t->next = n;
         n->prev = t;
-        n->val = x;
+        n->val  = x;
         n->next = NULL;
     } else {
-        node *n = new node;
-        n->val = x;
+        node* n = new node;
+        n->val  = x;
         n->prev = NULL;
         n->next = NULL;
-        start = n;
+        start   = n;
     }
 }
 
-void double_linked_list::remove(int x) {
-    node *t = start;
-    while (t != NULL && t->val != x) {
-        t = t->next;
-    }
-    if (t == NULL) {
-        return;
-    }
+void
+double_linked_list::remove(int x) {
+    node* t = start;
+    while (t != NULL && t->val != x) { t = t->next; }
+    if (t == NULL) { return; }
     if (t->prev == NULL) {
         if (t->next == NULL) {
             start = NULL;
         } else {
-            start = t->next;
+            start       = t->next;
             start->prev = NULL;
         }
     } else if (t->next == NULL) {
@@ -62,9 +58,10 @@ void double_linked_list::remove(int x) {
     delete t;
 }
 
-void double_linked_list::search(int x) {
-    node *t = start;
-    int found = 0;
+void
+double_linked_list::search(int x) {
+    node* t     = start;
+    int   found = 0;
     while (t != NULL) {
         if (t->val == x) {
             std::cout << "\nFound";
@@ -73,32 +70,31 @@ void double_linked_list::search(int x) {
         }
         t = t->next;
     }
-    if (found == 0) {
-        std::cout << "\nNot Found";
-    }
+    if (found == 0) { std::cout << "\nNot Found"; }
 }
 
-void double_linked_list::show() {
-    node *t = start;
+void
+double_linked_list::show() {
+    node* t = start;
     while (t != NULL) {
         std::cout << t->val << "\t";
         t = t->next;
     }
 }
 
-void double_linked_list::reverseShow() {
-    node *t = start;
-    while (t != NULL && t->next != NULL) {
-        t = t->next;
-    }
+void
+double_linked_list::reverseShow() {
+    node* t = start;
+    while (t != NULL && t->next != NULL) { t = t->next; }
     while (t != NULL) {
         std::cout << t->val << "\t";
         t = t->prev;
     }
 }
 
-int main() {
-    int choice, x;
+int
+main() {
+    int                choice, x;
     double_linked_list ob;
     do {
         std::cout << "\n1. Insert";
@@ -124,12 +120,8 @@ int main() {
             std::cin >> x;
             ob.search(x);
             break;
-        case 4:
-            ob.show();
-            break;
-        case 5:
-            ob.reverseShow();
-            break;
+        case 4: ob.show(); break;
+        case 5: ob.reverseShow(); break;
         }
     } while (choice != 0);
     return 0;

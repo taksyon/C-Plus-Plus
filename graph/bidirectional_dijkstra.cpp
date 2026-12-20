@@ -13,13 +13,13 @@
  * https://www.youtube.com/watch?v=DINCL5cd_w0&t=24s
  */
 
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for io operations
-#include <limits>    /// for variable INF
-#include <queue>     /// for the priority_queue of distances
-#include <utility>   /// for make_pair function
-#include <vector>    /// for store the graph, the distances, and the path
+#include <iostream> /// for io operations
+#include <limits>   /// for variable INF
+#include <queue>    /// for the priority_queue of distances
+#include <utility>  /// for make_pair function
+#include <vector>   /// for store the graph, the distances, and the path
 
 constexpr int64_t INF = std::numeric_limits<int64_t>::max();
 
@@ -43,9 +43,12 @@ namespace bidirectional_dijkstra {
  * @param u any node or vertex of graph
  * @param v any node or vertex of graph
  */
-void addEdge(std::vector<std::vector<std::pair<uint64_t, uint64_t>>> *adj1,
-             std::vector<std::vector<std::pair<uint64_t, uint64_t>>> *adj2,
-             uint64_t u, uint64_t v, uint64_t w) {
+void
+addEdge(std::vector<std::vector<std::pair<uint64_t, uint64_t>>>* adj1,
+        std::vector<std::vector<std::pair<uint64_t, uint64_t>>>* adj2,
+        uint64_t                                                 u,
+        uint64_t                                                 v,
+        uint64_t                                                 w) {
     (*adj1)[u - 1].push_back(std::make_pair(v - 1, w));
     (*adj2)[v - 1].push_back(std::make_pair(u - 1, w));
     // (*adj)[v - 1].push_back(std::make_pair(u - 1, w));
@@ -59,9 +62,9 @@ void addEdge(std::vector<std::vector<std::pair<uint64_t, uint64_t>>> *adj1,
  * from the target to the source
  *
  */
-uint64_t Shortest_Path_Distance(
-    const std::vector<uint64_t> &workset_,
-    const std::vector<std::vector<uint64_t>> &distance_) {
+uint64_t
+Shortest_Path_Distance(const std::vector<uint64_t>&              workset_,
+                       const std::vector<std::vector<uint64_t>>& distance_) {
     int64_t distance = INF;
     for (uint64_t i : workset_) {
         if (distance_[0][i] + distance_[1][i] < distance) {
@@ -84,9 +87,11 @@ uint64_t Shortest_Path_Distance(
  * @return shortest distance if target is reachable from source else -1 in
  * case if target is not reachable from source.
  */
-int Bidijkstra(std::vector<std::vector<std::pair<uint64_t, uint64_t>>> *adj1,
-               std::vector<std::vector<std::pair<uint64_t, uint64_t>>> *adj2,
-               uint64_t s, uint64_t t) {
+int
+Bidijkstra(std::vector<std::vector<std::pair<uint64_t, uint64_t>>>* adj1,
+           std::vector<std::vector<std::pair<uint64_t, uint64_t>>>* adj2,
+           uint64_t                                                 s,
+           uint64_t                                                 t) {
     /// n denotes the number of vertices in graph
     uint64_t n = adj1->size();
 
@@ -99,11 +104,11 @@ int Bidijkstra(std::vector<std::vector<std::pair<uint64_t, uint64_t>>> *adj1,
 
     /// first element of pair contains the distance
     /// second element of pair contains the vertex
-    std::vector<
-        std::priority_queue<std::pair<uint64_t, uint64_t>,
-                            std::vector<std::pair<uint64_t, uint64_t>>,
-                            std::greater<std::pair<uint64_t, uint64_t>>>>
-        pq(2);
+    std::
+        vector<std::priority_queue<std::pair<uint64_t, uint64_t>,
+                                   std::vector<std::pair<uint64_t, uint64_t>>,
+                                   std::greater<std::pair<uint64_t, uint64_t>>>>
+            pq(2);
     /// vector for store the nodes or vertices in the shortest path
     std::vector<uint64_t> workset(n);
     /// vector for store the nodes or vertices visited
@@ -126,9 +131,7 @@ int Bidijkstra(std::vector<std::vector<std::pair<uint64_t, uint64_t>>> *adj1,
 
         // If pq[0].size() is equal to zero then the node/ vertex is not
         // reachable from s
-        if (pq[0].size() == 0) {
-            break;
-        }
+        if (pq[0].size() == 0) { break; }
         /// second element of pair denotes the node / vertex
         uint64_t currentNode = pq[0].top().second;
 
@@ -158,9 +161,7 @@ int Bidijkstra(std::vector<std::vector<std::pair<uint64_t, uint64_t>>> *adj1,
 
         // If pq[1].size() is equal to zero then the node/ vertex is not
         // reachable from t
-        if (pq[1].size() == 0) {
-            break;
-        }
+        if (pq[1].size() == 0) { break; }
         /// second element of pair denotes the node / vertex
         currentNode = pq[1].top().second;
 
@@ -189,15 +190,17 @@ int Bidijkstra(std::vector<std::vector<std::pair<uint64_t, uint64_t>>> *adj1,
     }
     return -1;
 }
-}  // namespace bidirectional_dijkstra
-}  // namespace graph
+} // namespace bidirectional_dijkstra
+} // namespace graph
 
 /**
  * @brief Function to test the
  * provided algorithm above
  * @returns void
  */
-static void tests() {
+static
+void
+tests() {
     std::cout << "Initiatinig Predefined Tests..." << std::endl;
     std::cout << "Initiating Test 1..." << std::endl;
     std::vector<std::vector<std::pair<uint64_t, uint64_t>>> adj1_1(
@@ -246,10 +249,11 @@ static void tests() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    tests();  // running predefined tests
+int
+main() {
+    tests(); // running predefined tests
     uint64_t vertices = uint64_t();
-    uint64_t edges = uint64_t();
+    uint64_t edges    = uint64_t();
     std::cout << "Enter the number of vertices : ";
     std::cin >> vertices;
     std::cout << "Enter the number of edges : ";
@@ -269,9 +273,7 @@ int main() {
     while (edges--) {
         std::cin >> u >> v >> w;
         graph::bidirectional_dijkstra::addEdge(&adj1, &adj2, u, v, w);
-        if (edges != 0) {
-            std::cout << "Enter the next edge" << std::endl;
-        }
+        if (edges != 0) { std::cout << "Enter the next edge" << std::endl; }
     }
 
     uint64_t s = uint64_t(), t = uint64_t();

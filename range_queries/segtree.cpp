@@ -19,11 +19,11 @@
  * @author  [Soham Roy](https://github.com/sohamroy19)
  */
 
-#include <cassert>   /// for assert
-#include <cmath>     /// for log2
-#include <cstdint>   /// for std::uint64_t
-#include <iostream>  /// for IO operations
-#include <vector>    /// for std::vector
+#include <cassert>  /// for assert
+#include <cmath>    /// for log2
+#include <cstdint>  /// for std::uint64_t
+#include <iostream> /// for IO operations
+#include <vector>   /// for std::vector
 
 /**
  * @brief   Constructs the initial segment tree
@@ -35,8 +35,12 @@
  * @param   pos index of segtree to fill (eg. root node)
  * @returns void
  */
-void ConsTree(const std::vector<int64_t> &arr, std::vector<int64_t> *segtree,
-              uint64_t low, uint64_t high, uint64_t pos) {
+void
+ConsTree(const std::vector<int64_t>& arr,
+         std::vector<int64_t>*       segtree,
+         uint64_t                    low,
+         uint64_t                    high,
+         uint64_t                    pos) {
     if (low == high) {
         (*segtree)[pos] = arr[low];
         return;
@@ -60,12 +64,15 @@ void ConsTree(const std::vector<int64_t> &arr, std::vector<int64_t> *segtree,
  * @param   pos index of segtree to consider (eg. root node)
  * @return  result of the range query for this function call
  */
-int64_t query(std::vector<int64_t> *segtree, std::vector<int64_t> *lazy,
-              uint64_t qlow, uint64_t qhigh, uint64_t low, uint64_t high,
-              uint64_t pos) {
-    if (low > high || qlow > high || low > qhigh) {
-        return 0;
-    }
+int64_t
+query(std::vector<int64_t>* segtree,
+      std::vector<int64_t>* lazy,
+      uint64_t              qlow,
+      uint64_t              qhigh,
+      uint64_t              low,
+      uint64_t              high,
+      uint64_t              pos) {
+    if (low > high || qlow > high || low > qhigh) { return 0; }
 
     if ((*lazy)[pos] != 0) {
         (*segtree)[pos] += (*lazy)[pos] * (high - low + 1);
@@ -77,9 +84,7 @@ int64_t query(std::vector<int64_t> *segtree, std::vector<int64_t> *lazy,
         (*lazy)[pos] = 0;
     }
 
-    if (qlow <= low && qhigh >= high) {
-        return (*segtree)[pos];
-    }
+    if (qlow <= low && qhigh >= high) { return (*segtree)[pos]; }
 
     uint64_t mid = (low + high) / 2;
 
@@ -100,12 +105,16 @@ int64_t query(std::vector<int64_t> *segtree, std::vector<int64_t> *lazy,
  * @param   pos index of segtree to consider (eg. root node)
  * @returns void
  */
-void update(std::vector<int64_t> *segtree, std::vector<int64_t> *lazy,
-            int64_t start, int64_t end, int64_t delta, uint64_t low,
-            uint64_t high, uint64_t pos) {
-    if (low > high) {
-        return;
-    }
+void
+update(std::vector<int64_t>* segtree,
+       std::vector<int64_t>* lazy,
+       int64_t               start,
+       int64_t               end,
+       int64_t               delta,
+       uint64_t              low,
+       uint64_t              high,
+       uint64_t              pos) {
+    if (low > high) { return; }
 
     if ((*lazy)[pos] != 0) {
         (*segtree)[pos] += (*lazy)[pos] * (high - low + 1);
@@ -117,9 +126,7 @@ void update(std::vector<int64_t> *segtree, std::vector<int64_t> *lazy,
         (*lazy)[pos] = 0;
     }
 
-    if (start > high || end < low) {
-        return;
-    }
+    if (start > high || end < low) { return; }
 
     if (start <= low && end >= high) {
         (*segtree)[pos] += delta * (high - low + 1);
@@ -144,7 +151,9 @@ void update(std::vector<int64_t> *segtree, std::vector<int64_t> *lazy,
  *
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     auto max = static_cast<int64_t>(2 * pow(2, ceil(log2(7))) - 1);
     assert(max == 15);
 
@@ -165,8 +174,9 @@ static void test() {
  *
  * @return  0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
 
     std::cout << "Enter number of elements: ";
 

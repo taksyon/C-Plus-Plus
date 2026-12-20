@@ -58,24 +58,24 @@ namespace math {
  */
 namespace modular_inverse_fermat {
 /**
- * @brief Calculate exponent with modulo using binary exponentiation in \f$O(\log b)\f$ time.
+ * @brief Calculate exponent with modulo using binary exponentiation in
+ * \f$O(\log b)\f$ time.
  * @param a The base
  * @param b The exponent
  * @param m The modulo
  * @return The result of \f$a^{b} % m\f$
  */
-std::int64_t binExpo(std::int64_t a, std::int64_t b, std::int64_t m) {
-  a %= m;
-  std::int64_t res = 1;
-  while (b > 0) {
-    if (b % 2 != 0) {
-      res = res * a % m;
+std::int64_t
+binExpo(std::int64_t a, std::int64_t b, std::int64_t m) {
+    a %= m;
+    std::int64_t res = 1;
+    while (b > 0) {
+        if (b % 2 != 0) { res = res * a % m; }
+        a = a * a % m;
+        // Dividing b by 2 is similar to right shift by 1 bit
+        b >>= 1;
     }
-    a = a * a % m;
-    // Dividing b by 2 is similar to right shift by 1 bit
-    b >>= 1;
-  }
-  return res;
+    return res;
 }
 /**
  * @brief Check if an integer is a prime number in \f$O(\sqrt{m})\f$ time.
@@ -83,16 +83,13 @@ std::int64_t binExpo(std::int64_t a, std::int64_t b, std::int64_t m) {
  * @return true if the number is prime
  * @return false if the number is not prime
  */
-bool isPrime(std::int64_t m) {
-  if (m <= 1) {
-    return false;
-  } 
-  for (std::int64_t i = 2; i * i <= m; i++) {
-    if (m % i == 0) {
-      return false;
+bool
+isPrime(std::int64_t m) {
+    if (m <= 1) { return false; }
+    for (std::int64_t i = 2; i * i <= m; i++) {
+        if (m % i == 0) { return false; }
     }
-  }
-  return true;
+    return true;
 }
 /**
  * @brief calculates the modular inverse.
@@ -100,17 +97,16 @@ bool isPrime(std::int64_t m) {
  * @param m Integer value for modulo
  * @return The result that is the modular inverse of a modulo m
  */
-std::int64_t modular_inverse(std::int64_t a, std::int64_t m) {
-  while (a < 0) {
-    a += m;
-  }
+std::int64_t
+modular_inverse(std::int64_t a, std::int64_t m) {
+    while (a < 0) { a += m; }
 
-  // Check for invalid cases
-  if (!isPrime(m) || a == 0) {
-    return -1; // Invalid input
-  }
+    // Check for invalid cases
+    if (!isPrime(m) || a == 0) {
+        return -1;               // Invalid input
+    }
 
-  return binExpo(a, m - 2, m);  // Fermat's Little Theorem
+    return binExpo(a, m - 2, m); // Fermat's Little Theorem
 }
 } // namespace modular_inverse_fermat
 } // namespace math
@@ -119,22 +115,28 @@ std::int64_t modular_inverse(std::int64_t a, std::int64_t m) {
  * @brief Self-test implementation
  * @return void
  */
-static void test() {
-  assert(math::modular_inverse_fermat::modular_inverse(0, 97) == -1);
-  assert(math::modular_inverse_fermat::modular_inverse(15, -2) == -1);
-  assert(math::modular_inverse_fermat::modular_inverse(3, 10) == -1);
-  assert(math::modular_inverse_fermat::modular_inverse(3, 7) == 5);
-  assert(math::modular_inverse_fermat::modular_inverse(1, 101) == 1);
-  assert(math::modular_inverse_fermat::modular_inverse(-1337, 285179) == 165519);
-  assert(math::modular_inverse_fermat::modular_inverse(123456789, 998244353) == 25170271);
-  assert(math::modular_inverse_fermat::modular_inverse(-9876543210, 1000000007) == 784794281);
+static
+void
+test() {
+    assert(math::modular_inverse_fermat::modular_inverse(0, 97) == -1);
+    assert(math::modular_inverse_fermat::modular_inverse(15, -2) == -1);
+    assert(math::modular_inverse_fermat::modular_inverse(3, 10) == -1);
+    assert(math::modular_inverse_fermat::modular_inverse(3, 7) == 5);
+    assert(math::modular_inverse_fermat::modular_inverse(1, 101) == 1);
+    assert(math::modular_inverse_fermat::modular_inverse(-1337, 285179) ==
+           165519);
+    assert(math::modular_inverse_fermat::modular_inverse(
+               123456789, 998244353) == 25170271);
+    assert(math::modular_inverse_fermat::modular_inverse(
+               -9876543210, 1000000007) == 784794281);
 }
 
 /**
  * @brief Main function
  * @return 0 on exit
  */
-int main() {
-  test();  // run self-test implementation
-  return 0;
+int
+main() {
+    test(); // run self-test implementation
+    return 0;
 }

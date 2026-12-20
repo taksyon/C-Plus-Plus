@@ -13,13 +13,13 @@ Introduction](https://www.educative.io/page/5689413791121408/80001)
  * Other operations should be easy to be added.
  * @author [liuhuan](https://github.com/fedom)
  */
-#include <array>     /// for std::array
-#include <cassert>   /// for assert
-#include <fstream>   /// for std::ofstream
-#include <iostream>  /// for std::cout
-#include <memory>    /// for std::unique_ptr
-#include <queue>     /// for std::queue
-#include <string>    /// for std::to_string
+#include <array>    /// for std::array
+#include <cassert>  /// for assert
+#include <fstream>  /// for std::ofstream
+#include <iostream> /// for std::cout
+#include <memory>   /// for std::unique_ptr
+#include <queue>    /// for std::queue
+#include <string>   /// for std::to_string
 
 /**
  * @namespace data_structures
@@ -28,18 +28,21 @@ Introduction](https://www.educative.io/page/5689413791121408/80001)
 namespace data_structures {
 /**
  * @namespace tree_234
- * @brief Functions for [2–3–4 tree](https://en.wikipedia.org/wiki/2%E2%80%933%E2%80%934_tree)
+ * @brief Functions for [2–3–4
+ * tree](https://en.wikipedia.org/wiki/2%E2%80%933%E2%80%934_tree)
  */
 namespace tree_234 {
 /** @brief 2-3-4 tree node class */
 class Node {
- public:
+  public:
     /**
      * @brief Node constructor
      * @param item the first value we insert to the node
      */
     explicit Node(int64_t item)
-        : items({{item, 0, 0}}),
+        : items({
+              {item, 0, 0}
+    }),
           children({{nullptr, nullptr, nullptr, nullptr}}),
           count(1) {}
 
@@ -47,7 +50,10 @@ class Node {
      * @brief Get the item count that current saved in the node
      * @return item count
      */
-    int8_t GetCount() { return count; }
+    int8_t
+    GetCount() {
+        return count;
+    }
 
     /**
      * @brief Set the item count of the node
@@ -58,42 +64,56 @@ class Node {
      *
      * @param c the count to set
      */
-    void SetCount(int8_t c) { count = c; }
+    void
+    SetCount(int8_t c) {
+        count = c;
+    }
 
     /**
      * @brief Check if node is a leaf
      * @return true if node is leaf, false otherwise
      */
-    bool IsLeaf() { return children[0] == nullptr; }
+    bool
+    IsLeaf() {
+        return children[0] == nullptr;
+    }
 
     /**
      * @brief Check if node is a full (4-node)
      * @return true if node is full (4-node), false otherwise
      */
-    bool IsFull() { return count == 3; }
+    bool
+    IsFull() {
+        return count == 3;
+    }
 
     /**
      * @brief Check if node is a 2-node
      * @return true if node is 2-node, otherwise false
      */
-    bool Is2Node() { return count == 1; }
+    bool
+    Is2Node() {
+        return count == 1;
+    }
 
     /** @brief Check if node is a 3-node or 4-node, this is useful when we
      * delete item from 2-3-4 tree
      * @return true if node is 3-node or 4-node, false otherwise
      */
-    bool Is34Node() { return count == 2 || count == 3; }
+    bool
+    Is34Node() {
+        return count == 2 || count == 3;
+    }
 
     /**
      * @brief Check if item is in the node
      * @param item item to check
      * @return true if item in the node, otherwise false
      */
-    bool Contains(int64_t item) {
+    bool
+    Contains(int64_t item) {
         for (int8_t i = 0; i < count; i++) {
-            if (item == items[i]) {
-                return true;
-            }
+            if (item == items[i]) { return true; }
         }
         return false;
     }
@@ -104,11 +124,10 @@ class Node {
      * @return 0-based index of the item in the node, if not in the node, -1 is
      * returned
      */
-    int8_t GetItemIndex(int64_t item) {
+    int8_t
+    GetItemIndex(int64_t item) {
         for (int8_t i = 0; i < count; i++) {
-            if (items[i] == item) {
-                return i;
-            }
+            if (items[i] == item) { return i; }
         }
         return -1;
     }
@@ -117,27 +136,37 @@ class Node {
      * @brief Get max item (rightmost) in the current node
      * @return max item
      */
-    int64_t GetMaxItem() { return items[count - 1]; }
+    int64_t
+    GetMaxItem() {
+        return items[count - 1];
+    }
 
     /**
      * @brief get min item (leftmost) in the current node
      * @return min item
      */
-    int64_t GetMinItem() { return items[0]; }
+    int64_t
+    GetMinItem() {
+        return items[0];
+    }
 
     /**
      * @brief Get item of the \index index
      * @param index the item index to get
      * @return the item
      */
-    int64_t GetItem(int8_t index) { return items[index]; }
+    int64_t
+    GetItem(int8_t index) {
+        return items[index];
+    }
 
     /**
      * @brief Set item value at position of index
      * @param index the index of the item to set
      * @param new_item item value
      */
-    void SetItem(int8_t index, int64_t new_item) {
+    void
+    SetItem(int8_t index, int64_t new_item) {
         assert(index >= 0 && index <= 2);
 
         items[index] = new_item;
@@ -160,18 +189,15 @@ class Node {
      * @return index where item is inserted, caller can use this
      * index to update its left and right child
      */
-    int InsertItem(int item) {
+    int
+    InsertItem(int item) {
         assert(!IsFull());
 
-        if (Contains(item)) {
-            return -1;
-        }
+        if (Contains(item)) { return -1; }
 
         int8_t i = 0;
         for (i = 0; i < count; i++) {
-            if (items[i] > item) {
-                break;
-            }
+            if (items[i] > item) { break; }
         }
 
         InsertItemByIndex(i, item, nullptr, true);
@@ -186,15 +212,16 @@ class Node {
      * @param to_left true indicate adding with_child to new item's left child,
      * otherwise to right child
      */
-    void InsertItemByIndex(int8_t index, int64_t item, Node *with_child,
-                           bool to_left = true) {
+    void
+    InsertItemByIndex(int8_t  index,
+                      int64_t item,
+                      Node*   with_child,
+                      bool    to_left = true) {
         assert(count < 3 && index >= 0 && index < 3);
 
-        for (int8_t i = count - 1; i >= index; i--) {
-            items[i + 1] = items[i];
-        }
+        for (int8_t i = count - 1; i >= index; i--) { items[i + 1] = items[i]; }
 
-        items[index] = item;
+        items[index]       = item;
 
         int8_t start_index = to_left ? index : index + 1;
 
@@ -214,12 +241,11 @@ class Node {
      * child, false keep the right child
      * @return the removed child pointer
      */
-    Node *RemoveItemByIndex(int8_t index, bool keep_left) {
+    Node*
+    RemoveItemByIndex(int8_t index, bool keep_left) {
         assert(index >= 0 && index < count);
-        Node *removed_child = keep_left ? children[index + 1] : children[index];
-        for (int8_t i = index; i < count - 1; i++) {
-            items[i] = items[i + 1];
-        }
+        Node* removed_child = keep_left ? children[index + 1] : children[index];
+        for (int8_t i = index; i < count - 1; i++) { items[i] = items[i + 1]; }
 
         for (int8_t i = keep_left ? index + 1 : index; i < count; i++) {
             children[i] = children[i + 1];
@@ -234,11 +260,10 @@ class Node {
      * @param child child pointer of which to get the index
      * @return the index of child
      */
-    int8_t GetChildIndex(Node *child) {
+    int8_t
+    GetChildIndex(Node* child) {
         for (int8_t i = 0; i < count + 1; i++) {
-            if (children[i] == child) {
-                return i;
-            }
+            if (children[i] == child) { return i; }
         }
 
         return -1;
@@ -249,36 +274,47 @@ class Node {
      * @param index index of child to get
      * @return the child pointer
      */
-    Node *GetChild(int8_t index) { return children[index]; }
+    Node*
+    GetChild(int8_t index) {
+        return children[index];
+    }
 
     /**
      * @brief Set child pointer to the position of index
      * @param index children index
      * @param child pointer to set
      */
-    void SetChild(int8_t index, Node *child) { children[index] = child; }
+    void
+    SetChild(int8_t index, Node* child) {
+        children[index] = child;
+    }
 
     /**
      * @brief Get rightmose child of the current node
      * @return the rightmost child
      */
-    Node *GetRightmostChild() { return children[count]; }
+    Node*
+    GetRightmostChild() {
+        return children[count];
+    }
 
     /**
      * @brief Get leftmose child of the current node
      * @return the leftmost child
      */
-    Node *GetLeftmostChild() { return children[0]; }
+    Node*
+    GetLeftmostChild() {
+        return children[0];
+    }
 
     /**
      * @brief Get left child of item at item_index
      * @param item_index  index of the item whose left child to be get
      * @return left child of items[index]'s
      */
-    Node *GetItemLeftChild(int8_t item_index) {
-        if (item_index < 0 || item_index > count - 1) {
-            return nullptr;
-        }
+    Node*
+    GetItemLeftChild(int8_t item_index) {
+        if (item_index < 0 || item_index > count - 1) { return nullptr; }
 
         return children[item_index];
     }
@@ -288,10 +324,9 @@ class Node {
      * @param item_index  index of the item whose right child to be get
      * @return right child of items[index]'s
      */
-    Node *GetItemRightChild(int8_t item_index) {
-        if (item_index < 0 || item_index > count - 1) {
-            return nullptr;
-        }
+    Node*
+    GetItemRightChild(int8_t item_index) {
+        if (item_index < 0 || item_index > count - 1) { return nullptr; }
 
         return children[item_index + 1];
     }
@@ -301,32 +336,31 @@ class Node {
      * @param item item to search
      * @return the next node that possibly contains item
      */
-    Node *GetNextPossibleChild(int64_t item) {
+    Node*
+    GetNextPossibleChild(int64_t item) {
         int i = 0;
         for (i = 0; i < count; i++) {
-            if (items[i] > item) {
-                break;
-            }
+            if (items[i] > item) { break; }
         }
         return children[i];
     }
 
- private:
+  private:
     std::array<int64_t, 3> items;  ///< store items
 
-    std::array<Node *, 4> children;  ///< store the children pointers
+    std::array<Node*, 4> children; ///< store the children pointers
 
-    int8_t count = 0;  ///< track the current item count
+    int8_t count = 0;              ///< track the current item count
 };
 
 /** @brief 2-3-4 tree class */
 class Tree234 {
- public:
-    Tree234() = default;
-    Tree234(const Tree234 &) = delete;
-    Tree234(const Tree234 &&) = delete;
-    Tree234 &operator=(const Tree234 &) = delete;
-    Tree234 &operator=(const Tree234 &&) = delete;
+  public:
+    Tree234()                           = default;
+    Tree234(const Tree234&)             = delete;
+    Tree234(const Tree234&&)            = delete;
+    Tree234& operator=(const Tree234&)  = delete;
+    Tree234& operator=(const Tree234&&) = delete;
 
     ~Tree234();
 
@@ -351,9 +385,9 @@ class Tree234 {
      * @param file_name output file name, if nullptr then use "out.dot" as
      * default
      */
-    void Print(const char *file_name = nullptr);
+    void Print(const char* file_name = nullptr);
 
- private:
+  private:
     /**
      * @brief A insert implementation of pre-split
      * @param item item to insert
@@ -372,7 +406,7 @@ class Tree234 {
      * @param item item to insert
      * @return the node that split as the parent when overflow happen
      */
-    Node *Insert(Node *tree, int64_t item);
+    Node* Insert(Node* tree, int64_t item);
 
     /**
      * @brief A helper function used during post-merge insert
@@ -387,7 +421,7 @@ class Tree234 {
      * @param node the source node we will merge from, type must be 2-node
      * @return overflow node of this level
      */
-    Node *MergeNode(Node *dst_node, Node *node);
+    Node* MergeNode(Node* dst_node, Node* node);
 
     /**
      * @brief Merge node to a not-full target node
@@ -399,7 +433,7 @@ class Tree234 {
      * 2-node or 3-node, but not 4-node
      * @param node the source node we will merge from, type must be 2-node
      */
-    void MergeNodeNotFull(Node *dst_node, Node *node);
+    void MergeNodeNotFull(Node* dst_node, Node* node);
 
     /**
      * @brief Split a 4-node to 1 parent and 2 children, and return the parent
@@ -407,21 +441,21 @@ class Tree234 {
      * @param node the node to split, it must be a 4-node
      * @return split parent node
      */
-    Node *SplitNode(Node *node);
+    Node* SplitNode(Node* node);
 
     /**
      * @brief Get the max item of the tree
      * @param tree the tree we will get item from
      * @return max item of the tree
      */
-    int64_t GetTreeMaxItem(Node *tree);
+    int64_t GetTreeMaxItem(Node* tree);
 
     /**
      * @brief Get the min item of the tree
      * @param tree the tree we will get item from
      * @return min item of the tree
      */
-    int64_t GetTreeMinItem(Node *tree);
+    int64_t GetTreeMinItem(Node* tree);
 
     /**
      * @brief A handy function to try if we can do a left rotate to the target
@@ -438,7 +472,7 @@ class Tree234 {
      * @return true if we successfully do the rotate. false if the
      * requirements are not fulfilled.
      */
-    bool TryLeftRotate(Node *parent, Node *to_child);
+    bool TryLeftRotate(Node* parent, Node* to_child);
 
     /**
      * @brief A handy function to try if we can do a right rotate to the target
@@ -455,7 +489,7 @@ class Tree234 {
      * @return true if we successfully do the rotate. false if the
      * requirements are not fulfilled.
      */
-    bool TryRightRotate(Node *parent, Node *to_child);
+    bool TryRightRotate(Node* parent, Node* to_child);
 
     /**
      * @brief Do the actual right rotate operation
@@ -469,7 +503,7 @@ class Tree234 {
      * @param parent the parent node in this right rotate operation
      * @param index the pivot item index of this right rotate operation.
      */
-    void RightRotate(Node *parent, int8_t index);
+    void RightRotate(Node* parent, int8_t index);
 
     /**
      * @brief Do the actual left rotate operation
@@ -482,7 +516,7 @@ class Tree234 {
      * @param parent the parent node in this right rotate operation
      * @param index the pivot item index of this right rotate operation.
      */
-    void LeftRotate(Node *parent, int8_t index);
+    void LeftRotate(Node* parent, int8_t index);
 
     /**
      * @brief Main function implement the pre-merge remove operation
@@ -490,7 +524,7 @@ class Tree234 {
      * @param item item to remove
      * @return true if remove success, false otherwise
      * */
-    bool RemovePreMerge(Node *node, int64_t item);
+    bool RemovePreMerge(Node* node, int64_t item);
 
     /**
      * @brief Merge the item at index of the parent node, and its left and right
@@ -505,19 +539,19 @@ class Tree234 {
      * merging
      * @return the merged 4-node
      */
-    Node *Merge(Node *parent, int8_t index);
+    Node* Merge(Node* parent, int8_t index);
 
     /**
      * @brief Recursive release the tree
      * @param tree root node of the tree to delete
      */
-    void DeleteNode(Node *tree);
+    void DeleteNode(Node* tree);
 
     /**
      * @brief In-order traverse the tree, print items
      * @param tree tree to traverse
      */
-    void Traverse(Node *tree);
+    void Traverse(Node* tree);
 
     /**
      * @brief Print the tree to a dot file. You can convert it to picture with
@@ -532,10 +566,13 @@ class Tree234 {
      * children array, range in [0,4), help to locate the start position of the
      * link between nodes
      */
-    void PrintNode(std::ofstream &ofs, Node *node, int64_t parent_index,
-                   int64_t index, int8_t parent_child_index);
+    void PrintNode(std::ofstream& ofs,
+                   Node*          node,
+                   int64_t        parent_index,
+                   int64_t        index,
+                   int8_t         parent_child_index);
 
-    Node *root_{nullptr};  ///< root node of the tree
+    Node* root_{nullptr}; ///< root node of the tree
 };
 
 Tree234::~Tree234() { DeleteNode(root_); }
@@ -544,10 +581,9 @@ Tree234::~Tree234() { DeleteNode(root_); }
  * @brief Recursive release the tree
  * @param tree root node of the tree to delete
  */
-void Tree234::DeleteNode(Node *tree) {
-    if (!tree) {
-        return;
-    }
+void
+Tree234::DeleteNode(Node* tree) {
+    if (!tree) { return; }
     for (int8_t i = 0; i <= tree->GetCount(); i++) {
         DeleteNode(tree->GetChild(i));
     }
@@ -559,15 +595,15 @@ void Tree234::DeleteNode(Node *tree) {
  * @brief In-order traverse the tree, print items
  * @param tree tree to traverse
  */
-void Tree234::Traverse() {
+void
+Tree234::Traverse() {
     Traverse(root_);
     std::cout << std::endl;
 }
 
-void Tree234::Traverse(Node *node) {
-    if (!node) {
-        return;
-    }
+void
+Tree234::Traverse(Node* node) {
+    if (!node) { return; }
 
     int8_t i = 0;
     for (i = 0; i < node->GetCount(); i++) {
@@ -582,14 +618,15 @@ void Tree234::Traverse(Node *node) {
  * @brief A insert implementation of pre-split
  * @param item item to insert
  */
-void Tree234::InsertPreSplit(int64_t item) {
+void
+Tree234::InsertPreSplit(int64_t item) {
     if (!root_) {
         root_ = new Node(item);
         return;
     }
 
-    Node *parent = nullptr;
-    Node *node = root_;
+    Node* parent = nullptr;
+    Node* node   = root_;
 
     while (true) {
         if (!node) {
@@ -598,14 +635,12 @@ void Tree234::InsertPreSplit(int64_t item) {
             return;
         }
 
-        if (node->Contains(item)) {
-            return;
-        }
+        if (node->Contains(item)) { return; }
 
         if (node->IsFull()) {
-            node = SplitNode(node);
+            node           = SplitNode(node);
 
-            Node *cur_node = nullptr;
+            Node* cur_node = nullptr;
 
             if (item < node->GetItem(0)) {
                 cur_node = node->GetChild(0);
@@ -626,7 +661,7 @@ void Tree234::InsertPreSplit(int64_t item) {
         }
 
         parent = node;
-        node = parent->GetNextPossibleChild(item);
+        node   = parent->GetNextPossibleChild(item);
     }
 }
 
@@ -634,25 +669,27 @@ void Tree234::InsertPreSplit(int64_t item) {
  * @brief A insert implementation of post-merge
  * @param item item to insert
  */
-void Tree234::InsertPostMerge(int64_t item) {
+void
+Tree234::InsertPostMerge(int64_t item) {
     if (!root_) {
         root_ = new Node(item);
         return;
     }
 
-    Node *split_node = Insert(root_, item);
+    Node* split_node = Insert(root_, item);
 
     // if root has split, then update root_
-    if (split_node) {
-        root_ = split_node;
-    }
+    if (split_node) { root_ = split_node; }
 }
 
 /**
  * @brief Insert item to tree
  * @param item item to insert
  */
-void Tree234::Insert(int64_t item) { InsertPreSplit(item); }
+void
+Tree234::Insert(int64_t item) {
+    InsertPreSplit(item);
+}
 
 /**
  * @brief A helper function used by post-merge insert
@@ -660,7 +697,8 @@ void Tree234::Insert(int64_t item) { InsertPreSplit(item); }
  * @param item item to insert
  * @return the node that split as the parent when overflow happen
  */
-Node *Tree234::Insert(Node *tree, int64_t item) {
+Node*
+Tree234::Insert(Node* tree, int64_t item) {
     assert(tree != nullptr);
 
     std::unique_ptr<Node> split_node;
@@ -670,16 +708,14 @@ Node *Tree234::Insert(Node *tree, int64_t item) {
         return nullptr;
     }
 
-    Node *next_node = tree->GetNextPossibleChild(item);
+    Node* next_node = tree->GetNextPossibleChild(item);
     if (next_node) {
         split_node.reset(Insert(next_node, item));
     } else {
         split_node.reset(new Node(item));
     }
 
-    if (split_node) {
-        return MergeNode(tree, split_node.get());
-    }
+    if (split_node) { return MergeNode(tree, split_node.get()); }
 
     return nullptr;
 }
@@ -697,7 +733,8 @@ Node *Tree234::Insert(Node *tree, int64_t item) {
  * @param node the source node we will merge from, type must be 2-node
  * @return overflow node of this level
  */
-Node *Tree234::MergeNode(Node *dst_node, Node *node) {
+Node*
+Tree234::MergeNode(Node* dst_node, Node* node) {
     assert(dst_node != nullptr && node != nullptr);
 
     if (!dst_node->IsFull()) {
@@ -727,7 +764,8 @@ Node *Tree234::MergeNode(Node *dst_node, Node *node) {
  * 2-node or 3-node, but not 4-node
  * @param node the source node we will merge from, type must be 2-node
  */
-void Tree234::MergeNodeNotFull(Node *dst_node, Node *node) {
+void
+Tree234::MergeNodeNotFull(Node* dst_node, Node* node) {
     assert(dst_node && node && !dst_node->IsFull() && node->Is2Node());
 
     int8_t i = dst_node->InsertItem(node->GetItem(0));
@@ -742,16 +780,17 @@ void Tree234::MergeNodeNotFull(Node *dst_node, Node *node) {
  * @param node the node to split, it must be a 4-node
  * @return split parent node
  */
-Node *Tree234::SplitNode(Node *node) {
+Node*
+Tree234::SplitNode(Node* node) {
     assert(node->GetCount() == 3);
 
-    Node *left = node;
+    Node* left  = node;
 
-    Node *right = new Node(node->GetItem(2));
+    Node* right = new Node(node->GetItem(2));
     right->SetChild(0, node->GetChild(2));
     right->SetChild(1, node->GetChild(3));
 
-    Node *parent = new Node(node->GetItem(1));
+    Node* parent = new Node(node->GetItem(1));
     parent->SetChild(0, left);
     parent->SetChild(1, right);
 
@@ -775,20 +814,17 @@ Node *Tree234::SplitNode(Node *node) {
  * @return true if we successfully do the rotate. false if the
  * requirements are not fulfilled.
  */
-bool Tree234::TryLeftRotate(Node *parent, Node *to_child) {
+bool
+Tree234::TryLeftRotate(Node* parent, Node* to_child) {
     int to_child_index = parent->GetChildIndex(to_child);
 
     // child is right most, can not do left rotate to it
-    if (to_child_index >= parent->GetCount()) {
-        return false;
-    }
+    if (to_child_index >= parent->GetCount()) { return false; }
 
-    Node *right_sibling = parent->GetChild(to_child_index + 1);
+    Node* right_sibling = parent->GetChild(to_child_index + 1);
 
     // right sibling is 2-node. can not do left rotate.
-    if (right_sibling->Is2Node()) {
-        return false;
-    }
+    if (right_sibling->Is2Node()) { return false; }
 
     LeftRotate(parent, to_child_index);
 
@@ -810,20 +846,17 @@ bool Tree234::TryLeftRotate(Node *parent, Node *to_child) {
  * @return true if we successfully do the rotate. false if the
  * requirements are not fulfilled.
  */
-bool Tree234::TryRightRotate(Node *parent, Node *to_child) {
+bool
+Tree234::TryRightRotate(Node* parent, Node* to_child) {
     int8_t to_child_index = parent->GetChildIndex(to_child);
 
     // child is left most, can not do right rotate to it
-    if (to_child_index <= 0) {
-        return false;
-    }
+    if (to_child_index <= 0) { return false; }
 
-    Node *left_sibling = parent->GetChild(to_child_index - 1);
+    Node* left_sibling = parent->GetChild(to_child_index - 1);
 
     // right sibling is 2-node. can not do left rotate.
-    if (left_sibling->Is2Node()) {
-        return false;
-    }
+    if (left_sibling->Is2Node()) { return false; }
 
     RightRotate(parent, to_child_index - 1);
 
@@ -842,9 +875,10 @@ bool Tree234::TryRightRotate(Node *parent, Node *to_child) {
  * @param parent the parent node in this right rotate operation
  * @param index the pivot item index of this right rotate operation.
  */
-void Tree234::RightRotate(Node *parent, int8_t index) {
-    Node *left = parent->GetItemLeftChild(index);
-    Node *right = parent->GetItemRightChild(index);
+void
+Tree234::RightRotate(Node* parent, int8_t index) {
+    Node* left  = parent->GetItemLeftChild(index);
+    Node* right = parent->GetItemRightChild(index);
 
     assert(left && left->Is34Node());
     assert(right && right->Is2Node());
@@ -866,9 +900,10 @@ void Tree234::RightRotate(Node *parent, int8_t index) {
  * @param parent the parent node in this right rotate operation
  * @param index the pivot item index of this right rotate operation.
  */
-void Tree234::LeftRotate(Node *parent, int8_t index) {
-    Node *left = parent->GetItemLeftChild(index);
-    Node *right = parent->GetItemRightChild(index);
+void
+Tree234::LeftRotate(Node* parent, int8_t index) {
+    Node* left  = parent->GetItemLeftChild(index);
+    Node* right = parent->GetItemRightChild(index);
 
     assert(right && right->Is34Node());
     assert(left && left->Is2Node());
@@ -892,13 +927,14 @@ void Tree234::LeftRotate(Node *parent, int8_t index) {
  * merging
  * @return the merged 4-node
  */
-Node *Tree234::Merge(Node *parent, int8_t index) {
+Node*
+Tree234::Merge(Node* parent, int8_t index) {
     assert(parent);
 
     // bool is_parent_2node = parent->Is2Node();
 
-    Node *left_child = parent->GetItemLeftChild(index);
-    Node *right_child = parent->GetItemRightChild(index);
+    Node* left_child  = parent->GetItemLeftChild(index);
+    Node* right_child = parent->GetItemRightChild(index);
 
     assert(left_child->Is2Node() && right_child->Is2Node());
 
@@ -926,7 +962,10 @@ Node *Tree234::Merge(Node *parent, int8_t index) {
  * @param item item to remove
  * @return true if item found and removed, false otherwise
  */
-bool Tree234::Remove(int64_t item) { return RemovePreMerge(root_, item); }
+bool
+Tree234::Remove(int64_t item) {
+    return RemovePreMerge(root_, item);
+}
 
 /**
  * @brief Main function implement the pre-merge remove operation
@@ -934,7 +973,8 @@ bool Tree234::Remove(int64_t item) { return RemovePreMerge(root_, item); }
  * @param item item to remove
  * @return true if remove success, false otherwise
  */
-bool Tree234::RemovePreMerge(Node *node, int64_t item) {
+bool
+Tree234::RemovePreMerge(Node* node, int64_t item) {
     while (node) {
         if (node->IsLeaf()) {
             if (node->Contains(item)) {
@@ -952,12 +992,12 @@ bool Tree234::RemovePreMerge(Node *node, int64_t item) {
 
         // node is internal
         if (node->Contains(item)) {
-            int8_t index = node->GetItemIndex(item);
+            int8_t index      = node->GetItemIndex(item);
 
             // Here is important!!! What we do next depend on its children's
             // state. Why?
-            Node *left_child = node->GetItemLeftChild(index);
-            Node *right_child = node->GetItemRightChild(index);
+            Node* left_child  = node->GetItemLeftChild(index);
+            Node* right_child = node->GetItemRightChild(index);
             assert(left_child && right_child);
 
             if (left_child->Is2Node() && right_child->Is2Node()) {
@@ -989,10 +1029,10 @@ bool Tree234::RemovePreMerge(Node *node, int64_t item) {
                     // this means we can't avoid merging the target item into
                     // next layer, and this will cause us do different process
                     // compared with other cases
-                    Node *new_root = Merge(node, index);
+                    Node* new_root = Merge(node, index);
                     delete root_;
                     root_ = new_root;
-                    node = root_;
+                    node  = root_;
 
                     // now node point to the
                     continue;
@@ -1006,7 +1046,7 @@ bool Tree234::RemovePreMerge(Node *node, int64_t item) {
                     if (index > 0) {
                         // left_child has left-sibling, we check if we can do a
                         // rotate
-                        Node *left_sibling = node->GetItemLeftChild(index - 1);
+                        Node* left_sibling = node->GetItemLeftChild(index - 1);
                         if (left_sibling->Is34Node()) {
                             RightRotate(node, index - 1);
                             break;
@@ -1016,7 +1056,7 @@ bool Tree234::RemovePreMerge(Node *node, int64_t item) {
                     if (index < node->GetCount() - 1) {
                         // right_child has right-sibling, we check if we can do
                         // a rotate
-                        Node *right_sibling =
+                        Node* right_sibling =
                             node->GetItemRightChild(index + 1);
                         if (right_sibling->Is34Node()) {
                             LeftRotate(node, index + 1);
@@ -1038,7 +1078,7 @@ bool Tree234::RemovePreMerge(Node *node, int64_t item) {
 
             // refresh the left_child and right_child since they may be invalid
             // because of merge
-            left_child = node->GetItemLeftChild(index);
+            left_child  = node->GetItemLeftChild(index);
             right_child = node->GetItemRightChild(index);
 
             if (left_child->Is34Node()) {
@@ -1059,7 +1099,7 @@ bool Tree234::RemovePreMerge(Node *node, int64_t item) {
             }
         }
 
-        Node *next_node = node->GetNextPossibleChild(item);
+        Node* next_node = node->GetNextPossibleChild(item);
 
         if (next_node->Is34Node()) {
             node = next_node;
@@ -1085,7 +1125,7 @@ bool Tree234::RemovePreMerge(Node *node, int64_t item) {
             node = Merge(node, child_index);
         }
 
-    }  // while
+    } // while
 
     return false;
 }
@@ -1095,12 +1135,13 @@ bool Tree234::RemovePreMerge(Node *node, int64_t item) {
  * @param tree the tree we will get item from
  * @return max item of the tree
  */
-int64_t Tree234::GetTreeMaxItem(Node *tree) {
+int64_t
+Tree234::GetTreeMaxItem(Node* tree) {
     assert(tree);
     int64_t max = 0;
 
     while (tree) {
-        max = tree->GetMaxItem();
+        max  = tree->GetMaxItem();
         tree = tree->GetRightmostChild();
     }
 
@@ -1112,12 +1153,13 @@ int64_t Tree234::GetTreeMaxItem(Node *tree) {
  * @param tree the tree we will get item from
  * @return min item of the tree
  */
-int64_t Tree234::GetTreeMinItem(Node *tree) {
+int64_t
+Tree234::GetTreeMinItem(Node* tree) {
     assert(tree);
     int64_t min = 0;
 
     while (tree) {
-        min = tree->GetMinItem();
+        min  = tree->GetMinItem();
         tree = tree->GetLeftmostChild();
     }
 
@@ -1128,10 +1170,9 @@ int64_t Tree234::GetTreeMinItem(Node *tree) {
  * @brief Print tree into a dot file
  * @param file_name output file name, if nullptr then use "out.dot" as default
  */
-void Tree234::Print(const char *file_name) {
-    if (!file_name) {
-        file_name = "out.dot";
-    }
+void
+Tree234::Print(const char* file_name) {
+    if (!file_name) { file_name = "out.dot"; }
 
     std::ofstream ofs;
 
@@ -1149,9 +1190,9 @@ void Tree234::Print(const char *file_name) {
     /** @brief This is a helper structure to do a level order traversal to print
      * the tree. */
     struct NodeInfo {
-        Node *node;     ///< tree node
-        int64_t index;  ///< node index of level order that used when draw the
-                        ///< link between child and parent
+        Node*   node;  ///< tree node
+        int64_t index; ///< node index of level order that used when draw the
+                       ///< link between child and parent
     };
 
     std::queue<NodeInfo> q;
@@ -1161,7 +1202,7 @@ void Tree234::Print(const char *file_name) {
         PrintNode(ofs, root_, -1, index, 0);
 
         NodeInfo ni{};
-        ni.node = root_;
+        ni.node  = root_;
         ni.index = index;
 
         q.push(ni);
@@ -1176,13 +1217,13 @@ void Tree234::Print(const char *file_name) {
                 if (node_info.node->GetCount() > 0) {
                     PrintNode(ofs, node_info.node->GetChild(0), node_info.index,
                               ++index, 0);
-                    ni.node = node_info.node->GetChild(0);
+                    ni.node  = node_info.node->GetChild(0);
                     ni.index = index;
                     q.push(ni);
 
                     PrintNode(ofs, node_info.node->GetChild(1), node_info.index,
                               ++index, 1);
-                    ni.node = node_info.node->GetChild(1);
+                    ni.node  = node_info.node->GetChild(1);
                     ni.index = index;
                     q.push(ni);
                 }
@@ -1190,7 +1231,7 @@ void Tree234::Print(const char *file_name) {
                 if (node_info.node->GetCount() > 1) {
                     PrintNode(ofs, node_info.node->GetChild(2), node_info.index,
                               ++index, 2);
-                    ni.node = node_info.node->GetChild(2);
+                    ni.node  = node_info.node->GetChild(2);
                     ni.index = index;
                     q.push(ni);
                 }
@@ -1198,7 +1239,7 @@ void Tree234::Print(const char *file_name) {
                 if (node_info.node->GetCount() > 2) {
                     PrintNode(ofs, node_info.node->GetChild(3), node_info.index,
                               ++index, 3);
-                    ni.node = node_info.node->GetChild(3);
+                    ni.node  = node_info.node->GetChild(3);
                     ni.index = index;
                     q.push(ni);
                 }
@@ -1223,27 +1264,30 @@ void Tree234::Print(const char *file_name) {
  * array, range in [0,4), help to locate the start position of the link between
  * nodes
  */
-void Tree234::PrintNode(std::ofstream &ofs, Node *node, int64_t parent_index,
-                        int64_t index, int8_t parent_child_index) {
+void
+Tree234::PrintNode(std::ofstream& ofs,
+                   Node*          node,
+                   int64_t        parent_index,
+                   int64_t        index,
+                   int8_t         parent_child_index) {
     assert(node);
 
     switch (node->GetCount()) {
-        case 1:
-            ofs << "node_" << index << " [label=\"<f0> " << node->GetItem(0)
-                << "\"]\n";
-            break;
-        case 2:
-            ofs << "node_" << index << " [label=\"<f0> " << node->GetItem(0)
-                << " | <f1> " << node->GetItem(1) << "\"]\n";
-            break;
-        case 3:
-            ofs << "node_" << index << " [label=\"<f0> " << node->GetItem(0)
-                << " | <f1> " << node->GetItem(1) << "| <f2> "
-                << node->GetItem(2) << "\"]\n";
-            break;
+    case 1:
+        ofs << "node_" << index << " [label=\"<f0> " << node->GetItem(0)
+            << "\"]\n";
+        break;
+    case 2:
+        ofs << "node_" << index << " [label=\"<f0> " << node->GetItem(0)
+            << " | <f1> " << node->GetItem(1) << "\"]\n";
+        break;
+    case 3:
+        ofs << "node_" << index << " [label=\"<f0> " << node->GetItem(0)
+            << " | <f1> " << node->GetItem(1) << "| <f2> " << node->GetItem(2)
+            << "\"]\n";
+        break;
 
-        default:
-            break;
+    default: break;
     }
 
     // draw the edge
@@ -1254,19 +1298,19 @@ void Tree234::PrintNode(std::ofstream &ofs, Node *node, int64_t parent_index,
             << "\n";
     }
 }
-}  // namespace tree_234
-}  // namespace data_structures
+} // namespace tree_234
+} // namespace data_structures
 
 
 /** @brief simple test to insert a given array and delete some item, and print
  * the tree*/
-static void test1() {
+static
+void
+test1() {
     std::array<int16_t, 13> arr = {3, 1, 5, 4, 2, 9, 10, 8, 7, 6, 16, 13, 14};
     data_structures::tree_234::Tree234 tree;
 
-    for (auto i : arr) {
-        tree.Insert(i);
-    }
+    for (auto i : arr) { tree.Insert(i); }
 
     // tree.Remove(10);
     tree.Remove(5);
@@ -1278,12 +1322,12 @@ static void test1() {
  * the tree
  * @param n upper bound of the range number to insert
  */
-static void test2(int64_t n) {
+static
+void
+test2(int64_t n) {
     data_structures::tree_234::Tree234 tree;
 
-    for (int64_t i = 0; i < n; i++) {
-        tree.Insert(i);
-    }
+    for (int64_t i = 0; i < n; i++) { tree.Insert(i); }
 
     tree.Traverse();
     tree.Print((std::to_string(n) + ".dot").c_str());
@@ -1295,11 +1339,12 @@ static void test2(int64_t n) {
  * @param argv commandline array of arguments
  * @returns 0 on exit
  */
-int main(int argc, char *argv[]) {
+int
+main(int argc, char* argv[]) {
     if (argc < 2) {
-        test1();  // execute 1st test
+        test1();                   // execute 1st test
     } else {
-        test2(std::stoi(argv[1]));  // execute 2nd test
+        test2(std::stoi(argv[1])); // execute 2nd test
     }
 
     return 0;

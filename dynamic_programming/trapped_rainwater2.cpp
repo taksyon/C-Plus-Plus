@@ -11,11 +11,11 @@
  * @author [kanavgoyal898](https://github.com/kanavgoyal898)
  */
 
-#include <algorithm>  /// For std::min and std::max
-#include <cassert>    /// For assert
-#include <cstddef>    /// For std::size_t
-#include <cstdint>    /// For std::uint32_t
-#include <vector>     /// For std::vector
+#include <algorithm> /// For std::min and std::max
+#include <cassert>   /// For assert
+#include <cstddef>   /// For std::size_t
+#include <cstdint>   /// For std::uint32_t
+#include <vector>    /// For std::vector
 
 /*
  * @namespace
@@ -27,32 +27,35 @@ namespace dynamic_programming {
  * @param heights Array representing the heights of walls
  * @return The amount of trapped rainwater
  */
-uint32_t trappedRainwater(const std::vector<uint32_t>& heights) {
+uint32_t
+trappedRainwater(const std::vector<uint32_t>& heights) {
     std::size_t n = heights.size();
-    if (n <= 2)
-        return 0;  // Not enough walls to trap water
+    if (n <= 2) {
+        return 0; // Not enough walls to trap water
+    }
 
     std::size_t left = 0, right = n - 1;
-    uint32_t leftMax = 0, rightMax = 0, trappedWater = 0;
+    uint32_t    leftMax = 0, rightMax = 0, trappedWater = 0;
 
     // Traverse from both ends towards the center
     while (left < right) {
         if (heights[left] < heights[right]) {
             // Water trapped depends on the tallest wall to the left
-            if (heights[left] >= leftMax)
-                leftMax = heights[left];  // Update left max
-            else
+            if (heights[left] >= leftMax) {
+                leftMax = heights[left];     // Update left max
+            } else {
                 trappedWater +=
-                    leftMax - heights[left];  // Water trapped at current left
+                    leftMax - heights[left]; // Water trapped at current left
+            }
             ++left;
         } else {
             // Water trapped depends on the tallest wall to the right
-            if (heights[right] >= rightMax)
-                rightMax = heights[right];  // Update right max
-            else
+            if (heights[right] >= rightMax) {
+                rightMax = heights[right];     // Update right max
+            } else {
                 trappedWater +=
-                    rightMax -
-                    heights[right];  // Water trapped at current right
+                    rightMax - heights[right]; // Water trapped at current right
+            }
             --right;
         }
     }
@@ -60,13 +63,15 @@ uint32_t trappedRainwater(const std::vector<uint32_t>& heights) {
     return trappedWater;
 }
 
-}  // namespace dynamic_programming
+} // namespace dynamic_programming
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     std::vector<uint32_t> test_basic = {0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1};
     assert(dynamic_programming::trappedRainwater(test_basic) == 6);
 
@@ -105,7 +110,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

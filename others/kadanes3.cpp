@@ -14,11 +14,11 @@
  * @author [Abhijeet Tiwari](https://github.com/thisabhijeet)
  */
 
-#include <array>     /// for std::array
-#include <cassert>   /// for assert
-#include <climits>   /// for INT_MIN value
+#include <array>    /// for std::array
+#include <cassert>  /// for assert
+#include <climits>  /// for INT_MIN value
 #include <cstdint>
-#include <iostream>  /// for IO operations
+#include <iostream> /// for IO operations
 /**
  * @brief Utility function to check the current maximum number
  * \param arr input array
@@ -26,17 +26,14 @@
  * \returns maximum contiguous subarray sum
  */
 template <std::size_t SIZE>
-int max_subarray_sum(std::array<int64_t, SIZE> arr, uint64_t length) {
+int
+max_subarray_sum(std::array<int64_t, SIZE> arr, uint64_t length) {
     int64_t current_max = INT_MIN, current_sum = 0;
     for (int i = 0; i < length; i++) {
         current_sum = current_sum + arr[i];
-        if (current_max < current_sum) {
-            current_max = current_sum;
-        }
+        if (current_max < current_sum) { current_max = current_sum; }
 
-        if (current_sum < 0) {
-            current_sum = 0;
-        }
+        if (current_sum < 0) { current_sum = 0; }
     }
     return current_max;
 }
@@ -45,8 +42,10 @@ int max_subarray_sum(std::array<int64_t, SIZE> arr, uint64_t length) {
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
-    std::array<int64_t, 4> arr = {1, 2, 3, 4};
+static
+void
+test() {
+    std::array<int64_t, 4> arr  = {1, 2, 3, 4};
     std::array<int64_t, 5> arr1 = {-1, -2, -4, -6, 7};
     assert(max_subarray_sum(arr, 4) == 10);
     assert(max_subarray_sum(arr1, 5) == 7);
@@ -57,7 +56,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
+int
+main() {
     // Below is the code for accepting array from the user and then
     // calling the function for the required output.
     // It has been commented for now so that the test() function can run
@@ -81,6 +81,6 @@ int main() {
     // std::cout << "Maximum contiguous sum for this array is : " << max_sum
     //           << std::endl;
 
-    test();  // run self-test implementations
+    test(); // run self-test implementations
     return 0;
 }

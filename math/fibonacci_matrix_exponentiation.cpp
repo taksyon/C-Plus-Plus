@@ -22,17 +22,18 @@
  * @param n nth fibonacci number
  * @param mod  modulo number
  */
-uint64_t fibo(uint64_t n, uint64_t mod) {
-    std::vector<uint64_t> result(2, 0);
+uint64_t
+fibo(uint64_t n, uint64_t mod) {
+    std::vector<uint64_t>              result(2, 0);
     std::vector<std::vector<uint64_t>> transition(2,
                                                   std::vector<uint64_t>(2, 0));
     std::vector<std::vector<uint64_t>> Identity(2, std::vector<uint64_t>(2, 0));
     n--;
     result[0] = 1, result[1] = 1;
-    Identity[0][0] = 1;
-    Identity[0][1] = 0;
-    Identity[1][0] = 0;
-    Identity[1][1] = 1;
+    Identity[0][0]   = 1;
+    Identity[0][1]   = 0;
+    Identity[1][0]   = 0;
+    Identity[1][1]   = 1;
 
     transition[0][0] = 0;
     transition[1][0] = transition[1][1] = transition[0][1] = 1;
@@ -53,9 +54,7 @@ uint64_t fibo(uint64_t n, uint64_t mod) {
                 }
             }
             for (int i = 0; i < 2; i++) {
-                for (int j = 0; j < 2; j++) {
-                    Identity[i][j] = res[i][j];
-                }
+                for (int j = 0; j < 2; j++) { Identity[i][j] = res[i][j]; }
             }
             n--;
         } else {
@@ -73,9 +72,7 @@ uint64_t fibo(uint64_t n, uint64_t mod) {
                 }
             }
             for (int i = 0; i < 2; i++) {
-                for (int j = 0; j < 2; j++) {
-                    transition[i][j] = res1[i][j];
-                }
+                for (int j = 0; j < 2; j++) { transition[i][j] = res1[i][j]; }
             }
             n = n / 2;
         }
@@ -88,7 +85,9 @@ uint64_t fibo(uint64_t n, uint64_t mod) {
 /**
  * Function to test above algorithm
  */
-static void test() {
+static
+void
+test() {
     assert(fibo(6, 1000000007) == 8);
     std::cout << "test case:1 passed\n";
     assert(fibo(5, 1000000007) == 5);
@@ -105,7 +104,8 @@ static void test() {
 /**
  * Main function
  */
-int main() {
+int
+main() {
     test();
     uint64_t mod = 1000000007;
     std::cout << "Enter the value of N: ";

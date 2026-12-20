@@ -21,10 +21,10 @@
  * alicePubKey * bobPrivKey = bobPubKey * alicePrivKey = secret
  * @author [Ashish Daulatabad](https://github.com/AshishYUO)
  */
-#include <cassert>   /// for assert
-#include <iostream>  /// for IO operations
+#include "uint256_t.hpp" /// for 256-bit integer
 
-#include "uint256_t.hpp"  /// for 256-bit integer
+#include <cassert>       /// for assert
+#include <iostream>      /// for IO operations
 
 /**
  * @namespace ciphers
@@ -44,7 +44,7 @@ namespace elliptic_curve_key_exchange {
  * @details Definition of Point in the curve.
  */
 typedef struct Point {
-    uint256_t x, y;  /// x and y co-ordinates
+    uint256_t x, y; /// x and y co-ordinates
 
     /**
      * @brief operator == for Point
@@ -52,7 +52,11 @@ typedef struct Point {
      * @param p given point to be checked with this
      * @returns true if x and y are both equal with Point p, else false
      */
-    inline bool operator==(const Point &p) { return x == p.x && y == p.y; }
+    inline
+    bool
+    operator==(const Point& p) {
+        return x == p.x && y == p.y;
+    }
 
     /**
      * @brief ostream operator for printing Point
@@ -60,7 +64,9 @@ typedef struct Point {
      * @param p Point to be printed on console
      * @returns op, the ostream object
      */
-    friend std::ostream &operator<<(std::ostream &op, const Point &p) {
+    friend
+    std::ostream&
+    operator<<(std::ostream& op, const Point& p) {
         op << p.x << " " << p.y;
         return op;
     }
@@ -75,20 +81,15 @@ typedef struct Point {
  * @param mod integer modulo
  * @return number raised to power modulo mod
  */
-uint256_t exp(uint256_t number, uint256_t power, const uint256_t &mod) {
-    if (!power) {
-        return uint256_t(1);
-    }
+uint256_t
+exp(uint256_t number, uint256_t power, const uint256_t& mod) {
+    if (!power) { return uint256_t(1); }
     uint256_t ans(1);
     number = number % mod;
     while (power) {
-        if ((power & 1)) {
-            ans = (ans * number) % mod;
-        }
+        if ((power & 1)) { ans = (ans * number) % mod; }
         power >>= 1;
-        if (power) {
-            number = (number * number) % mod;
-        }
+        if (power) { number = (number * number) % mod; }
     }
     return ans;
 }
@@ -107,17 +108,15 @@ uint256_t exp(uint256_t number, uint256_t power, const uint256_t &mod) {
  * @param mod Given field
  * @return the resultant point
  */
-Point addition(Point a, Point b, const uint256_t &curve_a_coeff,
-               uint256_t mod) {
-    uint256_t lambda(0);  /// Slope
-    uint256_t zero(0);    /// value zero
+Point
+addition(Point a, Point b, const uint256_t& curve_a_coeff, uint256_t mod) {
+    uint256_t lambda(0); /// Slope
+    uint256_t zero(0);   /// value zero
     lambda = zero = 0;
     uint256_t inf = ~zero;
     if (a.x != b.x || a.y != b.y) {
         // Slope being infinite.
-        if (b.x == a.x) {
-            return {inf, inf};
-        }
+        if (b.x == a.x) { return {inf, inf}; }
         uint256_t num = (b.y - a.y + mod), den = (b.x - a.x + mod);
         lambda = (num * (exp(den, mod - 2, mod))) % mod;
     } else {
@@ -131,9 +130,7 @@ Point addition(Point a, Point b, const uint256_t &curve_a_coeff,
          * if y co-ordinate is zero, the slope is infinite, return inf.
          * else calculate the slope (here % mod and store in lambda)
          */
-        if (!a.y) {
-            return {inf, inf};
-        }
+        if (!a.y) { return {inf, inf}; }
         uint256_t axsq = ((a.x * a.x)) % mod;
         // Mulitply by 3 adjustment
         axsq += (axsq << 1);
@@ -162,13 +159,16 @@ Point addition(Point a, Point b, const uint256_t &curve_a_coeff,
  * @param mod Given field
  * @returns the resultant point
  */
-Point multiply(const Point &a, const uint256_t &curve_a_coeff, uint256_t p,
-               const uint256_t &mod) {
+Point
+multiply(const Point&     a,
+         const uint256_t& curve_a_coeff,
+         uint256_t        p,
+         const uint256_t& mod) {
     Point N = a;
     N.x %= mod;
     N.y %= mod;
     uint256_t inf{};
-    inf = ~uint256_t(0);
+    inf     = ~uint256_t(0);
     Point Q = {inf, inf};
     while (p) {
         if ((p & 1)) {
@@ -180,21 +180,21 @@ Point multiply(const Point &a, const uint256_t &curve_a_coeff, uint256_t p,
             }
         }
         p >>= 1;
-        if (p) {
-            N = addition(N, N, curve_a_coeff, mod);
-        }
+        if (p) { N = addition(N, N, curve_a_coeff, mod); }
     }
     return Q;
 }
-}  // namespace elliptic_curve_key_exchange
-}  // namespace ciphers
+} // namespace elliptic_curve_key_exchange
+} // namespace ciphers
 
 /**
  * @brief Function to test the
  * uint128_t header
  * @returns void
  */
-static void uint128_t_tests() {
+static
+void
+uint128_t_tests() {
     // 1st test: Operations test
     uint128_t a("122"), b("2312");
     assert(a + b == 2434);
@@ -227,7 +227,9 @@ static void uint128_t_tests() {
  * uint256_t header
  * @returns void
  */
-static void uint256_t_tests() {
+static
+void
+uint256_t_tests() {
     // 1st test: Operations test
     uint256_t a("122"), b("2312");
     assert(a + b == 2434);
@@ -264,7 +266,9 @@ static void uint256_t_tests() {
  * provided algorithm above
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // demonstration of key exchange using curve secp112r1
 
     // Equation of the form y^2 = (x^3 + ax + b) % P (here p is mod)
@@ -298,12 +302,9 @@ static void test() {
 
     // After public key exchange, create a shared key for communication.
     // create shared key:
-    ciphers::elliptic_curve_key_exchange::Point alice_shared_key = multiply(
-                                                    bob_public_key, a,
-                                                    alice_private_key, mod),
-                                                bob_shared_key = multiply(
-                                                    alice_public_key, a,
-                                                    bob_private_key, mod);
+    ciphers::elliptic_curve_key_exchange::Point
+        alice_shared_key = multiply(bob_public_key, a, alice_private_key, mod),
+        bob_shared_key   = multiply(alice_public_key, a, bob_private_key, mod);
 
     std::cout << "Shared keys:\n";
     std::cout << alice_shared_key << std::endl;
@@ -317,9 +318,10 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    uint128_t_tests();  // running predefined 128-bit unsigned integer tests
-    uint256_t_tests();  // running predefined 256-bit unsigned integer tests
-    test();             // running self-test implementations
+int
+main() {
+    uint128_t_tests(); // running predefined 128-bit unsigned integer tests
+    uint256_t_tests(); // running predefined 256-bit unsigned integer tests
+    test();            // running self-test implementations
     return 0;
 }

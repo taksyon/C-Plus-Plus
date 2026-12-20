@@ -9,16 +9,16 @@
  * @author [Pratyush Vatsa](https://github.com/Pratyush219)
  */
 
-#include <algorithm>      /// for sorting
-#include <cassert>        /// for assert
+#include <algorithm>     /// for sorting
+#include <cassert>       /// for assert
 #include <cstdint>
-#include <cstdlib>        /// random number generation
-#include <ctime>          /// for time
-#include <iomanip>        /// for formatting the output
-#include <iostream>       /// for IO operations
-#include <queue>          /// for std::priority_queue
-#include <unordered_set>  /// for std::unordered_set
-#include <vector>         /// for std::vector
+#include <cstdlib>       /// random number generation
+#include <ctime>         /// for time
+#include <iomanip>       /// for formatting the output
+#include <iostream>      /// for IO operations
+#include <queue>         /// for std::priority_queue
+#include <unordered_set> /// for std::unordered_set
+#include <vector>        /// for std::vector
 
 using std::cin;
 using std::cout;
@@ -43,7 +43,8 @@ using std::vector;
  * @returns false if t1 and t2 are in the INCORRECT order
  */
 template <typename S, typename T, typename E>
-bool sortcol(tuple<S, T, E>& t1, tuple<S, T, E>& t2) {
+bool
+sortcol(tuple<S, T, E>& t1, tuple<S, T, E>& t2) {
     if (get<1>(t1) < get<1>(t2)) {
         return true;
     } else if (get<1>(t1) == get<1>(t2) && get<0>(t1) < get<0>(t2)) {
@@ -59,9 +60,8 @@ bool sortcol(tuple<S, T, E>& t1, tuple<S, T, E>& t2) {
  * @tparam T Data type of Arrival time
  * @tparam E Data type of Burst time
  */
-template <typename S, typename T, typename E>
-class Compare {
- public:
+template <typename S, typename T, typename E> class Compare {
+  public:
     /**
      * @param t1 First tuple
      * @param t2 Second tuple
@@ -73,8 +73,9 @@ class Compare {
      * @returns true if the tuples SHOULD be swapped
      * @returns false if the tuples SHOULDN'T be swapped
      */
-    bool operator()(tuple<S, T, E, double, double, double>& t1,
-                    tuple<S, T, E, double, double, double>& t2) {
+    bool
+    operator()(tuple<S, T, E, double, double, double>& t1,
+               tuple<S, T, E, double, double, double>& t2) {
         // Compare arrival times
         if (get<1>(t2) < get<1>(t1)) {
             return true;
@@ -94,8 +95,7 @@ class Compare {
  * @tparam T Data type of Arrival time
  * @tparam E Data type of Burst time
  */
-template <typename S, typename T, typename E>
-class FCFS {
+template <typename S, typename T, typename E> class FCFS {
     /**
      * Priority queue of schedules(stored as tuples) of processes.
      * In each tuple
@@ -118,7 +118,7 @@ class FCFS {
     // it.
     unordered_set<S> idList;
 
- public:
+  public:
     /**
      * @brief Adds the process to the ready queue if it isn't already there
      * @param id Process ID
@@ -127,7 +127,8 @@ class FCFS {
      * @returns void
      *
      */
-    void addProcess(S id, T arrival, E burst) {
+    void
+    addProcess(S id, T arrival, E burst) {
         // Add if a process with process ID as id is not found in idList.
         if (idList.find(id) == idList.end()) {
             tuple<S, T, E, double, double, double> t =
@@ -152,7 +153,8 @@ class FCFS {
      *
      * @returns void
      */
-    vector<tuple<S, T, E, double, double, double>> scheduleForFcfs() {
+    vector<tuple<S, T, E, double, double, double>>
+    scheduleForFcfs() {
         // Variable to keep track of time elapsed so far
         double timeElapsed = 0;
 
@@ -189,7 +191,8 @@ class FCFS {
      * execution
      * @returns void
      */
-    void printResult() {
+    void
+    printResult() {
         cout << "Status of all the proceses post completion is as follows:"
              << endl;
 
@@ -223,22 +226,20 @@ class FCFS {
  * time, completion time, turnaround time and waiting time for each process.
  */
 template <typename S, typename T, typename E>
-vector<tuple<S, T, E, double, double, double>> get_final_status(
-    vector<tuple<uint32_t, uint32_t, uint32_t>> input) {
+vector<tuple<S, T, E, double, double, double>>
+get_final_status(vector<tuple<uint32_t, uint32_t, uint32_t>> input) {
     sort(input.begin(), input.end(), sortcol<S, T, E>);
     vector<tuple<S, T, E, double, double, double>> result(input.size());
-    double timeElapsed = 0;
+    double                                         timeElapsed = 0;
     for (size_t i{}; i < input.size(); i++) {
         T arrival = get<1>(input[i]);
-        E burst = get<2>(input[i]);
+        E burst   = get<2>(input[i]);
 
-        if (arrival > timeElapsed) {
-            timeElapsed += arrival - timeElapsed;
-        }
+        if (arrival > timeElapsed) { timeElapsed += arrival - timeElapsed; }
         timeElapsed += burst;
         double completion = timeElapsed;
         double turnaround = completion - arrival;
-        double waiting = turnaround - burst;
+        double waiting    = turnaround - burst;
 
         get<0>(result[i]) = get<0>(input[i]);
         get<1>(result[i]) = arrival;
@@ -254,11 +255,13 @@ vector<tuple<S, T, E, double, double, double>> get_final_status(
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     for (int i{}; i < 1000; i++) {
         srand(time(nullptr));
-        uint32_t n = 1 + rand() % 1000;
-        FCFS<uint32_t, uint32_t, uint32_t> readyQueue;
+        uint32_t                                    n = 1 + rand() % 1000;
+        FCFS<uint32_t, uint32_t, uint32_t>          readyQueue;
         vector<tuple<uint32_t, uint32_t, uint32_t>> input(n);
 
         for (uint32_t i{}; i < n; i++) {
@@ -285,7 +288,8 @@ static void test() {
  * @brief Entry point of the program
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

@@ -21,8 +21,8 @@
  * skipping \f$2^1\f$ and \f$2^4\f$.
  */
 
-#include <cassert>   /// For assert
-#include <iostream>  /// For IO operations
+#include <cassert>  /// For assert
+#include <iostream> /// For IO operations
 
 /**
  * @namespace math
@@ -36,10 +36,9 @@ namespace math {
  * @param b exponent
  * @returns \f$a^b\f$
  */
-int binExpo(int a, int b) {
-    if (b == 0) {
-        return 1;
-    }
+int
+binExpo(int a, int b) {
+    if (b == 0) { return 1; }
     int res = binExpo(a, b / 2);
     if (b % 2) {
         return res * res * a;
@@ -55,24 +54,25 @@ int binExpo(int a, int b) {
  * @param b exponent
  * @returns \f$a^b\f$
  */
-int binExpo_alt(int a, int b) {
+int
+binExpo_alt(int a, int b) {
     int res = 1;
     while (b > 0) {
-        if (b % 2) {
-            res = res * a;
-        }
+        if (b % 2) { res = res * a; }
         a = a * a;
         b /= 2;
     }
     return res;
 }
-}  // namespace math
+} // namespace math
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     assert(math::binExpo(2, 3) == 8);
     assert(math::binExpo_alt(2, 3) == 8);
     assert(math::binExpo(2, 0) == 1);
@@ -84,7 +84,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self test implementation.
+int
+main() {
+    test(); // run self test implementation.
     return 0;
 }

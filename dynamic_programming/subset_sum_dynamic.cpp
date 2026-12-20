@@ -14,10 +14,10 @@
  * @author [KillerAV](https://github.com/KillerAV)
  */
 
-#include <cassert>        /// for std::assert
-#include <iostream>       /// for IO operations
-#include <unordered_map>  /// for unordered map
-#include <vector>         /// for std::vector
+#include <cassert>       /// for std::assert
+#include <iostream>      /// for IO operations
+#include <unordered_map> /// for unordered map
+#include <vector>        /// for std::vector
 
 /**
  * @namespace dynamic_programming
@@ -40,24 +40,26 @@ namespace subset_sum {
  * @param dp the map storing the results
  * @returns true/false based on if the target sum subset exists or not.
  */
-bool subset_sum_recursion(const std::vector<int> &arr, int targetSum,
-                          std::vector<std::unordered_map<int, bool>> *dp,
-                          int index = 0) {
-    if (targetSum == 0) {  // Found a valid subset with required sum.
+bool
+subset_sum_recursion(const std::vector<int>&                     arr,
+                     int                                         targetSum,
+                     std::vector<std::unordered_map<int, bool>>* dp,
+                     int                                         index = 0) {
+    if (targetSum == 0) {      // Found a valid subset with required sum.
         return true;
     }
-    if (index == arr.size()) {  // End of array
+    if (index == arr.size()) { // End of array
         return false;
     }
 
-    if ((*dp)[index].count(targetSum)) {  // Answer already present in map
+    if ((*dp)[index].count(targetSum)) { // Answer already present in map
         return (*dp)[index][targetSum];
     }
 
     bool ans =
         subset_sum_recursion(arr, targetSum - arr[index], dp, index + 1) ||
         subset_sum_recursion(arr, targetSum, dp, index + 1);
-    (*dp)[index][targetSum] = ans;  // Save ans in dp map.
+    (*dp)[index][targetSum] = ans; // Save ans in dp map.
     return ans;
 }
 
@@ -67,19 +69,22 @@ bool subset_sum_recursion(const std::vector<int> &arr, int targetSum,
  * @param targetSum the target sum of the subset
  * @returns true/false based on if the target sum subset exists or not.
  */
-bool subset_sum_problem(const std::vector<int> &arr, const int targetSum) {
-    size_t n = arr.size();
+bool
+subset_sum_problem(const std::vector<int>& arr, const int targetSum) {
+    size_t                                     n = arr.size();
     std::vector<std::unordered_map<int, bool>> dp(n);
     return subset_sum_recursion(arr, targetSum, &dp);
 }
-}  // namespace subset_sum
-}  // namespace dynamic_programming
+} // namespace subset_sum
+} // namespace dynamic_programming
 
 /**
  * @brief Test Function
  * @return void
  */
-static void test() {
+static
+void
+test() {
     // custom input vector
     std::vector<std::vector<int>> custom_input_arr(3);
     custom_input_arr[0] = std::vector<int>{1, -10, 2, 31, -6};
@@ -117,7 +122,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // execute the test
+int
+main() {
+    test(); // execute the test
     return 0;
 }

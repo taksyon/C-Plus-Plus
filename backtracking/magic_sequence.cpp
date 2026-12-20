@@ -16,12 +16,12 @@
  * @author [Jxtopher](https://github.com/Jxtopher)
  */
 
-#include <algorithm>  /// for std::count
-#include <cassert>    /// for assert
-#include <iostream>   /// for IO operations
-#include <list>       /// for std::list
-#include <numeric>    /// for std::accumulate
-#include <vector>     /// for std::vector
+#include <algorithm> /// for std::count
+#include <cassert>   /// for assert
+#include <iostream>  /// for IO operations
+#include <list>      /// for std::list
+#include <numeric>   /// for std::accumulate
+#include <vector>    /// for std::vector
 
 /**
  * @namespace backtracking
@@ -35,13 +35,14 @@ namespace backtracking {
  */
 namespace magic_sequence {
 using sequence_t =
-    std::vector<unsigned int>;  ///< Definition of the sequence type
+    std::vector<unsigned int>; ///< Definition of the sequence type
 /**
  * @brief Print the magic sequence
  * @param s working memory for the sequence
  */
-void print(const sequence_t& s) {
-    for (const auto& item : s) std::cout << item << " ";
+void
+print(const sequence_t& s) {
+    for (const auto& item : s) { std::cout << item << " "; }
     std::cout << std::endl;
 }
 
@@ -51,11 +52,10 @@ void print(const sequence_t& s) {
  * @returns true if it's a magic sequence
  * @returns false if it's NOT a magic sequence
  */
-bool is_magic(const sequence_t& s) {
+bool
+is_magic(const sequence_t& s) {
     for (unsigned int i = 0; i < s.size(); i++) {
-        if (std::count(s.cbegin(), s.cend(), i) != s[i]) {
-            return false;
-        }
+        if (std::count(s.cbegin(), s.cend(), i) != s[i]) { return false; }
     }
     return true;
 }
@@ -67,7 +67,8 @@ bool is_magic(const sequence_t& s) {
  * @returns true if the sub-solution is valid
  * @returns false if the sub-solution is NOT valid
  */
-bool filtering(const sequence_t& s, unsigned int depth) {
+bool
+filtering(const sequence_t& s, unsigned int depth) {
     return std::accumulate(s.cbegin(), s.cbegin() + depth,
                            static_cast<unsigned int>(0)) <= s.size();
 }
@@ -78,29 +79,28 @@ bool filtering(const sequence_t& s, unsigned int depth) {
  * @param ret list of the valid magic sequences
  * @param depth current depth in the tree
  */
-void solve(sequence_t* s, std::list<sequence_t>* ret, unsigned int depth = 0) {
+void
+solve(sequence_t* s, std::list<sequence_t>* ret, unsigned int depth = 0) {
     if (depth == s->size()) {
-        if (is_magic(*s)) {
-            ret->push_back(*s);
-        }
+        if (is_magic(*s)) { ret->push_back(*s); }
     } else {
         for (unsigned int i = 0; i < s->size(); i++) {
             (*s)[depth] = i;
-            if (filtering(*s, depth + 1)) {
-                solve(s, ret, depth + 1);
-            }
+            if (filtering(*s, depth + 1)) { solve(s, ret, depth + 1); }
         }
     }
 }
 
-}  // namespace magic_sequence
-}  // namespace backtracking
+} // namespace magic_sequence
+} // namespace backtracking
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // test a valid magic sequence
     backtracking::magic_sequence::sequence_t s_magic = {6, 2, 1, 0, 0,
                                                         0, 1, 0, 0, 0};
@@ -116,8 +116,9 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
 
     // solve magic sequences of size 2 to 11 and print the solutions
     for (unsigned int i = 2; i < 12; i++) {

@@ -22,22 +22,22 @@
  * @see median_search.cpp
  */
 
-#include <cassert>   /// for assert
-#include <iostream>  /// for IO operations
+#include <cassert>  /// for assert
+#include <iostream> /// for IO operations
 
 /**
  * Definition for singly-linked list.
  */
 struct ListNode {
-    int val{0};               ///< the value stored in the node
-    ListNode* next{nullptr};  ///< pointer to the next node
-    ListNode() = default;     ///< default constructor
+    int       val{0};        ///< the value stored in the node
+    ListNode* next{nullptr}; ///< pointer to the next node
+    ListNode() = default;    ///< default constructor
     explicit ListNode(int x)
-        : val(x) {}  ///< constructor with value for node->val provided
+        : val(x) {}          ///< constructor with value for node->val provided
     ListNode(int x, ListNode* next)
         : val(x),
           next(next) {
-    }  ///< constructor with values provided for node->val and node->next
+    } ///< constructor with values provided for node->val and node->next
 };
 
 /**
@@ -56,10 +56,9 @@ namespace median_search2 {
  * @param head The head of the linked list.
  * @returns Median node of the linked list.
  */
-ListNode* middleNode(ListNode* head) {
-    if (!head) {
-        return nullptr;
-    }
+ListNode*
+middleNode(ListNode* head) {
+    if (!head) { return nullptr; }
 
     // Fast and slow pointers
     ListNode* fastptr = nullptr;
@@ -74,58 +73,61 @@ ListNode* middleNode(ListNode* head) {
     return (fastptr->next) ? slowptr->next : slowptr;
 }
 
-void deleteAll(const ListNode* const head) {
+void
+deleteAll(const ListNode* const head) {
     if (head) {
         deleteAll(head->next);
         delete head;
     }
 }
-}  // namespace median_search2
-}  // namespace search
+} // namespace median_search2
+} // namespace search
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
-    auto* head1 = new ListNode;
-    head1->val = 1;
+static
+void
+test() {
+    auto* head1    = new ListNode;
+    head1->val     = 1;
 
     ListNode* temp = head1;
     for (int i = 2; i < 6; ++i) {
         // Allocate next
         auto* temp1 = new ListNode;
-        temp1->val = i;
+        temp1->val  = i;
 
         // Advance
-        temp->next = temp1;
-        temp = temp1;
+        temp->next  = temp1;
+        temp        = temp1;
     }
-    temp->next = nullptr;
+    temp->next                   = nullptr;
 
     const ListNode* const median = search::median_search2::middleNode(head1);
-    assert(3 == median->val);  // 3 is the value of the median node.
+    assert(3 == median->val); // 3 is the value of the median node.
     search::median_search2::deleteAll(head1);
     std::cout << "test case:1 passed\n";
 
     // Test case # 2
-    auto* head2 = new ListNode;
-    head2->val = 1;
+    auto* head2     = new ListNode;
+    head2->val      = 1;
 
     ListNode* temp2 = head2;
     for (int i = 2; i < 7; ++i) {
         // Allocate next
         auto* temp3 = new ListNode;
-        temp3->val = i;
+        temp3->val  = i;
 
         // Advance
         temp2->next = temp3;
-        temp2 = temp3;
+        temp2       = temp3;
     }
-    temp2->next = nullptr;
+    temp2->next                   = nullptr;
 
     const ListNode* const median1 = search::median_search2::middleNode(head2);
-    assert(4 == median1->val);  // 4 is the value of the median node.
+    assert(4 == median1->val); // 4 is the value of the median node.
     search::median_search2::deleteAll(head2);
     std::cout << "test case:2 passed\n";
 
@@ -136,7 +138,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

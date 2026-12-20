@@ -11,10 +11,10 @@
  *  Merge Sort is an efficient, general purpose, comparison
  *  based sorting algorithm.
  *  Merge Sort is a divide and conquer algorithm
- *  Time  Complexity: O(n log n) 
- *  It is  same for all best case, worst case or average case 
- *  Merge Sort is very efficient when for the small data. 
- *  In built-in sort function merge sort along with quick sort is used. 
+ *  Time  Complexity: O(n log n)
+ *  It is  same for all best case, worst case or average case
+ *  Merge Sort is very efficient when for the small data.
+ *  In built-in sort function merge sort along with quick sort is used.
  */
 #include <iostream>
 #include <vector>
@@ -34,14 +34,15 @@
  *
  * @param r - end index or right index of second half array
  */
-void merge(int *arr, int l, int m, int r) {
+void
+merge(int* arr, int l, int m, int r) {
     int n1 = m - l + 1;
     int n2 = r - m;
 
     std::vector<int> L(n1), R(n2);
 
-    for (int i = 0; i < n1; i++) L[i] = arr[l + i];
-    for (int j = 0; j < n2; j++) R[j] = arr[m + 1 + j];
+    for (int i = 0; i < n1; i++) { L[i] = arr[l + i]; }
+    for (int j = 0; j < n2; j++) { R[j] = arr[m + 1 + j]; }
 
     int i = 0, j = 0, k = l;
 
@@ -79,7 +80,8 @@ void merge(int *arr, int l, int m, int r) {
  * @param r - right index or end index of array
  *
  */
-void mergeSort(int *arr, int l, int r) {
+void
+mergeSort(int* arr, int l, int r) {
     if (l < r) {
         int m = l + (r - l) / 2;
         mergeSort(arr, l, m);
@@ -92,13 +94,15 @@ void mergeSort(int *arr, int l, int r) {
  * Utility function used to print the array after
  * sorting
  */
-void show(int *arr, int size) {
-    for (int i = 0; i < size; i++) std::cout << arr[i] << " ";
+void
+show(int* arr, int size) {
+    for (int i = 0; i < size; i++) { std::cout << arr[i] << " "; }
     std::cout << "\n";
 }
 
 /** Main function */
-int main() {
+int
+main() {
     int size;
     std::cout << "Enter the number of elements: ";
     std::cin >> size;
@@ -108,11 +112,9 @@ int main() {
         return 1;
     }
 
-    int *arr = new int[size];
+    int* arr = new int[size];
     std::cout << "Enter the unsorted elements: ";
-    for (int i = 0; i < size; ++i) {
-        std::cin >> arr[i];
-    }
+    for (int i = 0; i < size; ++i) { std::cin >> arr[i]; }
 
     mergeSort(arr, 0, size - 1);
     std::cout << "Sorted array: ";

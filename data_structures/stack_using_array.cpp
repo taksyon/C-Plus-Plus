@@ -1,7 +1,7 @@
-#include <cassert>    /// For std::assert
-#include <iostream>   /// For std::cout
-#include <memory>     /// For std::unique_ptr
-#include <stdexcept>  /// For std::out_of_range
+#include <cassert>   /// For std::assert
+#include <iostream>  /// For std::cout
+#include <memory>    /// For std::unique_ptr
+#include <stdexcept> /// For std::out_of_range
 
 /**
  * @namespace
@@ -12,40 +12,47 @@ namespace data_structures {
  * @brief Class representation of a stack
  * @tparam T The type of the elements in the stack
  */
-template <typename T>
-class Stack {
- private:
-    std::unique_ptr<T[]> stack;  ///< Smart pointer to the stack array
-    int stackSize;               ///< Maximum size of the stack
-    int stackIndex;  ///< Index pointing to the top element of the stack
+template <typename T> class Stack {
+  private:
+    std::unique_ptr<T[]> stack;     ///< Smart pointer to the stack array
+    int                  stackSize; ///< Maximum size of the stack
+    int stackIndex; ///< Index pointing to the top element of the stack
 
- public:
+  public:
     /**
      * @brief Constructs a new Stack object
      *
      * @param size Maximum size of the stack
      */
-    Stack(int size) : stack(new T[size]), stackSize(size), stackIndex(-1) {}
+    Stack(int size)
+        : stack(new T[size]), stackSize(size), stackIndex(-1) {}
 
     /**
      * @brief Checks if the stack is full
      *
      * @return true if the stack is full, false otherwise
      */
-    bool full() const { return stackIndex == stackSize - 1; }
+    bool
+    full() const {
+        return stackIndex == stackSize - 1;
+    }
 
     /**
      * @brief Checks if the stack is empty
      * @return true if the stack is empty, false otherwise
      */
-    bool empty() const { return stackIndex == -1; }
+    bool
+    empty() const {
+        return stackIndex == -1;
+    }
 
     /**
      * @brief Pushes an element onto the stack
      *
      * @param element Element to push onto the stack
      */
-    void push(T element) {
+    void
+    push(T element) {
         if (full()) {
             throw std::out_of_range("Stack overflow");
         } else {
@@ -59,20 +66,18 @@ class Stack {
      * @return The popped element
      * @throws std::out_of_range if the stack is empty
      */
-    T pop() {
-        if (empty()) {
-            throw std::out_of_range("Stack underflow");
-        }
+    T
+    pop() {
+        if (empty()) { throw std::out_of_range("Stack underflow"); }
         return stack[stackIndex--];
     }
 
     /**
      * @brief Displays all elements in the stack
      */
-    void show() const {
-        for (int i = 0; i <= stackIndex; i++) {
-            std::cout << stack[i] << "\n";
-        }
+    void
+    show() const {
+        for (int i = 0; i <= stackIndex; i++) { std::cout << stack[i] << "\n"; }
     }
 
     /**
@@ -81,10 +86,9 @@ class Stack {
      * @return The topmost element of the stack
      * @throws std::out_of_range if the stack is empty
      */
-    T topmost() const {
-        if (empty()) {
-            throw std::out_of_range("Stack underflow");
-        }
+    T
+    topmost() const {
+        if (empty()) { throw std::out_of_range("Stack underflow"); }
         return stack[stackIndex];
     }
 
@@ -94,20 +98,21 @@ class Stack {
      * @return The bottom element of the stack
      * @throws std::out_of_range if the stack is empty
      */
-    T bottom() const {
-        if (empty()) {
-            throw std::out_of_range("Stack underflow");
-        }
+    T
+    bottom() const {
+        if (empty()) { throw std::out_of_range("Stack underflow"); }
         return stack[0];
     }
 };
-}  // namespace data_structures
+} // namespace data_structures
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     data_structures::Stack<int> stack(5);
 
     // Test empty and full operations
@@ -172,8 +177,9 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     std::cout << "All tests passed!" << std::endl;
     return 0;
 }

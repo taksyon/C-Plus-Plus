@@ -71,8 +71,8 @@ namespace vector_cross {
  * @param B contains the direction ration of the second mathematical vector.
  * @returns the direction ratios of the cross product.
  */
-std::array<double, 3> cross(const std::array<double, 3> &A,
-                            const std::array<double, 3> &B) {
+std::array<double, 3>
+cross(const std::array<double, 3>& A, const std::array<double, 3>& B) {
     std::array<double, 3> product;
     /// Performs the cross product as shown in @algorithm.
     product[0] = (A[1] * B[2]) - (A[2] * B[1]);
@@ -88,19 +88,22 @@ std::array<double, 3> cross(const std::array<double, 3> &A,
  * @returns type: double description: the magnitude of the mathematical vector
  * from the given direction ratios.
  */
-double mag(const std::array<double, 3> &vec) {
+double
+mag(const std::array<double, 3>& vec) {
     double magnitude =
         sqrt((vec[0] * vec[0]) + (vec[1] * vec[1]) + (vec[2] * vec[2]));
     return magnitude;
 }
-}  // namespace vector_cross
-}  // namespace math
+} // namespace vector_cross
+} // namespace math
 
 /**
  * @brief test function.
  * @details test the cross() and the mag() functions.
  */
-static void test() {
+static
+void
+test() {
     /// Tests the cross() function.
     std::array<double, 3> t_vec =
         math::vector_cross::cross({1, 2, 3}, {4, 5, 6});
@@ -114,9 +117,9 @@ static void test() {
     std::array<double, 3> t_vec2 =
         math::vector_cross::cross({1, 2, 3}, {1, 2, 3});
     assert(t_vec2[0] == 0 && t_vec2[1] == 0 &&
-           t_vec2[2] == 0);  // checking each element
+           t_vec2[2] == 0); // checking each element
     assert(math::vector_cross::mag(t_vec2) ==
-           0);  // checking the magnitude is also zero
+           0);              // checking the magnitude is also zero
 }
 
 /**
@@ -125,7 +128,8 @@ static void test() {
  * mathematical vectors using std::cin
  * @returns 0 on exit
  */
-int main() {
+int
+main() {
     /// Tests the functions with sample input before asking for user input.
     test();
     return 0;

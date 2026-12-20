@@ -17,9 +17,9 @@
  * @author [David Leal](https://github.com/Panquesito7)
  */
 
-#include <cassert>   /// for assert
-#include <cmath>     /// for std::abs
-#include <iostream>  /// for IO operations
+#include <cassert>  /// for assert
+#include <cmath>    /// for std::abs
+#include <iostream> /// for IO operations
 
 /**
  * @namespace
@@ -37,7 +37,8 @@ namespace others {
  * @returns false if the numbers are NOT equal within the given tolerance
  * otherwise
  */
-bool are_almost_equal(double a, double b, double absolute_tolerance = 0.0001) {
+bool
+are_almost_equal(double a, double b, double absolute_tolerance = 0.0001) {
     return std::abs(a - b) < absolute_tolerance;
 }
 
@@ -46,20 +47,23 @@ bool are_almost_equal(double a, double b, double absolute_tolerance = 0.0001) {
  * @param number the Celsius number that will be used to convert
  * @returns the Kelvin number converted to Celsius
  */
-double kelvin_to_celsius(double temperature_in_k) {
+double
+kelvin_to_celsius(double temperature_in_k) {
     const double absolute_zero_in_c = -273.15;
     if (temperature_in_k < absolute_zero_in_c) {
         throw std::invalid_argument("input temperature below absolute zero");
     }
     return temperature_in_k + absolute_zero_in_c;
 }
-}  // namespace others
+} // namespace others
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void tests() {
+static
+void
+tests() {
     assert(others::are_almost_equal(others::kelvin_to_celsius(230), -43.15));
     assert(others::are_almost_equal(others::kelvin_to_celsius(512), 238.85));
     assert(others::are_almost_equal(others::kelvin_to_celsius(55), -218.15));
@@ -75,7 +79,8 @@ static void tests() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    tests();  // run self-test implementations
+int
+main() {
+    tests(); // run self-test implementations
     return 0;
 }

@@ -14,26 +14,29 @@
  * @author [David Leal](https://github.com/Panquesito7)
  */
 
-#include <algorithm>  /// for std::shuffle()
-#include <cstdlib>    /// for std::srand()
-#include <ctime>      /// for std::time()
-#include <iostream>   /// for IO operations
-#include <random>     /// for std::mt19937
-#include <vector>     /// for std::vector
+#include <algorithm> /// for std::shuffle()
+#include <cstdlib>   /// for std::srand()
+#include <ctime>     /// for std::time()
+#include <iostream>  /// for IO operations
+#include <random>    /// for std::mt19937
+#include <vector>    /// for std::vector
 
 // `Sleep` is only available in Windows in milliseconds.
 // However, on Unix/Linux systems it is `sleep`, in seconds.
 #ifdef _WIN32
-#include <Windows.h>  /// for Sleep()
+#include <Windows.h> /// for Sleep()
 template <typename T>
-constexpr typename std::enable_if<std::is_integral<T>::value, void>::type SLEEP(
-    T milliseconds) {
+constexpr
+typename std::enable_if<std::is_integral<T>::value, void>::type
+SLEEP(T milliseconds) {
     Sleep(milliseconds * 1000);
 }
 #else
-#include <unistd.h>  /// for sleep()
+#include <unistd.h> /// for sleep()
 template <typename T>
-constexpr T SLEEP(T seconds) {
+constexpr
+T
+SLEEP(T seconds) {
     return sleep(seconds);
 }
 #endif
@@ -59,7 +62,8 @@ namespace memory_game {
  * characters
  */
 template <typename T>
-bool is_number(const T &input) {
+bool
+is_number(const T& input) {
     if (std::cin.fail()) {
         std::cin.clear();
         std::cin.ignore(256, '\n');
@@ -77,15 +81,16 @@ bool is_number(const T &input) {
  * @returns void
  */
 template <typename T>
-void init(std::vector<T> *table) {
+void
+init(std::vector<T>* table) {
     std::vector<char> letters(7);
 
     // Decrease / increase the number of letters depending on the size.
-    if ((*table).size() == 10) {  // 5x2
+    if ((*table).size() == 10) {        // 5x2
         letters = {'A', 'E', 'Z', 'P', 'D'};
     } else if ((*table).size() == 8) {  // 4x2
         letters = {'A', 'E', 'Z', 'D'};
-    } else if ((*table).size() == 14) {  // 7x2
+    } else if ((*table).size() == 14) { // 7x2
         letters = {'A', 'E', 'Z', 'P', 'D', 'B', 'M'};
     }
 
@@ -98,9 +103,7 @@ void init(std::vector<T> *table) {
     std::shuffle(pairs.begin(), pairs.end(),
                  std::mt19937(std::random_device()()));
 
-    for (int i = 0; i < (*table).size(); i++) {
-        (*table)[i] = pairs[i];
-    }
+    for (int i = 0; i < (*table).size(); i++) { (*table)[i] = pairs[i]; }
 
     std::cout << "All available types are: ";
 
@@ -120,22 +123,19 @@ void init(std::vector<T> *table) {
  * @returns void
  */
 template <typename T>
-void print_table(const std::vector<T> &table) {
+void
+print_table(const std::vector<T>& table) {
     std::cout << "| ";
     std::vector<T> table_print(table.size());
 
     for (int i = 0; i < table.size(); i++) {
         table_print[i] = ' ';
 
-        if (table[i] != 0) {
-            table_print[i] = table[i];
-        }
+        if (table[i] != 0) { table_print[i] = table[i]; }
     }
 
     for (int i = 0; i < table.size(); i++) {
-        if (i % 5 == 0 && i != 0) {
-            std::cout << "\n| ";
-        }
+        if (i % 5 == 0 && i != 0) { std::cout << "\n| "; }
 
         std::cout << table_print[i] << " | ";
     }
@@ -143,8 +143,7 @@ void print_table(const std::vector<T> &table) {
 
 // Prototype function. This is needed as `ask_data` calls `reset_data`, and
 // `reset_data` calls `ask_data`.
-template <typename T>
-void reset_data(const std::vector<T> &, int *, int *, int *);
+template <typename T> void reset_data(const std::vector<T>&, int*, int*, int*);
 
 /**
  * @brief Function that asks the user for their
@@ -158,8 +157,11 @@ void reset_data(const std::vector<T> &, int *, int *, int *);
  * @returns void
  */
 template <typename T>
-void ask_data(const std::vector<T> &table, int *answer, int *old_answer,
-              int *memory_count) {
+void
+ask_data(const std::vector<T>& table,
+         int*                  answer,
+         int*                  old_answer,
+         int*                  memory_count) {
     (*old_answer) = (*answer);
     print_table(table);
 
@@ -208,8 +210,11 @@ void ask_data(const std::vector<T> &table, int *answer, int *old_answer,
  * @returns void
  */
 template <typename T>
-void reset_data(const std::vector<T> &table, int *answer, int *old_answer,
-                int *memory_count) {
+void
+reset_data(const std::vector<T>& table,
+           int*                  answer,
+           int*                  old_answer,
+           int*                  memory_count) {
     (*answer) = (*old_answer);
     (*memory_count)--;
 
@@ -232,34 +237,36 @@ void reset_data(const std::vector<T> &table, int *answer, int *old_answer,
  * @returns false if the values given by the user do NOT match
  */
 template <typename T>
-bool match(const std::vector<T> &table, std::vector<T> *table_empty,
-           const int &answer, bool *first_time, int *old_answer,
-           int *memory_count) {
-    if ((*first_time) == true) {
-        return true;
-    }
+bool
+match(const std::vector<T>& table,
+      std::vector<T>*       table_empty,
+      const int&            answer,
+      bool*                 first_time,
+      int*                  old_answer,
+      int*                  memory_count) {
+    if ((*first_time) == true) { return true; }
 
     // Search across the whole table and if the two values match, keep results,
     // otherwise, hide 'em up.
     for (int i = 0; i < table.size() + 1; i++) {
         if (i == answer) {
             if (table[i - 1] == table[(*old_answer) - 1]) {
-                (*first_time) = true;
+                (*first_time)   = true;
                 (*memory_count) = 0;
 
-                (*old_answer) = 0;
+                (*old_answer)   = 0;
                 return true;
             } else {
                 std::cout << "\nNo match (value was " << table[i - 1]
                           << ", index is " << i << ").\n\n";
 
                 (*table_empty)[(*old_answer) - 1] = 0;
-                (*table_empty)[answer - 1] = 0;
+                (*table_empty)[answer - 1]        = 0;
 
-                (*first_time) = true;
-                (*memory_count) = 0;
+                (*first_time)                     = true;
+                (*memory_count)                   = 0;
 
-                (*old_answer) = 0;
+                (*old_answer)                     = 0;
                 return false;
             }
         }
@@ -286,9 +293,13 @@ bool match(const std::vector<T> &table, std::vector<T> *table_empty,
  * @returns void
  */
 template <typename T>
-void assign_results(std::vector<T> *table_empty, std::vector<T> *table,
-                    int *answer, bool *first_time, int *old_answer,
-                    int *memory_count) {
+void
+assign_results(std::vector<T>* table_empty,
+               std::vector<T>* table,
+               int*            answer,
+               bool*           first_time,
+               int*            old_answer,
+               int*            memory_count) {
     // Search through the entire table and if the answer matches the index, show
     // the value. If it doesn't match, hide both the values. Don't forget to
     // keep older values already answered.
@@ -297,13 +308,13 @@ void assign_results(std::vector<T> *table_empty, std::vector<T> *table,
             if (match((*table), table_empty, (*answer), first_time, old_answer,
                       memory_count) == true) {
                 (*table_empty)[i - 1] = (*table)[i - 1];
-                (*first_time) = true;
+                (*first_time)         = true;
             }
         }
     }
 
     if ((*memory_count) == 1) {
-        (*first_time) = false;
+        (*first_time)   = false;
         (*memory_count) = 0;
     }
 
@@ -350,27 +361,28 @@ void assign_results(std::vector<T> *table_empty, std::vector<T> *table,
     assign_results(table_empty, table, answer, first_time, old_answer,
                    memory_count);
 }
-}  // namespace memory_game
-}  // namespace games
+} // namespace memory_game
+} // namespace games
 
 /**
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
+int
+main() {
     // Start randomizer. This changes the values every time.
     std::srand(std::time(nullptr));
 
-    int size = 0;       ///< Size of the table.
-    int selection = 0;  ///< Selection of the size (4x2, 5x2, 7x2).
+    int size       = 0; ///< Size of the table.
+    int selection  = 0; ///< Selection of the size (4x2, 5x2, 7x2).
 
-    int response = 0;    ///< The answer (number index) that the user chose.
-    int old_answer = 0;  ///< Previous answer (number index).
+    int response   = 0; ///< The answer (number index) that the user chose.
+    int old_answer = 0; ///< Previous answer (number index).
 
     int memory_count =
-        0;  ///< Counter to check if the user has already answered two values.
-    bool first_time = true;  ///< Whether the user has answered 1 value or not
-                             ///< (previous answered values do not count).
+        0; ///< Counter to check if the user has already answered two values.
+    bool first_time = true; ///< Whether the user has answered 1 value or not
+                            ///< (previous answered values do not count).
 
     std::cout << "\tMEMORY GAME\n";
 
@@ -385,18 +397,10 @@ int main() {
              (!games::memory_game::is_number(selection)));
 
     switch (selection) {
-        case 1:
-            size = 8;
-            break;
-        case 2:
-            size = 10;
-            break;
-        case 3:
-            size = 14;
-            break;
-        default:
-            size = 10;
-            break;
+    case 1 : size = 8; break;
+    case 2 : size = 10; break;
+    case 3 : size = 14; break;
+    default: size = 10; break;
     }
 
     std::vector<char> table(size);

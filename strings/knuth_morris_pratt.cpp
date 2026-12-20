@@ -13,10 +13,10 @@
  * @author [Yancey](https://github.com/Yancey2023)
  */
 
-#include <cassert>   /// for assert
-#include <iostream>  /// for IO operations
-#include <string>    /// for std::string
-#include <vector>    /// for std::vector
+#include <cassert>  /// for assert
+#include <iostream> /// for IO operations
+#include <string>   /// for std::string
+#include <vector>   /// for std::vector
 
 /**
  * @namespace string_search
@@ -29,11 +29,12 @@ namespace string_search {
  * @param pattern text for which to create the partial match table
  * @returns the partial match table as a vector array
  */
-std::vector<size_t> getFailureArray(const std::string &pattern) {
-    size_t pattern_length = pattern.size();
+std::vector<size_t>
+getFailureArray(const std::string& pattern) {
+    size_t              pattern_length = pattern.size();
     std::vector<size_t> failure(pattern_length + 1);
     failure[0] = std::string::npos;
-    size_t j = std::string::npos;
+    size_t j   = std::string::npos;
     for (int i = 0; i < pattern_length; i++) {
         while (j != std::string::npos && pattern[j] != pattern[i]) {
             j = failure[j];
@@ -50,25 +51,22 @@ std::vector<size_t> getFailureArray(const std::string &pattern) {
  * @returns the starting index of the pattern if found
  * @returns `std::string::npos` if not found
  */
-size_t kmp(const std::string &pattern, const std::string &text) {
-    if (pattern.empty()) {
-        return 0;
-    }
-    std::vector<size_t> failure = getFailureArray(pattern);
-    size_t text_length = text.size();
-    size_t pattern_length = pattern.size();
-    size_t k = 0;
+size_t
+kmp(const std::string& pattern, const std::string& text) {
+    if (pattern.empty()) { return 0; }
+    std::vector<size_t> failure        = getFailureArray(pattern);
+    size_t              text_length    = text.size();
+    size_t              pattern_length = pattern.size();
+    size_t              k              = 0;
     for (size_t j = 0; j < text_length; j++) {
         while (k != std::string::npos && pattern[k] != text[j]) {
             k = failure[k];
         }
-        if (++k == pattern_length) {
-            return j - k + 1;
-        }
+        if (++k == pattern_length) { return j - k + 1; }
     }
     return std::string::npos;
 }
-}  // namespace string_search
+} // namespace string_search
 
 using string_search::kmp;
 
@@ -76,7 +74,9 @@ using string_search::kmp;
  * @brief self-test implementations
  * @returns void
  */
-static void tests() {
+static
+void
+tests() {
     assert(kmp("abc1abc12l", "alskfjaldsabc1abc1abc12k2") == std::string::npos);
     assert(kmp("bca", "abcabc") == 1);
     assert(kmp("World", "helloWorld") == 5);
@@ -92,7 +92,8 @@ static void tests() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
+int
+main() {
     tests();
     return 0;
 }

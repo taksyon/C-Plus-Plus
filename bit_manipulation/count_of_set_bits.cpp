@@ -15,9 +15,9 @@
  * @author [Swastika Gupta](https://github.com/Swastyy)
  * @author [Prashant Thakur](https://github.com/prashant-th18)
  */
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for IO operations
+#include <iostream> /// for IO operations
 /**
  * @namespace bit_manipulation
  * @brief Bit manipulation algorithms
@@ -35,19 +35,24 @@ namespace count_of_set_bits {
  * @param n is the number whose set bit will be counted
  * @returns total number of set-bits in the binary representation of number `n`
  */
-std::uint64_t countSetBits(
-    std ::uint64_t n) {  // uint64_t is preferred over int so that
-                        // no Overflow can be there.
-                        //It's preferred over int64_t because it Guarantees that inputs are always non-negative, 
-                        //which matches the algorithmic problem statement.
-                        //set bit counting is conceptually defined only for non-negative numbers.
-                        //Provides a type Safety: Using an unsigned type helps prevent accidental negative values,
+std::uint64_t
+countSetBits(
+    std::uint64_t
+        n) { // uint64_t is preferred over int so that
+             // no Overflow can be there.
+             // It's preferred over int64_t because it Guarantees that inputs
+             // are always non-negative, which matches the algorithmic problem
+             // statement. set bit counting is conceptually defined only for
+             // non-negative numbers. Provides a type Safety: Using an unsigned
+             // type helps prevent accidental negative values,
 
-    std::uint64_t count = 0;  // "count" variable is used to count number of set-bits('1')
-                            // in binary representation of number 'n'
-                            //Count is uint64_t because it Prevents theoretical overflow if someone passes very large integers.
-                            //  Behavior stays the same for all normal inputs.
-                            // Safer for edge cases.
+    std::uint64_t count =
+        0; // "count" variable is used to count number of set-bits('1')
+           // in binary representation of number 'n'
+           // Count is uint64_t because it Prevents theoretical overflow if
+           // someone passes very large integers.
+           //  Behavior stays the same for all normal inputs.
+           // Safer for edge cases.
 
     while (n != 0) {
         ++count;
@@ -59,10 +64,12 @@ std::uint64_t countSetBits(
     // set-bits in it. Means if my number is having "3" set bits, then this
     // while loop will run only "3" times!!
 }
-}  // namespace count_of_set_bits
-}  // namespace bit_manipulation
+} // namespace count_of_set_bits
+} // namespace bit_manipulation
 
-static void test() {
+static
+void
+test() {
     // n = 4 return 1
     assert(bit_manipulation::count_of_set_bits::countSetBits(4) == 1);
     // n = 6 return 2
@@ -85,7 +92,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }

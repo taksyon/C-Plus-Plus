@@ -38,14 +38,14 @@
  * some implmenetations can work on bytestream, messages of unknown length.
  */
 
-#include <algorithm>  /// Used for std::copy
-#include <array>      /// Used for std::array
-#include <cassert>    /// Used for assert
+#include <algorithm> /// Used for std::copy
+#include <array>     /// Used for std::array
+#include <cassert>   /// Used for assert
 #include <cstdint>
-#include <cstring>    /// Used for std::memcopy
-#include <iostream>   /// Used for IO operations
-#include <string>     /// Used for strings
-#include <vector>     /// Used for std::vector
+#include <cstring>   /// Used for std::memcopy
+#include <iostream>  /// Used for IO operations
+#include <string>    /// Used for strings
+#include <vector>    /// Used for std::vector
 
 /**
  * @namespace hashing
@@ -64,7 +64,8 @@ namespace md5 {
  * @param rotate How many bits for the rotation
  * @return uint32_t The rotated integer
  */
-uint32_t leftRotate32bits(uint32_t n, std::size_t rotate) {
+uint32_t
+leftRotate32bits(uint32_t n, std::size_t rotate) {
     return (n << rotate) | (n >> (32 - rotate));
 }
 /**
@@ -74,9 +75,10 @@ uint32_t leftRotate32bits(uint32_t n, std::size_t rotate) {
  * @return true IF integers are detected to work as big-endian
  * @return false IF integers are detected to work as little-endian
  */
-bool isBigEndian() {
+bool
+isBigEndian() {
     union {
-        uint32_t i;
+        uint32_t            i;
         std::array<char, 4> c;
     } bint = {0x01020304};
 
@@ -87,7 +89,8 @@ bool isBigEndian() {
  * @param n Number to set to little-endian (uint32_t)
  * @return uint32_t param n with binary representation as little-endian
  */
-uint32_t toLittleEndian32(uint32_t n) {
+uint32_t
+toLittleEndian32(uint32_t n) {
     if (!isBigEndian()) {
         return ((n << 24) & 0xFF000000) | ((n << 8) & 0x00FF0000) |
                ((n >> 8) & 0x0000FF00) | ((n >> 24) & 0x000000FF);
@@ -100,7 +103,8 @@ uint32_t toLittleEndian32(uint32_t n) {
  * @param n Number to set to little-endian (uint64_t)
  * @return uint64_t param n with binary representation as little-endian
  */
-uint64_t toLittleEndian64(uint64_t n) {
+uint64_t
+toLittleEndian64(uint64_t n) {
     if (!isBigEndian()) {
         return ((n << 56) & 0xFF00000000000000) |
                ((n << 40) & 0x00FF000000000000) |
@@ -120,10 +124,11 @@ uint64_t toLittleEndian64(uint64_t n) {
  * @param sig The MD5 signature (Expected 16 bytes)
  * @return std::string The hex signature
  */
-std::string sig2hex(void* sig) {
+std::string
+sig2hex(void* sig) {
     const char* hexChars = "0123456789abcdef";
-    auto* intsig = static_cast<uint8_t*>(sig);
-    std::string hex = "";
+    auto*       intsig   = static_cast<uint8_t*>(sig);
+    std::string hex      = "";
     for (uint8_t i = 0; i < 16; i++) {
         hex.push_back(hexChars[(intsig[i] >> 4) & 0xF]);
         hex.push_back(hexChars[(intsig[i]) & 0xF]);
@@ -136,8 +141,9 @@ std::string sig2hex(void* sig) {
  * @param input_size The size (in BYTES) of the input
  * @return void* Pointer to the 128-bit signature
  */
-void* hash_bs(const void* input_bs, uint64_t input_size) {
-    auto* input = static_cast<const uint8_t*>(input_bs);
+void*
+hash_bs(const void* input_bs, uint64_t input_size) {
+    auto* input                = static_cast<const uint8_t*>(input_bs);
 
     // Step 0: Initial Data (Those are decided in the MD5 protocol)
     // s is the shift used in the leftrotate each round
@@ -195,10 +201,10 @@ void* hash_bs(const void* input_bs, uint64_t input_size) {
     std::copy(input, input + input_size, padded_message.begin());
 
     // Afterwards comes a single 1 bit and then only zeroes
-    padded_message[input_size] = 1 << 7;  // 10000000
+    padded_message[input_size] = 1 << 7; // 10000000
     for (uint64_t i = input_size; i % 64 != 56; i++) {
         if (i == input_size) {
-            continue;  // pass first iteration
+            continue;                    // pass first iteration
         }
         padded_message[i] = 0;
     }
@@ -272,9 +278,9 @@ void* hash_bs(const void* input_bs, uint64_t input_size) {
     // The sig needs to be little endian
     auto* sig = new uint8_t[16];
     for (uint8_t i = 0; i < 4; i++) {
-        sig[i] = (a0 >> (8 * i)) & 0xFF;
-        sig[i + 4] = (b0 >> (8 * i)) & 0xFF;
-        sig[i + 8] = (c0 >> (8 * i)) & 0xFF;
+        sig[i]      = (a0 >> (8 * i)) & 0xFF;
+        sig[i + 4]  = (b0 >> (8 * i)) & 0xFF;
+        sig[i + 8]  = (c0 >> (8 * i)) & 0xFF;
         sig[i + 12] = (d0 >> (8 * i)) & 0xFF;
     }
 
@@ -285,17 +291,20 @@ void* hash_bs(const void* input_bs, uint64_t input_size) {
  * @param message Plain character message to hash
  * @return void* Pointer to the MD5 signature
  */
-void* hash(const std::string& message) {
+void*
+hash(const std::string& message) {
     return hash_bs(&message[0], message.size());
 }
-}  // namespace md5
-}  // namespace hashing
+} // namespace md5
+} // namespace hashing
 
 /**
  * @brief Self-test implementations of well-known MD5 hashes
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // Hashes empty string and stores signature
     void* sig = hashing::md5::hash("");
     std::cout << "Hashing empty string" << std::endl;
@@ -349,7 +358,9 @@ static void test() {
  * computed and printed
  * @returns void
  */
-static void interactive() {
+static
+void
+interactive() {
     while (true) {
         std::string input;
         std::cout << "Enter a message to be hashed (Ctrl-C to exit): "
@@ -374,8 +385,9 @@ static void interactive() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
 
     // Launch interactive mode where user can input messages and see
     // their hash

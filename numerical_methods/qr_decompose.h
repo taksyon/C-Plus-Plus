@@ -30,16 +30,17 @@ namespace qr_algorithm {
  * operator to print a matrix
  */
 template <typename T>
-std::ostream &operator<<(std::ostream &out,
-                         std::valarray<std::valarray<T>> const &v) {
-    const int width = 12;
+std::ostream&
+operator<<(std::ostream& out, std::valarray<std::valarray<T>> const& v) {
+    const int  width     = 12;
     const char separator = ' ';
 
     out.precision(4);
     for (size_t row = 0; row < v.size(); row++) {
-        for (size_t col = 0; col < v[row].size(); col++)
+        for (size_t col = 0; col < v[row].size(); col++) {
             out << std::right << std::setw(width) << std::setfill(separator)
                 << v[row][col];
+        }
         out << std::endl;
     }
 
@@ -50,8 +51,9 @@ std::ostream &operator<<(std::ostream &out,
  * operator to print a vector
  */
 template <typename T>
-std::ostream &operator<<(std::ostream &out, std::valarray<T> const &v) {
-    const int width = 10;
+std::ostream&
+operator<<(std::ostream& out, std::valarray<T> const& v) {
+    const int  width     = 10;
     const char separator = ' ';
 
     out.precision(4);
@@ -73,7 +75,9 @@ std::ostream &operator<<(std::ostream &out, std::valarray<T> const &v) {
  * \returns \f$\vec{a}\cdot\vec{b}\f$
  */
 template <typename T>
-inline double vector_dot(const std::valarray<T> &a, const std::valarray<T> &b) {
+inline
+double
+vector_dot(const std::valarray<T>& a, const std::valarray<T>& b) {
     return (a * b).sum();
     // could also use following
     // return std::inner_product(std::begin(a), std::end(a), std::begin(b),
@@ -89,7 +93,9 @@ inline double vector_dot(const std::valarray<T> &a, const std::valarray<T> &b) {
  * \returns \f$\left|\vec{a}\right|\f$
  */
 template <typename T>
-inline double vector_mag(const std::valarray<T> &a) {
+inline
+double
+vector_mag(const std::valarray<T>& a) {
     double dot = vector_dot(a, a);
     return std::sqrt(dot);
 }
@@ -101,15 +107,15 @@ inline double vector_mag(const std::valarray<T> &a) {
  * \returns NULL if error, otherwise pointer to output
  */
 template <typename T>
-std::valarray<T> vector_proj(const std::valarray<T> &a,
-                             const std::valarray<T> &b) {
-    double num = vector_dot(a, b);
+std::valarray<T>
+vector_proj(const std::valarray<T>& a, const std::valarray<T>& b) {
+    double num  = vector_dot(a, b);
     double deno = vector_dot(b, b);
 
     /*! check for division by zero using machine epsilon */
     if (deno <= std::numeric_limits<double>::epsilon()) {
         std::cerr << "[" << __func__ << "] Possible division by zero\n";
-        return a;  // return vector a back
+        return a; // return vector a back
     }
 
     double scalar = num / deno;
@@ -143,13 +149,14 @@ std::valarray<T> vector_proj(const std::valarray<T> &a,
  * \f}
  */
 template <typename T>
-void qr_decompose(
-    const std::valarray<std::valarray<T>> &A, /**< input matrix to decompose */
-    std::valarray<std::valarray<T>> *Q,       /**< output decomposed matrix */
-    std::valarray<std::valarray<T>> *R        /**< output decomposed matrix */
+void
+qr_decompose(
+    const std::valarray<std::valarray<T>>& A, /**< input matrix to decompose */
+    std::valarray<std::valarray<T>>*       Q, /**< output decomposed matrix */
+    std::valarray<std::valarray<T>>*       R  /**< output decomposed matrix */
 ) {
-    std::size_t ROWS = A.size();        // number of rows of A
-    std::size_t COLUMNS = A[0].size();  // number of columns of A
+    std::size_t      ROWS    = A.size();      // number of rows of A
+    std::size_t      COLUMNS = A[0].size();   // number of columns of A
     std::valarray<T> col_vector(ROWS);
     std::valarray<T> col_vector2(ROWS);
     std::valarray<T> tmp_vector(ROWS);
@@ -159,7 +166,7 @@ void qr_decompose(
         int j;
         R[0][i] = 0.; /* make R upper triangular */
 
-        /* get corresponding Q vector */
+                      /* get corresponding Q vector */
 #ifdef _OPENMP
 // parallelize on threads
 #pragma omp for
@@ -169,9 +176,7 @@ void qr_decompose(
             col_vector[j] = A[j][i];
         }
         for (j = 0; j < i; j++) {
-            for (int k = 0; k < ROWS; k++) {
-                col_vector2[k] = Q[0][k][j];
-            }
+            for (int k = 0; k < ROWS; k++) { col_vector2[k] = Q[0][k][j]; }
             col_vector2 = vector_proj(col_vector, col_vector2);
             tmp_vector -= col_vector2;
         }
@@ -182,29 +187,25 @@ void qr_decompose(
 // parallelize on threads
 #pragma omp for
 #endif
-        for (j = 0; j < ROWS; j++) Q[0][j][i] = tmp_vector[j] / mag;
+        for (j = 0; j < ROWS; j++) { Q[0][j][i] = tmp_vector[j] / mag; }
 
-            /* compute upper triangular values of R */
+        /* compute upper triangular values of R */
 #ifdef _OPENMP
 // parallelize on threads
 #pragma omp for
 #endif
-        for (int kk = 0; kk < ROWS; kk++) {
-            col_vector[kk] = Q[0][kk][i];
-        }
+        for (int kk = 0; kk < ROWS; kk++) { col_vector[kk] = Q[0][kk][i]; }
 
 #ifdef _OPENMP
 // parallelize on threads
 #pragma omp for
 #endif
         for (int k = i; k < COLUMNS; k++) {
-            for (int kk = 0; kk < ROWS; kk++) {
-                col_vector2[kk] = A[kk][k];
-            }
+            for (int kk = 0; kk < ROWS; kk++) { col_vector2[kk] = A[kk][k]; }
             R[0][i][k] = (col_vector * col_vector2).sum();
         }
     }
 }
-}  // namespace qr_algorithm
+} // namespace qr_algorithm
 
-#endif  // NUMERICAL_METHODS_QR_DECOMPOSE_H_
+#endif // NUMERICAL_METHODS_QR_DECOMPOSE_H_

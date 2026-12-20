@@ -1,7 +1,9 @@
 /**
  * @file
- * @brief A generic [binary search tree](https://en.wikipedia.org/wiki/Binary_search_tree) implementation.
- * Here you can find more information about the algorithm: [Scaler - Binary Search tree](https://www.scaler.com/topics/data-structures/binary-search-tree/).
+ * @brief A generic [binary search
+ * tree](https://en.wikipedia.org/wiki/Binary_search_tree) implementation. Here
+ * you can find more information about the algorithm: [Scaler - Binary Search
+ * tree](https://www.scaler.com/topics/data-structures/binary-search-tree/).
  * @see binary_search_tree.cpp
  */
 
@@ -16,25 +18,24 @@
  *
  * @tparam T The type of the binary search tree key.
  */
-template <class T>
-class binary_search_tree {
- private:
+template <class T> class binary_search_tree {
+  private:
     /**
-    * @brief A struct to represent a node in the Binary Search Tree.
-    */
+     * @brief A struct to represent a node in the Binary Search Tree.
+     */
     struct bst_node {
-        T value; /**< The value/key of the node. */
-        std::unique_ptr<bst_node> left; /**< Pointer to left subtree. */
+        T                         value; /**< The value/key of the node. */
+        std::unique_ptr<bst_node> left;  /**< Pointer to left subtree. */
         std::unique_ptr<bst_node> right; /**< Pointer to right subtree. */
 
         /**
-        * Constructor for bst_node, used to simplify node construction and
-        * smart pointer construction.
-        * @param _value The value of the constructed node.
-        */
+         * Constructor for bst_node, used to simplify node construction and
+         * smart pointer construction.
+         * @param _value The value of the constructed node.
+         */
         explicit bst_node(T _value) {
             value = _value;
-            left = nullptr;
+            left  = nullptr;
             right = nullptr;
         }
     };
@@ -50,7 +51,8 @@ class binary_search_tree {
      * @return true If the maximum value was successfully found.
      * @return false Otherwise.
      */
-    bool find_max(std::unique_ptr<bst_node>& node, T& ret_value) {
+    bool
+    find_max(std::unique_ptr<bst_node>& node, T& ret_value) {
         if (!node) {
             return false;
         } else if (!node->right) {
@@ -68,7 +70,8 @@ class binary_search_tree {
      * @return true If the minimum value was successfully found.
      * @return false Otherwise.
      */
-    bool find_min(std::unique_ptr<bst_node>& node, T& ret_value) {
+    bool
+    find_min(std::unique_ptr<bst_node>& node, T& ret_value) {
         if (!node) {
             return false;
         } else if (!node->left) {
@@ -87,7 +90,8 @@ class binary_search_tree {
      * @return true If the insert operation was successful.
      * @return false Otherwise.
      */
-    bool insert(std::unique_ptr<bst_node>& node, T new_value) {
+    bool
+    insert(std::unique_ptr<bst_node>& node, T new_value) {
         if (root_ == node && !root_) {
             root_ = std::unique_ptr<bst_node>(new bst_node(new_value));
             return true;
@@ -122,11 +126,11 @@ class binary_search_tree {
      * @return true If the removal operation was successful.
      * @return false Otherwise.
      */
-    bool remove(std::unique_ptr<bst_node>& parent,
-                std::unique_ptr<bst_node>& node, T rm_value) {
-        if (!node) {
-            return false;
-        }
+    bool
+    remove(std::unique_ptr<bst_node>& parent,
+           std::unique_ptr<bst_node>& node,
+           T                          rm_value) {
+        if (!node) { return false; }
 
         if (node->value == rm_value) {
             if (node->left && node->right) {
@@ -174,10 +178,9 @@ class binary_search_tree {
      * @return true If the value was found in the BST.
      * @return false Otherwise.
      */
-    bool contains(std::unique_ptr<bst_node>& node, T value) {
-        if (!node) {
-            return false;
-        }
+    bool
+    contains(std::unique_ptr<bst_node>& node, T value) {
+        if (!node) { return false; }
 
         if (value < node->value) {
             return contains(node->left, value);
@@ -194,11 +197,10 @@ class binary_search_tree {
      * @param callback Function that is called when a value needs to processed.
      * @param node The node to traverse from.
      */
-    void traverse_inorder(std::function<void(T)> callback,
-                          std::unique_ptr<bst_node>& node) {
-        if (!node) {
-            return;
-        }
+    void
+    traverse_inorder(std::function<void(T)>     callback,
+                     std::unique_ptr<bst_node>& node) {
+        if (!node) { return; }
 
         traverse_inorder(callback, node->left);
         callback(node->value);
@@ -211,11 +213,10 @@ class binary_search_tree {
      * @param callback Function that is called when a value needs to processed.
      * @param node The node to traverse from.
      */
-    void traverse_preorder(std::function<void(T)> callback,
-                           std::unique_ptr<bst_node>& node) {
-        if (!node) {
-            return;
-        }
+    void
+    traverse_preorder(std::function<void(T)>     callback,
+                      std::unique_ptr<bst_node>& node) {
+        if (!node) { return; }
 
         callback(node->value);
         traverse_preorder(callback, node->left);
@@ -228,18 +229,17 @@ class binary_search_tree {
      * @param callback Function that is called when a value needs to processed.
      * @param node The node to traverse from.
      */
-    void traverse_postorder(std::function<void(T)> callback,
-                            std::unique_ptr<bst_node>& node) {
-        if (!node) {
-            return;
-        }
+    void
+    traverse_postorder(std::function<void(T)>     callback,
+                       std::unique_ptr<bst_node>& node) {
+        if (!node) { return; }
 
         traverse_postorder(callback, node->left);
         traverse_postorder(callback, node->right);
         callback(node->value);
     }
 
- public:
+  public:
     /**
      * @brief Construct a new Binary Search Tree object.
      *
@@ -256,11 +256,10 @@ class binary_search_tree {
      * @return true If the insertion was successful.
      * @return false Otherwise.
      */
-    bool insert(T new_value) {
+    bool
+    insert(T new_value) {
         bool result = insert(root_, new_value);
-        if (result) {
-            size_++;
-        }
+        if (result) { size_++; }
         return result;
     }
 
@@ -271,11 +270,10 @@ class binary_search_tree {
      * @return true If the removal was successful.
      * @return false Otherwise.
      */
-    bool remove(T rm_value) {
+    bool
+    remove(T rm_value) {
         bool result = remove(root_, root_, rm_value);
-        if (result) {
-            size_--;
-        }
+        if (result) { size_--; }
         return result;
     }
 
@@ -286,7 +284,10 @@ class binary_search_tree {
      * @return true If value is in the BST.
      * @return false Otherwise.
      */
-    bool contains(T value) { return contains(root_, value); }
+    bool
+    contains(T value) {
+        return contains(root_, value);
+    }
 
     /**
      * @brief Find the smallest value in the BST.
@@ -295,7 +296,10 @@ class binary_search_tree {
      * @return true If minimum value was successfully found.
      * @return false Otherwise.
      */
-    bool find_min(T& ret_value) { return find_min(root_, ret_value); }
+    bool
+    find_min(T& ret_value) {
+        return find_min(root_, ret_value);
+    }
 
     /**
      * @brief Find the largest value in the BST.
@@ -304,21 +308,28 @@ class binary_search_tree {
      * @return true If maximum value was successfully found.
      * @return false Otherwise.
      */
-    bool find_max(T& ret_value) { return find_max(root_, ret_value); }
+    bool
+    find_max(T& ret_value) {
+        return find_max(root_, ret_value);
+    }
 
     /**
      * @brief Get the number of values in the BST.
      *
      * @return std::size_t Number of values in the BST.
      */
-    std::size_t size() { return size_; }
+    std::size_t
+    size() {
+        return size_;
+    }
 
     /**
      * @brief Get all values of the BST in in-order order.
      *
      * @return std::vector<T> List of values, sorted in in-order order.
      */
-    std::vector<T> get_elements_inorder() {
+    std::vector<T>
+    get_elements_inorder() {
         std::vector<T> result;
         traverse_inorder([&](T node_value) { result.push_back(node_value); },
                          root_);
@@ -330,7 +341,8 @@ class binary_search_tree {
      *
      * @return std::vector<T> List of values, sorted in pre-order order.
      */
-    std::vector<T> get_elements_preorder() {
+    std::vector<T>
+    get_elements_preorder() {
         std::vector<T> result;
         traverse_preorder([&](T node_value) { result.push_back(node_value); },
                           root_);
@@ -342,7 +354,8 @@ class binary_search_tree {
      *
      * @return std::vector<T> List of values, sorted in post-order order.
      */
-    std::vector<T> get_elements_postorder() {
+    std::vector<T>
+    get_elements_postorder() {
         std::vector<T> result;
         traverse_postorder([&](T node_value) { result.push_back(node_value); },
                            root_);
@@ -352,15 +365,17 @@ class binary_search_tree {
 
 /**
  * @brief Function for testing insert().
- * 
+ *
  * @returns `void`
  */
-static void test_insert() {
+static
+void
+test_insert() {
     std::cout << "Testing BST insert...";
 
     binary_search_tree<int> tree;
-    bool res = tree.insert(5);
-    int min = -1, max = -1;
+    bool                    res = tree.insert(5);
+    int                     min = -1, max = -1;
     assert(res);
     assert(tree.find_max(max));
     assert(tree.find_min(min));
@@ -386,10 +401,12 @@ static void test_insert() {
 
 /**
  * @brief Function for testing remove().
- * 
+ *
  * @returns `void`
  */
-static void test_remove() {
+static
+void
+test_remove() {
     std::cout << "Testing BST remove...";
 
     binary_search_tree<int> tree;
@@ -399,7 +416,7 @@ static void test_remove() {
     tree.insert(6);
 
     bool res = tree.remove(5);
-    int min = -1, max = -1;
+    int  min = -1, max = -1;
     assert(res);
     assert(tree.find_max(max));
     assert(tree.find_min(min));
@@ -423,10 +440,12 @@ static void test_remove() {
 
 /**
  * @brief Function for testing contains().
- * 
+ *
  * @returns `void`
  */
-static void test_contains() {
+static
+void
+test_contains() {
     std::cout << "Testing BST contains...";
 
     binary_search_tree<int> tree;
@@ -446,13 +465,15 @@ static void test_contains() {
 
 /**
  * @brief Function for testing find_min().
- * 
+ *
  * @returns `void`
  */
-static void test_find_min() {
+static
+void
+test_find_min() {
     std::cout << "Testing BST find_min...";
 
-    int min = 0;
+    int                     min = 0;
     binary_search_tree<int> tree;
     assert(!tree.find_min(min));
 
@@ -469,13 +490,15 @@ static void test_find_min() {
 
 /**
  * @brief Function for testing find_max().
- * 
+ *
  * @returns `void`
  */
-static void test_find_max() {
+static
+void
+test_find_max() {
     std::cout << "Testing BST find_max...";
 
-    int max = 0;
+    int                     max = 0;
     binary_search_tree<int> tree;
     assert(!tree.find_max(max));
 
@@ -492,10 +515,12 @@ static void test_find_max() {
 
 /**
  * @brief Function for testing get_elements_inorder().
- * 
+ *
  * @returns `void`
  */
-static void test_get_elements_inorder() {
+static
+void
+test_get_elements_inorder() {
     std::cout << "Testing BST get_elements_inorder...";
 
     binary_search_tree<int> tree;
@@ -505,7 +530,7 @@ static void test_get_elements_inorder() {
     tree.insert(6);
 
     std::vector<int> expected = {3, 4, 5, 6};
-    std::vector<int> actual = tree.get_elements_inorder();
+    std::vector<int> actual   = tree.get_elements_inorder();
     assert(actual == expected);
 
     std::cout << "ok" << std::endl;
@@ -513,10 +538,12 @@ static void test_get_elements_inorder() {
 
 /**
  * @brief Function for testing get_elements_preorder().
- * 
+ *
  * @returns `void`
  */
-static void test_get_elements_preorder() {
+static
+void
+test_get_elements_preorder() {
     std::cout << "Testing BST get_elements_preorder...";
 
     binary_search_tree<int> tree;
@@ -526,7 +553,7 @@ static void test_get_elements_preorder() {
     tree.insert(6);
 
     std::vector<int> expected = {5, 4, 3, 6};
-    std::vector<int> actual = tree.get_elements_preorder();
+    std::vector<int> actual   = tree.get_elements_preorder();
     assert(actual == expected);
 
     std::cout << "ok" << std::endl;
@@ -534,10 +561,12 @@ static void test_get_elements_preorder() {
 
 /**
  * @brief Function for testing get_elements_postorder().
- * 
+ *
  * @returns `void`
  */
-static void test_get_elements_postorder() {
+static
+void
+test_get_elements_postorder() {
     std::cout << "Testing BST get_elements_postorder...";
 
     binary_search_tree<int> tree;
@@ -547,13 +576,14 @@ static void test_get_elements_postorder() {
     tree.insert(6);
 
     std::vector<int> expected = {3, 4, 6, 5};
-    std::vector<int> actual = tree.get_elements_postorder();
+    std::vector<int> actual   = tree.get_elements_postorder();
     assert(actual == expected);
 
     std::cout << "ok" << std::endl;
 }
 
-int main() {
+int
+main() {
     test_insert();
     test_remove();
     test_contains();

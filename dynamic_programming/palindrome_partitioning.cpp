@@ -16,11 +16,11 @@
  * @author [Sujay Kaushik] (https://github.com/sujaykaushik008)
  */
 
-#include <algorithm>  // for std::min
-#include <cassert>    // for std::assert
-#include <climits>    // for INT_MAX
-#include <iostream>   // for io operations
-#include <vector>     // for std::vector
+#include <algorithm> // for std::min
+#include <cassert>   // for std::assert
+#include <climits>   // for INT_MAX
+#include <iostream>  // for io operations
+#include <vector>    // for std::vector
 
 /**
  * @namespace dynamic_programming
@@ -42,20 +42,21 @@ namespace palindrome_partitioning {
  * @param str input string
  * @returns minimum number of partitions
  */
-int pal_part(const std::string &str) {
+int
+pal_part(const std::string& str) {
     int n = str.size();
 
     // creating lookup table for minimum number of cuts
-    std::vector<std::vector<int> > cuts(n, std::vector<int>(n, 0));
+    std::vector<std::vector<int>> cuts(n, std::vector<int>(n, 0));
 
     // creating lookup table for palindrome checking
-    std::vector<std::vector<bool> > is_palindrome(n,
-                                                  std::vector<bool>(n, false));
+    std::vector<std::vector<bool>> is_palindrome(n,
+                                                 std::vector<bool>(n, false));
 
     // initialization
     for (int i = 0; i < n; i++) {
         is_palindrome[i][i] = true;
-        cuts[i][i] = 0;
+        cuts[i][i]          = 0;
     }
 
     for (int len = 2; len <= n; len++) {
@@ -88,14 +89,16 @@ int pal_part(const std::string &str) {
 
     return cuts[0][n - 1];
 }
-}  // namespace palindrome_partitioning
-}  // namespace dynamic_programming
+} // namespace palindrome_partitioning
+} // namespace dynamic_programming
 
 /**
  * @brief Test Function
  * @return void
  */
-static void test() {
+static
+void
+test() {
     // custom input vector
     std::vector<std::string> custom_input{"nitik", "ababbbabbababa", "abdc"};
 
@@ -125,7 +128,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // execute the test
+int
+main() {
+    test(); // execute the test
     return 0;
 }

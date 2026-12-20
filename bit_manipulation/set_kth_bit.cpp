@@ -18,9 +18,9 @@
  * @author [Aman Raj](https://github.com/aman2000raj)
  */
 
-#include <cassert>   /// for assert
+#include <cassert>  /// for assert
 #include <cstdint>
-#include <iostream>  /// for IO operations
+#include <iostream> /// for IO operations
 
 /**
  * @namespace bit_manipulation
@@ -40,25 +40,27 @@ namespace set_kth_bit {
  * @param N is the number whose kth bit will be set
  * @returns returns an integer after setting the K'th bit in N
  */
-std::uint64_t setKthBit(std ::int64_t N,
-                        std ::int64_t k) {  // int64_t is preferred over int so
-                                            // that no Overflow can be there.
+std::uint64_t
+setKthBit(std::int64_t N,
+          std::int64_t k) { // int64_t is preferred over int so
+                            // that no Overflow can be there.
 
-    int pos =
-        1 << k;  // "pos" variable is used to store 1 at kth postion and
-                 // rest bits are 0. in binary representation of number 'n'
+    int pos = 1 << k; // "pos" variable is used to store 1 at kth postion and
+                      // rest bits are 0. in binary representation of number 'n'
 
-    return N | pos;  // by taking or with the pos and the N we set the bit of N
-                     // at kth position.
+    return N | pos;   // by taking or with the pos and the N we set the bit of N
+                      // at kth position.
 }
-}  // namespace set_kth_bit
-}  // namespace bit_manipulation
+} // namespace set_kth_bit
+} // namespace bit_manipulation
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
-static void test() {
+static
+void
+test() {
     // n = 10,2 return 14
     assert(bit_manipulation::set_kth_bit::setKthBit(10, 2) == 14);
     // n = 25,1 return 27
@@ -74,7 +76,8 @@ static void test() {
  * @brief Main function
  * @returns 0 on exit
  */
-int main() {
-    test();  // run self-test implementations
+int
+main() {
+    test(); // run self-test implementations
     return 0;
 }
